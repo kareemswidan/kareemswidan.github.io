@@ -284,7 +284,10 @@ const caseStudyUrl = (language, slug) => `${SITE}/${language === "ar" ? "ar/" : 
 for (const slug of SLUGS) {
   const study = caseStudies.studies[slug];
   if (!study) throw new Error(`case-study.js has no study named ${slug}`);
-  const image = `${SITE}/${study.image.replace(/^(\.\.\/)+/, "")}-1280.webp`;
+  // A JPEG at the 1200x630 card size, not the WebP the page itself renders:
+  // LinkedIn does not reliably unfurl a WebP og:image, and a case-study link is
+  // exactly what gets pasted into an application.
+  const image = `${SITE}/${study.image.replace(/^(\.\.\/)+/, "")}-og.jpg`;
 
   for (const edition of EDITIONS) {
     const { language, paths } = edition;
@@ -319,6 +322,8 @@ for (const slug of SLUGS) {
   <meta property="og:description" content="${escapeAttr(description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${escapeAttr(study.title)} interface">
   <meta property="og:locale" content="${edition.locale}">
   <meta name="twitter:card" content="summary_large_image">

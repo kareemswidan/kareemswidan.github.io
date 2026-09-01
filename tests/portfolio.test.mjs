@@ -395,7 +395,17 @@ test("every case study is a document a crawler and a link preview can read", asy
       assert.match(page, new RegExp('<html lang="' + language + '"'), where + " is not marked as " + language);
       assert.match(page, new RegExp('<link rel="canonical" href="' + self.replace(/[.]/g, "\\.") + '">'), where + " has no canonical");
       assert.match(page, /<meta name="description" content="[^"]{60,}">/, where + " has no usable description");
-      assert.match(page, /<meta property="og:image" content="https:\/\/kareemswidan\.github\.io\/media\/case-heroes\/[^"]+\.webp">/, where + " has no share image");
+      // A WebP og:image does not reliably unfurl on LinkedIn, and a case-study
+      // link is exactly the one that gets pasted into an application. The card
+      // is a JPEG at the size crawlers expect, and it has to declare that size.
+      assert.match(
+        page,
+        new RegExp('<meta property="og:image" content="https://kareemswidan\\.github\\.io/media/case-heroes/' + slug + '-og\\.jpg">'),
+        where + " has no share image"
+      );
+      assert.match(page, /<meta property="og:image:width" content="1200">/, where);
+      assert.match(page, /<meta property="og:image:height" content="630">/, where);
+      assert.doesNotMatch(page, /og:image" content="[^"]*\.webp"/, where + " serves a WebP share image");
       assert.match(page, /"@type": "Article"/, where + " has no structured data");
       assert.match(page, new RegExp('data-project="' + slug + '"'), where + " lost its project hook");
       assert.match(page, new RegExp('data-rendered-language="' + language + '"'), where);
@@ -418,6 +428,25 @@ test("every case study is a document a crawler and a link preview can read", asy
       // and the theme has to land before the first paint of a rendered body
       assert.match(page, /localStorage\.getItem\("portfolioTheme"\)/, where + " will flash a white page at a dark-mode reader");
     }
+  }
+
+  // read each card's JPEG header rather than trusting the file name
+  for (const slug of slugs) {
+    const jpeg = await readFile(new URL("media/case-heroes/" + slug + "-og.jpg", root));
+    assert.ok(jpeg[0] === 0xff && jpeg[1] === 0xd8, slug + "-og.jpg is not a JPEG");
+    let at = 2;
+    let size = null;
+    while (at < jpeg.length - 9) {
+      if (jpeg[at] !== 0xff) { at++; continue; }
+      const marker = jpeg[at + 1];
+      // any start-of-frame marker carries the dimensions
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        size = { width: jpeg.readUInt16BE(at + 7), height: jpeg.readUInt16BE(at + 5) };
+        break;
+      }
+      at += 2 + jpeg.readUInt16BE(at + 2);
+    }
+    assert.deepEqual(size, { width: 1200, height: 630 }, slug + "-og.jpg is the wrong size for a share card");
   }
 
   const sitemap = await read("sitemap.xml");
