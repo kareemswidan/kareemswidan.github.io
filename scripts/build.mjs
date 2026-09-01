@@ -129,7 +129,14 @@ function closingTagIndex(html, tag, from) {
 // either without remembering to bump the number serves a returning visitor the
 // new HTML against their cached old stylesheet — the page arrives unstyled and
 // nothing in the repo notices. Deriving the token from the file removes the step.
-const assetVersion = async (file) => createHash("sha1").update(await read(file)).digest("hex").slice(0, 8);
+// Line endings are normalised first: a Windows checkout has CRLF where the CI
+// runner has LF, and hashing the raw bytes gave the two machines different
+// tokens for identical files — CI regenerated the pages and rejected them.
+const assetVersion = async (file) =>
+  createHash("sha1")
+    .update((await read(file)).replace(/\r\n/g, "\n"))
+    .digest("hex")
+    .slice(0, 8);
 
 const VERSIONED = ["style.css", "theme.css", "case-card.css", "app.js"];
 const versions = Object.fromEntries(await Promise.all(VERSIONED.map(async (f) => [f, await assetVersion(f)])));

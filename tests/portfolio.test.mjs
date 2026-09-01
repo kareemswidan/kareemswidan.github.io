@@ -529,7 +529,10 @@ test("a changed stylesheet or script cannot be served under a stale cache token"
   // against their cached old stylesheet, and the page arrives unstyled. The
   // build derives the token from the file, so the two cannot come apart.
   const { createHash } = await import("node:crypto");
-  const hash = async (file) => createHash("sha1").update(await read(file)).digest("hex").slice(0, 8);
+  // normalised: a Windows checkout has CRLF where CI has LF, and the token has
+  // to identify the content, not the line endings
+  const hash = async (file) =>
+    createHash("sha1").update((await read(file)).replace(/\r\n/g, "\n")).digest("hex").slice(0, 8);
 
   const home = await read("index.html");
   for (const file of ["style.css", "theme.css", "case-card.css", "app.js"]) {
@@ -618,7 +621,7 @@ test("the downloadable CVs say what the web CV says", async () => {
   // and the downloaded copy is the one that gets read.
   const { createHash } = await import("node:crypto");
   const lock = JSON.parse(await read("cv-pdf.lock.json"));
-  const current = createHash("sha1").update(await read("cv.html")).digest("hex");
+  const current = createHash("sha1").update((await read("cv.html")).replace(/\r\n/g, "\n")).digest("hex");
 
   assert.equal(lock.source, "cv.html");
   assert.equal(lock.sha1, current, "cv.html changed since the PDFs were built — run npm run cv:pdf");

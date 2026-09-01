@@ -85,7 +85,10 @@ await browser.close();
 // them back and check they say what cv.html says. Record what they were built
 // from instead: the suite compares this against cv.html and fails when someone
 // edits the CV and forgets to regenerate the copies a recruiter downloads.
-const sha1 = createHash("sha1").update(await readFile(path.join(root, "cv.html"), "utf8")).digest("hex");
+// normalised for the same reason the asset hashes are: CRLF on Windows, LF on CI
+const sha1 = createHash("sha1")
+  .update((await readFile(path.join(root, "cv.html"), "utf8")).replace(/\r\n/g, "\n"))
+  .digest("hex");
 await writeFile(
   path.join(root, "cv-pdf.lock.json"),
   JSON.stringify({ source: "cv.html", sha1, editions: editions.map((e) => e.file) }, null, 2) + "\n"
