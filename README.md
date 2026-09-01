@@ -59,22 +59,20 @@ endpoint that accepts a JSON `POST`.
 
 ## CV
 
-`cv.html` is the source for all three editions. Both PDFs are printed from it by
-Chromium, so the copy a recruiter downloads cannot fall behind the one on the
-web — which is exactly what happened when the previous PDFs were built by a
-ReportLab script that was never committed.
+Three editions: `cv.html` on the web, and two PDFs built by a ReportLab script
+that was never committed to this repo. The PDFs are the fuller document — they
+carry Core Competencies, the graduation-project entry, the training courses and
+per-project links that `cv.html` does not — so they ship as they are and the
+web CV is the one that lags.
+
+`scripts/cv-pdf.mjs` can print both PDFs from `cv.html` with Chromium:
 
 ```bash
 npm run cv:pdf
 ```
 
-That writes `Kareem_Swidan_Full_Stack_CV.pdf` (designed) and
-`Kareem_Swidan_ATS_CV.pdf` (single column, black on white, real selectable text
-so an applicant tracking system can parse it), plus `cv-pdf.lock.json` recording
-which version of `cv.html` they were built from. `npm test` compares that hash
-and fails if the CV was edited without regenerating the PDFs.
-
-It needs Chromium and is deliberately not part of `npm run build`: a PDF embeds
+Do not run it until `cv.html` has caught up with the PDFs, or the downloadable
+CV loses content. It is deliberately not part of `npm run build`: a PDF embeds
 a creation date, so no two runs produce identical bytes.
 
 ## Run and verify locally

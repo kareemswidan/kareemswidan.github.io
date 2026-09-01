@@ -643,29 +643,21 @@ test("certifications are published as verifiable credentials, not decoration", a
   }
 });
 
-test("the downloadable CVs say what the web CV says", async () => {
-  // The two PDFs that shipped before were built by ReportLab from a script that
-  // is not in this repo. Nothing could be corrected in them, so adding the IBM
-  // certificates to cv.html left the copy a recruiter downloads out of date —
-  // and the downloaded copy is the one that gets read.
-  const { createHash } = await import("node:crypto");
-  const lock = JSON.parse(await read("cv-pdf.lock.json"));
-  const current = createHash("sha1").update((await read("cv.html")).replace(/\r\n/g, "\n")).digest("hex");
-
-  assert.equal(lock.source, "cv.html");
-  assert.equal(lock.sha1, current, "cv.html changed since the PDFs were built — run npm run cv:pdf");
-
-  for (const file of lock.editions) {
+test("both CV editions are downloadable and reachable", async () => {
+  // These two PDFs were built by a ReportLab script that was never committed.
+  // Regenerating them from cv.html made them editable but lost real content —
+  // cv.html is a shorter document than the PDFs, missing Core Competencies, the
+  // graduation-project entry, the training courses and the per-project links —
+  // so the originals are what ships until cv.html catches up with them.
+  for (const file of ["Kareem_Swidan_Full_Stack_CV.pdf", "Kareem_Swidan_ATS_CV.pdf"]) {
     const pdf = await readFile(new URL(file, root), "latin1");
     assert.match(pdf, /^%PDF-/, file + " is not a PDF");
-    // Skia is Chromium's renderer: proof it came from scripts/cv-pdf.mjs and can
-    // be rebuilt, rather than being another binary nobody can edit
-    assert.match(pdf, /\/Producer\s*\(Skia\/PDF/, file + " was not generated from cv.html");
     const pages = (pdf.match(/\/Type\s*\/Page[^s]/g) || []).length;
     assert.ok(pages > 0 && pages <= 2, file + " should be one or two pages, got " + pages);
+    assert.ok(pdf.length > 15_000, file + " is too small to be the real CV");
   }
 
-  // both editions are linked from the site, and the source carries the section
+  // both editions are linked from the site, and the web CV carries the section
   const [home, cv] = await Promise.all([read("index.html"), read("cv.html")]);
   assert.match(cv, /<h2>CERTIFICATIONS<\/h2>/);
   assert.match(home, /Kareem_Swidan_Full_Stack_CV\.pdf/);
