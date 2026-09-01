@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "cv:pdf": "node scripts/cv-pdf.mjs",
+    "cv:pdf": "python scripts/cv/build_designed_cv.py && python scripts/cv/build_ats_cv.py",
     "test": "node --test tests/portfolio.test.mjs",
     "test:layout": "node --test tests/layout.test.mjs"
   },

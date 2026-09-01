@@ -643,18 +643,32 @@ test("certifications are published as verifiable credentials, not decoration", a
   }
 });
 
-test("both CV editions are downloadable and reachable", async () => {
-  // These two PDFs were built by a ReportLab script that was never committed.
-  // Regenerating them from cv.html made them editable but lost real content —
-  // cv.html is a shorter document than the PDFs, missing Core Competencies, the
-  // graduation-project entry, the training courses and the per-project links —
-  // so the originals are what ships until cv.html catches up with them.
+test("the CV generators live in the repo, so the PDFs can be corrected", async () => {
+  // Both PDFs were built by ReportLab scripts that were never committed. That
+  // made the downloadable CV unmaintainable: it could not be corrected, and
+  // reprinting it from cv.html instead silently dropped Core Competencies, the
+  // graduation-project entry, the training courses and the per-project links,
+  // because cv.html is the shorter document. The scripts are here now.
+  for (const script of ["scripts/cv/build_designed_cv.py", "scripts/cv/build_ats_cv.py"]) {
+    const source = await read(script);
+    assert.match(source, /reportlab/, script + " is not the ReportLab generator");
+    assert.match(source, /credly\.com\/badges\//, script + " does not publish the certificates");
+    // the old auto-generated LinkedIn handle was corrected everywhere else
+    assert.doesNotMatch(source, /kareem-swidan-21b064263/, script + " uses the stale LinkedIn handle");
+  }
+  await access(new URL("scripts/cv/kareem-swidan-portrait.jpeg", root));
+
+  // ReportLab draws on a canvas with no pagination: a new section pushes content
+  // off the bottom, where it still extracts as text and is simply not visible.
+  const designed = await read("scripts/cv/build_designed_cv.py");
+  assert.match(designed, /page 2 overflows/, "the generator needs its overflow guard");
+
   for (const file of ["Kareem_Swidan_Full_Stack_CV.pdf", "Kareem_Swidan_ATS_CV.pdf"]) {
     const pdf = await readFile(new URL(file, root), "latin1");
     assert.match(pdf, /^%PDF-/, file + " is not a PDF");
+    assert.match(pdf, /\/Producer\s*\(ReportLab/, file + " did not come from scripts/cv");
     const pages = (pdf.match(/\/Type\s*\/Page[^s]/g) || []).length;
-    assert.ok(pages > 0 && pages <= 2, file + " should be one or two pages, got " + pages);
-    assert.ok(pdf.length > 15_000, file + " is too small to be the real CV");
+    assert.equal(pages, 2, file + " should be two pages, got " + pages);
   }
 
   // both editions are linked from the site, and the web CV carries the section

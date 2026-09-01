@@ -59,21 +59,29 @@ endpoint that accepts a JSON `POST`.
 
 ## CV
 
-Three editions: `cv.html` on the web, and two PDFs built by a ReportLab script
-that was never committed to this repo. The PDFs are the fuller document — they
-carry Core Competencies, the graduation-project entry, the training courses and
-per-project links that `cv.html` does not — so they ship as they are and the
-web CV is the one that lags.
-
-`scripts/cv-pdf.mjs` can print both PDFs from `cv.html` with Chromium:
+`scripts/cv/` holds the two ReportLab generators that produce the PDFs, plus the
+portrait they embed. They were written outside this repo and never committed, so
+for a while the downloadable CV could not be corrected at all — and reprinting it
+from `cv.html` instead quietly dropped Core Competencies, the graduation-project
+entry, the training courses and the per-project links, because `cv.html` is the
+shorter document. Both are in version control now.
 
 ```bash
+pip install reportlab
 npm run cv:pdf
 ```
 
-Do not run it until `cv.html` has caught up with the PDFs, or the downloadable
-CV loses content. It is deliberately not part of `npm run build`: a PDF embeds
-a creation date, so no two runs produce identical bytes.
+That regenerates `Kareem_Swidan_Full_Stack_CV.pdf` (designed, two pages) and
+`Kareem_Swidan_ATS_CV.pdf` (single column, no colour, selectable text for
+applicant tracking systems).
+
+ReportLab draws straight onto a canvas and never paginates, so a new section
+pushes content off the bottom of the page, where it still extracts as text and
+is simply invisible. `build_designed_cv.py` measures the final Y on both pages
+and refuses to write the file if either one clears the footer.
+
+`cv.html` is a separate, shorter edition of the same CV. It is not the source
+for the PDFs.
 
 ## Run and verify locally
 
