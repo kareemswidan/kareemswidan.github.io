@@ -350,21 +350,21 @@ const labels = {
   }
 };
 
-let language = localStorage.getItem("portfolioLanguage") === "ar" ? "ar" : "en";
-let theme = localStorage.getItem("portfolioTheme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-const slug = document.body.dataset.project;
-const study = studies[slug];
-
-function pick(value) {
-  return typeof value === "string" ? value : value[language];
-}
-
-function render() {
+/* -------------------------------------------------------------------------- *
+ * Pure renderer.
+ *
+ * scripts/build.mjs calls this to write each case study into its own
+ * index.html, and the browser calls it on a language switch. One
+ * implementation, so the served page and the client-rendered page cannot drift.
+ * -------------------------------------------------------------------------- */
+function buildCaseStudyBody(study, language, theme, paths) {
   const t = labels[language];
-  document.documentElement.lang = language;
-  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-  document.documentElement.dataset.theme = theme;
-  document.title = study.title + (language === "ar" ? " — دراسة حالة" : " — Case Study");
+  const pick = (value) => (typeof value === "string" ? value : value[language]);
+  // base  — how far the page sits from the repo root, for media
+  // home   — the portfolio index in this page's own language
+  const base = (paths && paths.base) || "../../";
+  const home = (paths && paths.home) || "../../index.html";
+  const asset = (path) => path.replace(/^(?:\.\.\/)+/, base);
   const stack = study.stack.map(function (item) {
     return '<article><span>TECH</span><h3>' + item[0] + '</h3><p>' + pick(item[1]) + '</p></article>';
   }).join("");
@@ -376,7 +376,7 @@ function render() {
   }).join("");
   const gallery = study.gallery.map(function (item) {
     const isPage = !/\.(webp|jpe?g|png|gif|avif|svg)$/i.test(item[0]);
-    return '<figure>' + (isPage ? '<a href="' + item[0] + '" target="_blank" rel="noreferrer"><div class="galleryPage">↗ ' + pick(item[1]) + '</div></a>' : '<img src="' + item[0] + '" alt="' + pick(item[1]) + '" loading="lazy"><figcaption>' + pick(item[1]) + '</figcaption>') + '</figure>';
+    return '<figure>' + (isPage ? '<a href="' + asset(item[0]) + '" target="_blank" rel="noreferrer"><div class="galleryPage">↗ ' + pick(item[1]) + '</div></a>' : '<img src="' + asset(item[0]) + '" alt="' + pick(item[1]) + '" loading="lazy"><figcaption>' + pick(item[1]) + '</figcaption>') + '</figure>';
   }).join("");
   const evidence = study.evidence.map(function (item) {
     return '<div><strong>' + item[0] + '</strong><span>' + pick(item[1]) + '</span></div>';
@@ -384,10 +384,10 @@ function render() {
   const quality = study.quality.map(function (item) { return '<li>' + pick(item) + '</li>'; }).join("");
   const demos = study.demos.length ? '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.demo + '</p><div class="sectionContent"><h2>' + t.demoTitle + '</h2><table class="demoTable"><thead><tr><th>' + t.demoRole + '</th><th>' + t.demoEmail + '</th><th>' + t.demoPassword + '</th></tr></thead><tbody>' + study.demos.map(function (item) { return '<tr><td>' + item[0] + '</td><td><code>' + item[1] + '</code></td><td><code>' + item[2] + '</code></td></tr>'; }).join("") + '</tbody></table><p class="demoNote">' + t.demoNote + '</p></div></div></section>' : "";
 
-  document.body.innerHTML =
-    '<header class="caseHeader"><nav class="shell caseNav"><a class="backLink" href="../../index.html#projects">' + t.back + '</a><div class="navTools"><button id="languageToggle">' + t.language + '</button><button id="themeToggle">' + (theme === "dark" ? t.themeLight : t.themeDark) + '</button></div></nav></header>' +
+  return (
+    '<header class="caseHeader"><nav class="shell caseNav"><a class="backLink" href="' + home + '#projects">' + t.back + '</a><div class="navTools"><button id="languageToggle">' + t.language + '</button><button id="themeToggle">' + (theme === "dark" ? t.themeLight : t.themeDark) + '</button></div></nav></header>' +
     '<main><section class="shell caseHero"><p class="eyebrow">' + pick(study.kicker) + '</p><h1>' + study.title + '</h1><p class="heroSummary">' + pick(study.summary) + '</p><div class="heroActions"><a class="primary" href="' + study.live + '" target="_blank" rel="noreferrer">' + t.live + '</a>' + (study.backend ? '<a href="' + study.backend + '" target="_blank" rel="noreferrer">' + t.backend + '</a>' : '') + '<a href="' + study.repo + '" target="_blank" rel="noreferrer">' + t.source + '</a></div><div class="factStrip"><div><span>' + t.type + '</span><strong>' + pick(study.kicker).split("·")[0] + '</strong></div><div><span>' + t.role + '</span><strong>' + pick(study.role) + '</strong></div><div><span>' + t.team + '</span><strong>' + pick(study.team) + '</strong></div><div><span>' + t.status + '</span><strong>' + pick(study.status) + '</strong></div></div></section>' +
-    '<div class="heroMedia"><img src="' + study.image + '-1280.webp" srcset="' + study.image + '-1280.webp 1280w, ' + study.image + '-2560.webp 2560w" sizes="(max-width: 1304px) calc(100vw - 24px), 1280px" fetchpriority="high" alt="' + study.title + ' interface"></div>' +
+    '<div class="heroMedia"><img src="' + asset(study.image) + '-1280.webp" srcset="' + asset(study.image) + '-1280.webp 1280w, ' + asset(study.image) + '-2560.webp 2560w" sizes="(max-width: 1304px) calc(100vw - 24px), 1280px" fetchpriority="high" alt="' + study.title + ' interface"></div>' +
     '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.overview + '</p><div class="sectionContent"><h2>' + t.problem + '</h2><p>' + pick(study.problem) + '</p><div class="roleCard"><div><span>' + t.role + '</span><strong>' + pick(study.role) + '</strong></div><div><span>' + t.team + '</span><strong>' + pick(study.team) + '</strong></div></div><p>' + pick(study.roleText) + '</p></div></div></section>' +
     '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.architecture + '</p><div class="sectionContent"><h2>' + t.architectureTitle + '</h2><div class="architecture">' + architecture + '</div><h3>' + t.stack + '</h3><div class="stackGrid">' + stack + '</div></div></div></section>' +
     '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.challenges + '</p><div class="sectionContent"><h2>' + t.challengesTitle + '</h2><div class="challengeList">' + challenges + '</div></div></div></section>' +
@@ -395,21 +395,17 @@ function render() {
     '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.evidence + '</p><div class="sectionContent"><h2>' + t.evidenceTitle + '</h2><div class="evidenceGrid">' + evidence + '</div><div class="qualityCard"><ul>' + quality + '</ul></div></div></div></section>' +
     demos +
     '<section class="caseCta shell"><p class="eyebrow">' + study.title + '</p><h2>' + t.cta + '</h2><div class="heroActions" style="justify-content:center"><a class="primary" href="' + study.live + '" target="_blank" rel="noreferrer">' + t.live + '</a><a href="' + study.repo + '" target="_blank" rel="noreferrer">' + t.source + '</a></div></section></main>' +
-    '<footer class="shell caseFooter"><span>' + t.built + '</span><a href="../../index.html">' + t.portfolio + '</a></footer>';
-
-  const style = document.createElement("style");
-  style.textContent = ".galleryPage{aspect-ratio:16/10;display:grid;place-items:center;padding:25px;background:var(--green);color:var(--lime);font-size:18px;font-weight:800;text-align:center}";
-  document.head.appendChild(style);
-  document.getElementById("languageToggle").addEventListener("click", function () {
-    language = language === "en" ? "ar" : "en";
-    localStorage.setItem("portfolioLanguage", language);
-    render();
-  });
-  document.getElementById("themeToggle").addEventListener("click", function () {
-    theme = theme === "dark" ? "light" : "dark";
-    localStorage.setItem("portfolioTheme", theme);
-    render();
-  });
+    '<footer class="shell caseFooter"><span>' + t.built + '</span><a href="' + home + '">' + t.portfolio + '</a></footer>'
+  );
 }
 
-if (study) render();
+function caseStudyTitle(study, language) {
+  return study.title + (language === "ar" ? " — دراسة حالة" : " — Case Study");
+}
+
+globalThis.CASE_STUDY_MODEL = { studies, labels, buildCaseStudyBody, caseStudyTitle };
+
+// No browser loads this file any more. scripts/build.mjs renders every case
+// study into its own HTML, and case-study-page.js carries the two controls the
+// rendered page still needs, so the studies data and the renderer stay here as
+// a build-time module instead of shipping 48KB to every reader.

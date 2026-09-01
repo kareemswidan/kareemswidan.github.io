@@ -1,0 +1,19 @@
+# The generated pages are produced by scripts/build.mjs on Windows and again on
+# the Ubuntu CI runner, which fails the build when the committed output differs.
+# Pinning their line endings keeps that check comparing content, not CRLF to LF.
+index.html                text eol=lf
+sitemap.xml               text eol=lf
+ar/index.html             text eol=lf
+case-studies/**/*.html    text eol=lf
+assets/icons.svg          text eol=lf
+
+# A PDF has enough text-like bytes to be mistaken for text: cloning this repo on
+# Windows expanded LF to CRLF inside both CV files and broke them.
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.mp4   binary
+*.woff  binary
+*.woff2 binary

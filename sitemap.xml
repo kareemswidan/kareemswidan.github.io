@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kareemswidan.github.io/</loc><priority>1.0</priority></url>
+  <url><loc>https://kareemswidan.github.io/ar/</loc><priority>0.9</priority></url>
   <url><loc>https://kareemswidan.github.io/cv.html</loc><priority>0.7</priority></url>
   <url><loc>https://kareemswidan.github.io/case-studies/smartstay/</loc><priority>0.8</priority></url>
   <url><loc>https://kareemswidan.github.io/case-studies/velora/</loc><priority>0.8</priority></url>
@@ -8,4 +9,10 @@
   <url><loc>https://kareemswidan.github.io/case-studies/lexiguard/</loc><priority>0.8</priority></url>
   <url><loc>https://kareemswidan.github.io/case-studies/dozo/</loc><priority>0.8</priority></url>
   <url><loc>https://kareemswidan.github.io/case-studies/electrical/</loc><priority>0.8</priority></url>
+  <url><loc>https://kareemswidan.github.io/ar/case-studies/smartstay/</loc><priority>0.7</priority></url>
+  <url><loc>https://kareemswidan.github.io/ar/case-studies/velora/</loc><priority>0.7</priority></url>
+  <url><loc>https://kareemswidan.github.io/ar/case-studies/nexora/</loc><priority>0.7</priority></url>
+  <url><loc>https://kareemswidan.github.io/ar/case-studies/lexiguard/</loc><priority>0.7</priority></url>
+  <url><loc>https://kareemswidan.github.io/ar/case-studies/dozo/</loc><priority>0.7</priority></url>
+  <url><loc>https://kareemswidan.github.io/ar/case-studies/electrical/</loc><priority>0.7</priority></url>
 </urlset>

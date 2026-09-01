@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "cv:pdf": "node scripts/cv-pdf.mjs",
     "test": "node --test tests/portfolio.test.mjs",
     "test:layout": "node --test tests/layout.test.mjs"
   },

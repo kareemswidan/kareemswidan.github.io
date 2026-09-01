@@ -19,6 +19,12 @@ jobs:
           node-version: 20
       - run: node --check app.js
       - run: node --check case-study.js
+      # index.html, /ar/ and the six case studies are generated from app.js and
+      # case-study.js. Regenerate them and fail if the committed output is stale,
+      # or the served HTML silently drifts from the data behind it.
+      - run: npm run build
+      - name: generated pages are up to date
+        run: git diff --exit-code -- index.html ar sitemap.xml case-studies smartstay.html velora.html electrical.html
       # content and metadata checks — no dependencies, runs anywhere
       - run: npm test
       # layout checks — measure the rendered boxes in a real browser, because a

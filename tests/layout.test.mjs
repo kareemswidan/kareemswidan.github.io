@@ -116,7 +116,10 @@ test("the skip link is the first tab stop and moves into view when focused", asy
 
 test("every case study renders, and its hero has the pixels a retina screen asks for", async () => {
   const slugs = ["smartstay", "velora", "nexora", "lexiguard", "dozo", "electrical"];
-  for (const slug of slugs) {
+  // Both editions: /ar/ sits one directory deeper, and a relative path that is
+  // one "../" short 404s every screenshot on the page without failing the build.
+  const pages = slugs.flatMap((slug) => [`case-studies/${slug}/`, `ar/case-studies/${slug}/`]);
+  for (const slug of pages) {
     // deviceScaleFactor 2 so srcset resolves the way it would on a real laptop.
     // The heroes used to be ~1425px sources in a 1280px box — soft on every
     // retina display, which is what the whole re-shoot was about.
@@ -136,7 +139,7 @@ test("every case study renders, and its hero has the pixels a retina screen asks
     };
     page.on("response", (r) => { if (r.status() >= 400) record(r.url(), r.status()); });
     page.on("requestfailed", (r) => record(r.url(), (r.failure()?.errorText) || "failed"));
-    await page.goto(new URL(`../case-studies/${slug}/index.html`, import.meta.url).href, { waitUntil: "load" });
+    await page.goto(new URL(`../${slug}index.html`, import.meta.url).href, { waitUntil: "load" });
     await page.waitForSelector(".caseHero", { timeout: 15000 });
 
     // The gallery figures are loading="lazy" and sit below the fold, so they

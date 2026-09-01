@@ -53,7 +53,7 @@ test("world-class upgrade ships all eight portfolio improvements", async () => {
   assert.match(home, /id="about"/);
   assert.match(home, /class="credibilityRail"/);
   assert.match(home, /class="hireFacts"/);
-  assert.match(home, /data-count="24"/);
+  assert.match(home, /<strong data-count="\d+">/);
   assert.match(app, /projectOutcomes/);
   assert.match(app, /featuredProject/);
   assert.match(app, /setupProjectMotion/);
@@ -67,9 +67,15 @@ test("case studies include the complete engineering evidence model", async () =>
   for (const section of ["problem", "roleText", "stack", "architecture", "challenges", "evidence", "quality"]) {
     assert.match(source, new RegExp("\\b" + section + ":"));
   }
-  assert.match(source, /portfolioLanguage/);
-  assert.match(source, /portfolioTheme/);
   assert.match(source, /Open full-stack lab/);
+  // case-study.js is a build-time module now: it holds the studies and the
+  // renderer, and scripts/build.mjs turns them into HTML. The controls a
+  // rendered page still needs live in the small runtime that ships instead.
+  const runtime = await read("case-study-page.js");
+  assert.match(runtime, /portfolioLanguage/);
+  assert.match(runtime, /portfolioTheme/);
+  assert.ok(runtime.length < 4000, "the case-study runtime should stay small, got " + runtime.length + " bytes");
+  assert.doesNotMatch(source, /document\.body\.innerHTML/, "nothing should render a case study in the browser any more");
 });
 
 test("CV, portrait and public contact destinations remain available", async () => {
@@ -138,7 +144,7 @@ test("interactive portfolio layer includes the eight requested premium upgrades"
   assert.equal((home.match(/expertise\.(?:frontend|backend|data|delivery|cloud|quality)Title/g) || []).length, 6);
 
   assert.match(home, /data-count="6"/);
-  assert.match(home, /data-count="24"/);
+  assert.match(home, /<strong data-count="\d+">/);
   assert.match(app, /animateProofCounters/);
   assert.match(styles, /\.projectCard:focus-within/);
 
@@ -158,8 +164,8 @@ test("portfolio publishes professional proof without exposing recommender contac
   const [home, app] = await Promise.all([read("index.html"), read("app.js")]);
   assert.match(home, /id="proof"/);
   assert.match(home, /Hassan M\. Dawoud/);
-  assert.match(app, /24 automated checks passing/);
-  assert.match(app, /نجاح 24 اختبارًا آليًا/);
+  assert.match(app, /"proof\.qualityTitle":"\d+ automated checks passing"/);
+  assert.match(app, /نجاح \d+ اختبارًا آليًا/);
   // Each letter arrives with a personal mobile, a university address and a
   // signature. None of them add credibility, and publishing them costs the
   // recommender a scraped inbox and a forgeable signature. Name and role only.
@@ -193,6 +199,19 @@ test("portfolio exposes crawlable SEO metadata and current Cloudflare deployment
   assert.match(robots, /Sitemap:/);
   assert.match(sitemap, /case-studies\/lexiguard/);
   assert.match(manifest, /Kareem Swidan/);
+
+  // smartstay.html, velora.html and electrical.html predate the case studies and
+  // shipped with no metadata at all, while cv.html links to them — three thin
+  // pages competing with the six real case studies for the same project names.
+  for (const [tour, slug] of [["smartstay.html", "smartstay"], ["velora.html", "velora"], ["electrical.html", "electrical"]]) {
+    const page = await read(tour);
+    assert.match(
+      page,
+      new RegExp('<link rel="canonical" href="https://kareemswidan\\.github\\.io/case-studies/' + slug + '/">'),
+      tour + " must point its ranking signals at the case study"
+    );
+    assert.match(page, /<meta name="description" content="[^"]{40,}">/, tour + " has no description");
+  }
   assert.match(home, /<link rel="canonical" href="https:\/\/kareemswidan\.github\.io\/">/);
   assert.doesNotMatch(home + robots + sitemap, /github\.io\/kareem-swidan-portfolio/);
   // the CI badge must track the repo that actually builds the site; pointed at
@@ -285,7 +304,15 @@ test("the published check count is the number of checks that actually run", asyn
   // on load, so a stale number here is invisible in a browser and still served
   // to crawlers and to view-source. It drifted to 33 exactly that way.
   assert.match(home, new RegExp('data-i18n="proof.qualityTitle">' + total + ' automated checks passing<'));
-  assert.doesNotMatch(home, /\b33 automated checks/);
+  // This used to be doesNotMatch(/\b33 automated checks/), pinned to the
+  // hand-tallied number that once shipped — so the suite failed the day it
+  // legitimately grew to 33 checks. Assert the shape, not one banned value: no
+  // count may appear anywhere on the page except the one the suites produce.
+  // The lookbehind skips a project's own ratio — "5/5 automated checks passing"
+  // on a card is a different number about a different repo.
+  for (const [, found] of home.matchAll(/(?<!\/)\b(\d+) automated checks/g)) {
+    assert.equal(Number(found), total, "a stale check count is still in index.html");
+  }
   assert.match(app, new RegExp("نجاح " + total + " اختبارًا آليًا"));
   assert.match(app, new RegExp('"' + content + " content and metadata checks plus " + browser + " browser layout checks"));
   assert.match(app, new RegExp('"' + content + " اختبار محتوى وبيانات وصفية و" + browser + " اختبارات تخطيط"));
@@ -325,4 +352,290 @@ test("every project states its evidence as a count somebody can reproduce", asyn
     assert.match(en, /^\d+\/\d+ /, title + " must lead with a count in English");
     assert.match(ar, /\d+\/\d+/, title + " must carry the same count in Arabic");
   }
+});
+
+test("the served HTML carries the work, not an empty div for a script to fill", async () => {
+  // index.html used to ship <div id="projectsGrid"></div> and nothing else. The
+  // six projects — the whole point of the page — existed only after app.js ran,
+  // so a link preview, a crawler that does not execute scripts, and any visitor
+  // whose script request failed all got a portfolio with no portfolio in it.
+  const home = await read("index.html");
+  assert.match(home, /<!-- build:projects -->/, "index.html needs the generated region markers");
+  assert.equal((home.match(/class="projectCard/g) || []).length, 6, "all six cards belong in the served HTML");
+
+  for (const title of ["SmartStay AI Palestine", "Velora Mobility", "Nexora", "LexiGuard AI", "DOZO Intelligence", "Electrical Solutions"]) {
+    assert.match(home, new RegExp("<h3>" + title + "</h3>"), title + " is missing from the markup");
+  }
+  for (const slug of slugs) {
+    assert.match(home, new RegExp('href="case-studies/' + slug + '/"'), slug + " case study is not linked from the served HTML");
+  }
+  // and the client must not throw that markup away on load
+  const app = await read("app.js");
+  assert.match(app, /grid\.dataset\.renderedLanguage!==language/, "app.js should hydrate the served cards, not re-render them");
+});
+
+test("every case study is a document a crawler and a link preview can read", async () => {
+  // These were 730-byte files whose entire <body> was one <script> tag, and the
+  // Arabic edition existed only as a localStorage flag on the English URL — a
+  // translation no search engine and no shared link could ever reach.
+  const editions = [
+    { language: "ar", dir: (slug) => "ar/case-studies/" + slug + "/", base: "../../../", home: "../../index.html" },
+    { language: "en", dir: (slug) => "case-studies/" + slug + "/", base: "../../", home: "../../index.html" }
+  ];
+
+  for (const slug of slugs) {
+    for (const { language, dir, base, home } of editions) {
+      const where = dir(slug) + "index.html";
+      const page = await read(where);
+      const self = "https://kareemswidan.github.io/" + (language === "ar" ? "ar/" : "") + "case-studies/" + slug + "/";
+
+      assert.ok(page.length > 5000, where + " is " + page.length + " bytes — the body is not rendered");
+      assert.equal((page.match(/<h1>/g) || []).length, 1, where + " needs exactly one h1");
+      assert.match(page, /class="shell caseHero"/, where + " is missing the rendered hero");
+      assert.match(page, new RegExp('<html lang="' + language + '"'), where + " is not marked as " + language);
+      assert.match(page, new RegExp('<link rel="canonical" href="' + self.replace(/[.]/g, "\\.") + '">'), where + " has no canonical");
+      assert.match(page, /<meta name="description" content="[^"]{60,}">/, where + " has no usable description");
+      assert.match(page, /<meta property="og:image" content="https:\/\/kareemswidan\.github\.io\/media\/case-heroes\/[^"]+\.webp">/, where + " has no share image");
+      assert.match(page, /"@type": "Article"/, where + " has no structured data");
+      assert.match(page, new RegExp('data-project="' + slug + '"'), where + " lost its project hook");
+      assert.match(page, new RegExp('data-rendered-language="' + language + '"'), where);
+
+      // each edition points at the other, and is canonical to itself
+      assert.match(page, new RegExp('hreflang="en" href="https://kareemswidan\\.github\\.io/case-studies/' + slug + '/"'), where);
+      assert.match(page, new RegExp('hreflang="ar" href="https://kareemswidan\\.github\\.io/ar/case-studies/' + slug + '/"'), where);
+
+      // a page three directories down needs deeper relative paths than one two
+      // down; getting this wrong 404s every screenshot on the page
+      assert.match(page, new RegExp('href="' + base.replace(/[.]/g, "\\.") + 'case-study\\.css'), where + " loads the stylesheet from the wrong depth");
+      assert.match(page, new RegExp('href="' + home.replace(/[.]/g, "\\.") + '#projects"'), where + " links back to the wrong portfolio");
+      for (const asset of page.match(/src="((?:\.\.\/)+)media\//g) || []) {
+        assert.equal(asset, 'src="' + base + 'media/', where + " reaches media from the wrong depth");
+      }
+
+      // the renderer is a build-time module now; only the tiny runtime ships
+      assert.doesNotMatch(page, /case-study\.js/, where + " should not ship the 48KB renderer");
+      assert.match(page, /case-study-page\.js/, where + " is missing its runtime");
+      // and the theme has to land before the first paint of a rendered body
+      assert.match(page, /localStorage\.getItem\("portfolioTheme"\)/, where + " will flash a white page at a dark-mode reader");
+    }
+  }
+
+  const sitemap = await read("sitemap.xml");
+  for (const slug of slugs) {
+    assert.match(sitemap, new RegExp("<loc>https://kareemswidan\\.github\\.io/ar/case-studies/" + slug + "/</loc>"), slug);
+  }
+});
+
+test("Arabic has its own URL, its own canonical and its own metadata", async () => {
+  // hreflang pointed at "?lang=ar" — a URL whose canonical said "/", which asks
+  // a search engine to collapse the Arabic page into the English one and index
+  // neither the Arabic title nor the Arabic copy.
+  const [home, arabic, sitemap] = await Promise.all([read("index.html"), read("ar/index.html"), read("sitemap.xml")]);
+
+  assert.match(home, /<link rel="alternate" hreflang="ar" href="https:\/\/kareemswidan\.github\.io\/ar\/">/);
+  assert.doesNotMatch(home, /hreflang="ar" href="[^"]*\?lang=ar"/);
+  assert.match(sitemap, /<loc>https:\/\/kareemswidan\.github\.io\/ar\/<\/loc>/);
+
+  assert.match(arabic, /<html lang="ar" dir="rtl" data-base="\.\.\/">/);
+  assert.match(arabic, /<link rel="canonical" href="https:\/\/kareemswidan\.github\.io\/ar\/">/);
+  assert.match(arabic, /<meta property="og:url" content="https:\/\/kareemswidan\.github\.io\/ar\/">/);
+  assert.match(arabic, /<meta property="og:locale" content="ar_PS">/);
+  assert.match(arabic, /<title>كريم سويدان \| مطوّر Full-Stack<\/title>/);
+  assert.match(arabic, /<meta name="description" content="كريم سويدان/);
+
+  // the body has to be Arabic too, not English copy under an Arabic title
+  assert.match(arabic, /مطوّر فل ستاك/);
+  assert.match(arabic, /منتجات صُممت لتعمل/);
+  assert.match(arabic, /data-rendered-language="ar"/);
+  assert.doesNotMatch(arabic, /Products built to work/);
+
+  // it lives one directory down, so its relative links have to move with it
+  assert.match(arabic, /<script src="\.\.\/app\.js/);
+  assert.match(arabic, /href="\.\.\/style\.css/);
+  assert.match(arabic, /href="\.\.\/case-studies\/smartstay\/"/);
+  assert.doesNotMatch(arabic, /src="media\/project-mockups/);
+
+  // and the served document decides the language, not a stored preference
+  const app = await read("app.js");
+  assert.match(app, /const pageLanguage = document\.documentElement\.lang === "ar"/);
+});
+
+test("icons ship with the page instead of a third-party font", async () => {
+  const [home, app, sprite] = await Promise.all([read("index.html"), read("app.js"), read("assets/icons.svg")]);
+
+  // a render-blocking stylesheet plus a 176KB webfont from a CDN, for 41 glyphs
+  assert.doesNotMatch(home, /cdn\.jsdelivr\.net/);
+  assert.doesNotMatch(home, /bootstrap-icons/i);
+  assert.match(home, /<!-- build:icons -->/);
+  assert.match(sprite, /Bootstrap Icons v1\.11\.3 — MIT License/, "the vendored sprite must keep its licence notice");
+
+  // "bi-filetype-ts" is not a Bootstrap Icons name; it rendered as an empty box
+  const referenced = new Set([...(home + app).matchAll(/href="#(bi-[a-z0-9-]+)"/g)].map((m) => m[1]));
+  assert.ok(referenced.size > 30, "expected the page to reference the icon set");
+  const missing = [...referenced].filter((id) => !sprite.includes('id="' + id + '"'));
+  assert.deepEqual(missing, [], "every referenced glyph needs a symbol in the sprite");
+  assert.doesNotMatch(home + app, /bi-filetype-ts"/);
+
+  // className on an SVGElement is read-only, so the theme swap cannot use it
+  assert.doesNotMatch(app, /icon\.className=/);
+  assert.match(app, /icon\.setAttribute\("class"/);
+});
+
+test("the page still renders when the script does not", async () => {
+  const [home, styles] = await Promise.all([read("index.html"), read("style.css")]);
+  // every revealed block starts at opacity 0 and is switched on by an observer
+  assert.match(styles, /\[data-reveal\] \{[^}]*opacity: 0/);
+  assert.match(home, /<noscript>[\s\S]*?\[data-reveal\]\{opacity:1;transform:none\}[\s\S]*?<\/noscript>/,
+    "without a no-script fallback the whole page renders blank");
+});
+
+test("a project link says whether it opens an application or a walkthrough", async () => {
+  // LexiGuard, Nexora and DOZO link to a static click-through export of a
+  // backend app. Labelling that "Public deployment available" next to "Real
+  // registration and login" is the one claim on this page a recruiter can
+  // disprove in a single click.
+  const [app, home] = await Promise.all([read("app.js"), read("index.html")]);
+  const kinds = [...app.matchAll(/deployment:"(app|walkthrough)"/g)].map((m) => m[1]);
+  assert.equal(kinds.length, 6, "every project must declare what its live link opens");
+  assert.equal(kinds.filter((kind) => kind === "walkthrough").length, 3);
+
+  assert.equal((home.match(/Static walkthrough — backend not hosted/g) || []).length, 3);
+  assert.equal((home.match(/Live application, publicly deployed/g) || []).length, 3);
+  assert.equal((home.match(/>Open walkthrough</g) || []).length, 3);
+  assert.doesNotMatch(home, /Public deployment available/);
+});
+
+test("a card's three stats say three things its evidence line does not", async () => {
+  // "15/15 Laravel tests" sat directly above "15/15 Laravel tests passing", and
+  // Velora showed "06/06 checks passing" above "22/22 checks on the live
+  // deployment" — two different numbers for the same thing on one card.
+  const app = await read("app.js");
+  const outcomes = app.slice(app.indexOf("const projectOutcomes"), app.indexOf("const projectCategories"));
+  const evidence = [...app.matchAll(/evidence:\{en:"(\d+)\/(\d+)/g)].map((m) => m[1] + "/" + m[2]);
+  assert.equal(evidence.length, 6, "every project needs a reproducible ratio");
+
+  for (const ratio of evidence) {
+    const padded = ratio.split("/").map((part) => part.padStart(2, "0")).join("/");
+    assert.ok(!outcomes.includes('value:"' + padded + '"'), "a card stat repeats its own evidence ratio " + padded);
+  }
+  // Velora runs 6 tests: tests/core.test.ts and tests/security.test.ts, 3 each
+  assert.match(app, /evidence:\{en:"6\/6 automated tests passing"/);
+  assert.doesNotMatch(app, /22\/22/);
+});
+
+test("a changed stylesheet or script cannot be served under a stale cache token", async () => {
+  // style.css sat at "?v=19" and app.js at "?v=23", bumped by hand. Editing
+  // either without remembering the bump serves a returning visitor the new HTML
+  // against their cached old stylesheet, and the page arrives unstyled. The
+  // build derives the token from the file, so the two cannot come apart.
+  const { createHash } = await import("node:crypto");
+  const hash = async (file) => createHash("sha1").update(await read(file)).digest("hex").slice(0, 8);
+
+  const home = await read("index.html");
+  for (const file of ["style.css", "theme.css", "case-card.css", "app.js"]) {
+    const expected = await hash(file);
+    assert.match(
+      home,
+      new RegExp('(href|src)="' + file.replace(".", "\\.") + '\\?v=' + expected + '"'),
+      file + " is served under a token that does not match its contents — run npm run build"
+    );
+  }
+
+  const arabic = await read("ar/index.html");
+  assert.match(arabic, new RegExp('href="\\.\\./style\\.css\\?v=' + (await hash("style.css")) + '"'));
+  assert.match(arabic, new RegExp('src="\\.\\./app\\.js\\?v=' + (await hash("app.js")) + '"'));
+
+  for (const slug of slugs) {
+    for (const [dir, base] of [["case-studies/" + slug + "/", "../../"], ["ar/case-studies/" + slug + "/", "../../../"]]) {
+      const page = await read(dir + "index.html");
+      const prefix = base.replace(/\./g, "\\.");
+      assert.match(page, new RegExp('href="' + prefix + 'case-study\\.css\\?v=' + (await hash("case-study.css")) + '"'), dir);
+      assert.match(page, new RegExp('src="' + prefix + 'case-study-page\\.js\\?v=' + (await hash("case-study-page.js")) + '"'), dir);
+    }
+  }
+
+  // the legacy product-tour pages load the same stylesheet
+  for (const tour of ["smartstay.html", "velora.html", "electrical.html"]) {
+    assert.match(
+      await read(tour),
+      new RegExp('href="style\\.css\\?v=' + (await hash("style.css")) + '"'),
+      tour + " serves the tour against a stale stylesheet"
+    );
+  }
+
+  // and nothing may go back to a hand-kept number
+  assert.doesNotMatch(home, /\?v=\d{1,3}"/, "cache tokens must be derived, not hand-numbered");
+});
+
+test("certifications are published as verifiable credentials, not decoration", async () => {
+  // The certificates arrived as two PDF exports. A PDF proves nothing on its
+  // own; each Credly badge page carries the issuer, the holder's name and the
+  // issue date, so the link is the part that does the work.
+  const [home, arabic, app, cv] = await Promise.all([
+    read("index.html"), read("ar/index.html"), read("app.js"), read("cv.html")
+  ]);
+
+  const badges = [
+    ["IBM RAG and Agentic AI Professional Certificate", "1f0d6696-b967-4f76-87a7-1071183ed76e", "media/credentials/ibm-rag-agentic-ai.webp"],
+    ["IBM AI Developer Professional Certificate", "b39026de-ade7-4b01-87b7-6b785c13248f", "media/credentials/ibm-ai-developer.webp"]
+  ];
+
+  for (const [name, badge, image] of badges) {
+    const verify = "https://www.credly.com/badges/" + badge;
+    await access(new URL(image, root));
+    for (const [where, page] of [["index.html", home], ["ar/index.html", arabic], ["cv.html", cv]]) {
+      assert.ok(page.includes(name), where + " is missing " + name);
+      assert.ok(page.includes(verify), where + " does not link the Credly badge for " + name);
+    }
+    assert.match(app, new RegExp(image.replace(/[/.]/g, "\$&")), "the badge image is not referenced");
+  }
+
+  // the rail is server-rendered in both languages, like everything else
+  assert.match(home, /<!-- build:certifications -->/);
+  assert.equal((home.match(/class="certificationCard"/g) || []).length, 2);
+  assert.equal((arabic.match(/class="certificationCard"/g) || []).length, 2);
+  assert.match(arabic, /أغسطس 2026/, "the Arabic rail should carry Arabic dates");
+
+  // hotlinking images.credly.com would repeat the raw.githubusercontent mistake:
+  // a third-party host that rate limits, in a page that has to render for a recruiter
+  assert.doesNotMatch(home + arabic, /images\.credly\.com/);
+
+  // and a search engine should be able to attribute the credential
+  const structured = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const credentials = structured.mainEntity.hasCredential;
+  assert.equal(credentials.length, 2);
+  for (const credential of credentials) {
+    assert.equal(credential["@type"], "EducationalOccupationalCredential");
+    assert.match(credential.url, /credly\.com\/badges\//);
+    assert.equal(credential.recognizedBy.name, "IBM");
+  }
+});
+
+test("the downloadable CVs say what the web CV says", async () => {
+  // The two PDFs that shipped before were built by ReportLab from a script that
+  // is not in this repo. Nothing could be corrected in them, so adding the IBM
+  // certificates to cv.html left the copy a recruiter downloads out of date —
+  // and the downloaded copy is the one that gets read.
+  const { createHash } = await import("node:crypto");
+  const lock = JSON.parse(await read("cv-pdf.lock.json"));
+  const current = createHash("sha1").update(await read("cv.html")).digest("hex");
+
+  assert.equal(lock.source, "cv.html");
+  assert.equal(lock.sha1, current, "cv.html changed since the PDFs were built — run npm run cv:pdf");
+
+  for (const file of lock.editions) {
+    const pdf = await readFile(new URL(file, root), "latin1");
+    assert.match(pdf, /^%PDF-/, file + " is not a PDF");
+    // Skia is Chromium's renderer: proof it came from scripts/cv-pdf.mjs and can
+    // be rebuilt, rather than being another binary nobody can edit
+    assert.match(pdf, /\/Producer\s*\(Skia\/PDF/, file + " was not generated from cv.html");
+    const pages = (pdf.match(/\/Type\s*\/Page[^s]/g) || []).length;
+    assert.ok(pages > 0 && pages <= 2, file + " should be one or two pages, got " + pages);
+  }
+
+  // both editions are linked from the site, and the source carries the section
+  const [home, cv] = await Promise.all([read("index.html"), read("cv.html")]);
+  assert.match(cv, /<h2>CERTIFICATIONS<\/h2>/);
+  assert.match(home, /Kareem_Swidan_Full_Stack_CV\.pdf/);
+  assert.match(home, /Kareem_Swidan_ATS_CV\.pdf/);
 });
