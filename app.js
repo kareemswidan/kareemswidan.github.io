@@ -429,23 +429,63 @@ function setupHeadlineRotator(language){
   },4200);
 }
 
-// A few pixels of drift on the portrait as the hero scrolls past. Transform
-// only, so it never moves the layout the portrait test measures.
-function setupPortraitDrift(){
+// The portrait changes pose as the hero scrolls past, and the card lifts with
+// it. The frames layer over the <img> already in the markup, so a reader with
+// no script, or with motion turned off, keeps the still portrait the page was
+// built around instead of an empty box.
+const PORTRAIT_FRAMES=3;
+
+function setupPortraitSequence(){
   const card=document.querySelector(".portraitCard");
-  if(!card||reduceMotion)return;
-  let queued=false;
-  const move=()=>{
-    queued=false;
-    const seen=Math.min(1,Math.max(0,window.scrollY/700));
-    card.style.transform="translate3d(0,"+(seen*-16).toFixed(2)+"px,0)";
-  };
-  window.addEventListener("scroll",()=>{
-    if(queued)return;
-    queued=true;
-    requestAnimationFrame(move);
-  },{passive:true});
-  move();
+  const base=card&&card.querySelector("img");
+  if(!card||!base||reduceMotion)return;
+
+  const stack=document.createElement("div");
+  stack.className="portraitSequence";
+  stack.setAttribute("aria-hidden","true");
+  const frames=[];
+  for(let i=1;i<=PORTRAIT_FRAMES;i++){
+    const frame=new Image();
+    frame.src=basePath+"media/portrait-sequence/frame-"+i+".webp";
+    frame.alt="";
+    frame.decoding="async";
+    frame.style.opacity=i===1?"1":"0";
+    frames.push(frame);
+    stack.append(frame);
+  }
+
+  // Wait for every frame. Swapping to a half-loaded sequence blanks the card on
+  // exactly the scroll the effect exists to reward.
+  Promise.all(frames.map(frame=>frame.decode().catch(()=>null))).then(ready=>{
+    if(ready.some(result=>result===null))return;
+    base.insertAdjacentElement("afterend",stack);
+    card.classList.add("hasSequence");
+
+    // Finish the turn while the portrait is still on screen: a longer range ran
+    // past the bottom of the card and the last poses were never seen.
+    const range=Math.max(240,card.getBoundingClientRect().height*0.6);
+    let showing=-1;
+    let queued=false;
+
+    const draw=()=>{
+      queued=false;
+      const seen=Math.min(1,Math.max(0,window.scrollY/range));
+      card.style.transform="translate3d(0,"+(seen*-16).toFixed(2)+"px,0)";
+      // One frame at a time. Cross-fading poses this far apart superimposes two
+      // faces — two sets of eyes — instead of reading as a turn.
+      const next=Math.round(seen*(PORTRAIT_FRAMES-1));
+      if(next===showing)return;
+      showing=next;
+      frames.forEach((frame,i)=>{frame.style.opacity=i===next?"1":"0";});
+    };
+
+    window.addEventListener("scroll",()=>{
+      if(queued)return;
+      queued=true;
+      requestAnimationFrame(draw);
+    },{passive:true});
+    draw();
+  });
 }
 
 function setupContactForm(){
@@ -555,6 +595,6 @@ translatePage(currentLanguage);
 observeReveals();
 animateProofCounters();
 setupHeadlineRotator(currentLanguage);
-setupPortraitDrift();
+setupPortraitSequence();
 setupNavigationSpy();
 setupContactForm();

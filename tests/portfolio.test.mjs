@@ -701,10 +701,24 @@ test("the hero motion degrades to a complete page without it", async () => {
   // reserving the height first is what keeps the swap from nudging the hero
   assert.match(app, /line\.style\.minHeight/, "the rotating line must reserve its height");
   assert.match(app, /if\(reduceMotion\)return;[\s\S]{0,80}line\.style\.transition/, "rotation must stop for reduced motion");
-  assert.match(app, /function setupPortraitDrift\(\)\{[\s\S]{0,120}reduceMotion\)return/, "the drift must stop for reduced motion");
+  assert.match(app, /function setupPortraitSequence\(\)\{[\s\S]{0,200}reduceMotion\)return/, "the sequence must stop for reduced motion");
   // transform only: the portrait's box is measured by the layout suite
   assert.match(app, /card\.style\.transform="translate3d/);
   assert.doesNotMatch(app, /card\.style\.(top|marginTop)=/);
+
+  // The poses are 45 degrees apart. Cross-fading them superimposes two faces —
+  // two sets of eyes — instead of reading as a turn, so exactly one frame is
+  // ever visible. Interpolating between them does not work either: ffmpeg's
+  // motion estimation reproduced the source frames unchanged.
+  assert.match(app, /frame\.style\.opacity=i===next\?"1":"0"/, "poses must hard-cut, never cross-fade");
+  assert.doesNotMatch(app, /String\(1-blend\)/, "the cross-fade produced a double exposure and must not come back");
+
+  // the still portrait in the markup is what a reader without the sequence gets
+  assert.match(app, /base\.insertAdjacentElement\("afterend",stack\)/);
+  assert.match(styles, /\.portraitCard\.hasSequence > img \{ visibility: hidden; \}/);
+  for (let i = 1; i <= 3; i++) {
+    await access(new URL("media/portrait-sequence/frame-" + i + ".webp", root));
+  }
 
   // the wordmark is the name again as decoration, so it must not be read out,
   // and it is one unbreakable phrase, so the footer has to clip it

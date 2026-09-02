@@ -703,3 +703,16 @@ footer a:hover { color: var(--accent); }
 .certificationFocus { margin: 0 0 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .certificationVerify { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; }
 .certificationVerify:hover { text-decoration: underline; }
+
+/* Scrubbed portrait poses, layered over the still <img> in the markup. The
+   still stays underneath: it is what a reader without script, or with motion
+   turned off, sees, and it covers the stack while the frames decode. */
+.portraitSequence { position: absolute; inset: 0; }
+.portraitSequence img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portraitCard.hasSequence > img { visibility: hidden; }
