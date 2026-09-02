@@ -466,7 +466,24 @@ body.navOpen .menuToggle span:last-child { translate: 0 0; transform: rotate(-45
 .formSocials a:hover { color: var(--accent-bright); transform: translateY(-3px) rotate(-5deg); border-color: var(--accent-bright); background: rgba(66,216,189,.1); }
 .contactSubmit { min-height: 43px; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--accent-bright); color: #09211d; cursor: pointer; font-size: 9px; font-weight: 850; transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease; }
 .contactSubmit:hover { transform: translateY(-3px); background: #72e6cf; box-shadow: 0 12px 25px rgba(66,216,189,.18); }
-footer { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+.footerRow { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+/* The name set large enough to read as a mark rather than a label. It is one
+   long unbreakable word pair, so the footer clips it rather than letting it
+   push the page sideways. */
+.footerWordmark {
+  overflow: hidden;
+  margin: 26px 0 0;
+  color: var(--line);
+  font-size: clamp(38px, 10.4vw, 132px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+[dir="rtl"] .footerWordmark { letter-spacing: 0; }
 footer a { font-weight: 800; transition: color .2s; }
 footer a:hover { color: var(--accent); }
 .footerLinks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }

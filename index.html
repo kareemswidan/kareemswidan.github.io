@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=ece47289">
+  <link rel="stylesheet" href="style.css?v=0e334e41">
   <link rel="stylesheet" href="theme.css?v=a80bd229">
   <link rel="stylesheet" href="case-card.css?v=fe1554fc">
   <noscript>
@@ -205,7 +205,7 @@
 
     <section class="metrics proofStrip shell" aria-label="Profile highlights" data-i18n-aria="aria.profileHighlights" data-reveal>
       <div><strong data-count="6">06</strong><span data-i18n="metrics.projects">Live projects</span></div>
-      <div><strong data-count="34">34</strong><span data-i18n="metrics.tests">Automated checks</span></div>
+      <div><strong data-count="35">35</strong><span data-i18n="metrics.tests">Automated checks</span></div>
       <div><strong>AR / EN</strong><span data-i18n="metrics.bilingual">Bilingual products</span></div>
       <div><strong>RTL / LTR</strong><span data-i18n="metrics.directions">Native directions</span></div>
       <div><strong>CI</strong><span data-i18n="metrics.ci">Verified builds</span></div>
@@ -436,7 +436,7 @@
           <article class="verificationCard" data-reveal>
             <div class="proofIcon"><svg class="bi bi-patch-check" aria-hidden="true" focusable="false"><use href="#bi-patch-check"></use></svg></div>
             <p class="proofEyebrow" data-i18n="proof.qualityLabel">Verified quality</p>
-            <h3 data-i18n="proof.qualityTitle">34 automated checks passing</h3>
+            <h3 data-i18n="proof.qualityTitle">35 automated checks passing</h3>
             <div class="testMatrix" aria-label="Automated test results" data-i18n-aria="aria.testResults">
               <span><b>15/15</b> LexiGuard</span><span><b>6/6</b> Velora</span><span><b>5/5</b> SmartStay</span><span><b>11/11</b> DOZO</span><span><b>4/4</b> Nexora</span><span><b>3/3</b> Electrical</span>
             </div>
@@ -541,15 +541,20 @@
   </dialog>
 
   <footer class="shell">
-    <span>&copy; 2026 Kareem Swidan</span>
-    <span data-i18n="footer.note">Designed with care. Built with code.</span>
-    <span class="footerLinks">
-      <a href="cv.html" data-i18n="footer.cvWeb">CV (web)</a>
-      <a href="Kareem_Swidan_ATS_CV.pdf" target="_blank" rel="noreferrer" data-i18n="footer.cvAts">ATS CV (PDF)</a>
-    </span>
-    <a href="#top" data-i18n="footer.back">Back to top ↑</a>
+    <!-- The name is already in the header and the copyright line; this is the
+         same word set as type, so it is decoration and hidden from readers. -->
+    <p class="footerWordmark" aria-hidden="true">Kareem Swidan</p>
+    <div class="footerRow">
+      <span>&copy; 2026 Kareem Swidan</span>
+      <span data-i18n="footer.note">Designed with care. Built with code.</span>
+      <span class="footerLinks">
+        <a href="cv.html" data-i18n="footer.cvWeb">CV (web)</a>
+        <a href="Kareem_Swidan_ATS_CV.pdf" target="_blank" rel="noreferrer" data-i18n="footer.cvAts">ATS CV (PDF)</a>
+      </span>
+      <a href="#top" data-i18n="footer.back">Back to top ↑</a>
+    </div>
   </footer>
 
-  <script src="app.js?v=650a00a8" defer></script>
+  <script src="app.js?v=3874825a" defer></script>
 </body>
 </html>

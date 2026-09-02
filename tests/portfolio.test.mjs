@@ -677,3 +677,40 @@ test("the CV generators live in the repo, so the PDFs can be corrected", async (
   assert.match(home, /Kareem_Swidan_Full_Stack_CV\.pdf/);
   assert.match(home, /Kareem_Swidan_ATS_CV\.pdf/);
 });
+
+test("the hero motion degrades to a complete page without it", async () => {
+  const [home, arabic, app, styles] = await Promise.all([
+    read("index.html"), read("ar/index.html"), read("app.js"), read("style.css")
+  ]);
+
+  // The rotating line must start from the sentence that is actually in the
+  // served HTML, or a reader with motion off — or with no JavaScript — gets a
+  // different headline than the one the markup promises, and the h1 flashes.
+  const servedEn = home.match(/<h1 data-i18n="hero\.name">[^<]*<br><em>([^<]+)<\/em><\/h1>/);
+  const servedAr = arabic.match(/<h1 data-i18n="hero\.name">[^<]*<br><em>([^<]+)<\/em><\/h1>/);
+  assert.ok(servedEn && servedAr, "both editions need the headline in their markup");
+
+  const rotations = app.slice(app.indexOf("const heroRotations="), app.indexOf("const caseStudySlugs="));
+  for (const [language, served] of [["en", servedEn[1]], ["ar", servedAr[1]]]) {
+    const list = rotations.match(new RegExp(language + ':\\["([^"]+)"'));
+    assert.ok(list, language + " needs rotation phrases");
+    assert.equal(list[1], served, language + " rotation must begin with the phrase in the HTML");
+  }
+  assert.equal((rotations.match(/"/g) || []).length / 2, 8, "both languages need the same four phrases");
+
+  // reserving the height first is what keeps the swap from nudging the hero
+  assert.match(app, /line\.style\.minHeight/, "the rotating line must reserve its height");
+  assert.match(app, /if\(reduceMotion\)return;[\s\S]{0,80}line\.style\.transition/, "rotation must stop for reduced motion");
+  assert.match(app, /function setupPortraitDrift\(\)\{[\s\S]{0,120}reduceMotion\)return/, "the drift must stop for reduced motion");
+  // transform only: the portrait's box is measured by the layout suite
+  assert.match(app, /card\.style\.transform="translate3d/);
+  assert.doesNotMatch(app, /card\.style\.(top|marginTop)=/);
+
+  // the wordmark is the name again as decoration, so it must not be read out,
+  // and it is one unbreakable phrase, so the footer has to clip it
+  for (const [where, page] of [["index.html", home], ["ar/index.html", arabic]]) {
+    assert.match(page, /<p class="footerWordmark" aria-hidden="true">Kareem Swidan<\/p>/, where + " is missing the wordmark");
+  }
+  assert.match(styles, /\.footerWordmark \{[^}]*overflow: hidden/, "the wordmark must be clipped, not push the page wide");
+  assert.match(styles, /\.footerWordmark \{[^}]*white-space: nowrap/);
+});
