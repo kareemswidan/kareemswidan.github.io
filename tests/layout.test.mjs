@@ -28,9 +28,7 @@ async function open(width = 1280, height = 860) {
 
 test("hero portrait is laid out to its 4:4.5 box, not its intrinsic height", async () => {
   const page = await open();
-  // the direct child is the still portrait in the markup; the scrubbed poses
-  // are decorative siblings layered over it
-  const img = await page.locator(".portraitCard > img").boundingBox();
+  const img = await page.locator(".portraitCard img").boundingBox();
   const card = await page.locator(".portraitCard").boundingBox();
   const expected = img.width * 4.5 / 4;
 
