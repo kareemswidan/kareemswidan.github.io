@@ -13,8 +13,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = process.env.REPO || path.resolve(here, "../..");
 const { chromium } = createRequire(path.join(root, "package.json"))("playwright");
 const out = path.resolve(process.argv[2] || path.join(root, "media"));
-const langs = process.argv.slice(3).length ? process.argv.slice(3) : ["en", "ar"];
-const FPS = 60, WORKERS = 4, POSTER = 6.6, NAME = "karim-swidan-showreel-v19";
+const langs = process.argv.slice(3).length ? process.argv.slice(3) : ["en"];
+const FPS = 60, WORKERS = 4, POSTER = 6.6, NAME = "karim-swidan-showreel-v21";
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "showreel-"));
 const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: ["ignore", "inherit", "inherit"] });
 // Chromium's JPEGs are full-range BT.601; HD video is expected to be limited-range BT.709
@@ -52,7 +52,7 @@ for (const lang of langs) {
   fs.writeFileSync(list, parts.map(([, , file]) => `file '${file.replace(/\\/g, "/")}'`).join("\n"));
   const target = path.join(out, `${NAME}-${lang}.mp4`);
   ff(["-f", "concat", "-safe", "0", "-i", list, "-i", music, "-map", "0:v", "-map", "1:a", "-af", `volume=${gain.toFixed(2)}dB`, "-ar", "48000", "-c:a", "aac", "-b:a", "160k",
-    "-c:v", "libx264", "-preset", "slower", "-crf", "25", "-aq-mode", "3", "-pix_fmt", "yuv420p", ...tags, "-movflags", "+faststart", "-shortest", target]);
+    "-c:v", "libx264", "-preset", "slower", "-crf", "20", "-aq-mode", "3", "-pix_fmt", "yuv420p", ...tags, "-movflags", "+faststart", "-shortest", target]);
   ff(["-ss", String(POSTER), "-i", target, "-frames:v", "1", "-vf", "scale=1600:-2:in_color_matrix=bt709:out_color_matrix=bt601:out_range=full", "-q:v", "4", target.replace(".mp4", "-poster.jpg")]);
   console.log(path.basename(target), (fs.statSync(target).size / 1048576).toFixed(1) + " MB");
 }

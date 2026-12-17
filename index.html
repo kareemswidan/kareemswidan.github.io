@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>try{const t=localStorage.getItem("portfolioTheme");document.documentElement.dataset.theme=/^(light|dark|blend)$/.test(t)?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=59736e8c">
+  <link rel="stylesheet" href="style.css?v=ba55d1aa">
   <link rel="stylesheet" href="theme.css?v=b97d9a07">
   <link rel="stylesheet" href="case-card.css?v=fff93d80">
   <noscript>
@@ -257,7 +257,7 @@
         <!-- build:projects -->
     <article class="projectCard featuredProject" data-project-categories="fullstack business" data-reveal>
       <a class="projectMedia" href="case-studies/farahna/" aria-label="Case study: Farahna">
-        <picture><source media="(min-width: 781px)" srcset="media/project-mockups/farahna-mockup-square.webp"><img src="media/project-mockups/farahna-mockup.webp" alt="Farahna wedding-booking home page in Arabic on a monitor and in English on a phone" width="1600" height="900" loading="eager" decoding="async"></picture>
+        <img class="shotSquare" src="media/project-mockups/farahna-mockup-square.webp" alt="Farahna wedding-booking home page in Arabic on a monitor and in English on a phone" width="1200" height="1200" loading="lazy" decoding="async"><img class="shotWide" src="media/project-mockups/farahna-mockup.webp" alt="Farahna wedding-booking home page in Arabic on a monitor and in English on a phone" width="1600" height="900" loading="lazy" decoding="async">
         <span class="projectMediaIcon"><svg class="bi bi-arrow-up-right" aria-hidden="true" focusable="false"><use href="#bi-arrow-up-right"></use></svg></span>
       </a>
       <div class="projectBody">
@@ -573,11 +573,11 @@
       <div><p data-i18n="story.eyebrow">52-second showreel</p><h2 id="storyTitle" data-i18n="story.title">My products, in motion.</h2></div>
       <button id="storyClose" type="button" aria-label="Close video" data-i18n-aria="aria.closeVideo"><svg class="bi bi-x-lg" aria-hidden="true" focusable="false"><use href="#bi-x-lg"></use></svg></button>
     </div>
-    <video id="storyVideo" controls playsinline preload="none" poster="media/karim-swidan-showreel-v19-en-poster.jpg">
-      <source src="media/karim-swidan-showreel-v19-en.mp4" type="video/mp4">
+    <video id="storyVideo" controls playsinline preload="none" poster="media/karim-swidan-showreel-v21-en-poster.jpg">
+      <source src="media/karim-swidan-showreel-v21-en.mp4" type="video/mp4"><track kind="subtitles" src="media/karim-swidan-showreel-v21-ar.vtt" srclang="ar" label="Arabic" default>
       <p data-i18n="story.fallback">Your browser does not support the portfolio video.</p>
     </video>
-    <div class="storyMeta"><span><svg class="bi bi-translate" aria-hidden="true" focusable="false"><use href="#bi-translate"></use></svg><b data-i18n="story.languages">Arabic and English editions</b></span><span><svg class="bi bi-badge-hd" aria-hidden="true" focusable="false"><use href="#bi-badge-hd"></use></svg><b>1080p</b></span></div>
+    <div class="storyMeta"><span><svg class="bi bi-translate" aria-hidden="true" focusable="false"><use href="#bi-translate"></use></svg><b data-i18n="story.languages">English, with Arabic subtitles</b></span><span><svg class="bi bi-badge-hd" aria-hidden="true" focusable="false"><use href="#bi-badge-hd"></use></svg><b>1080p</b></span></div>
   </dialog>
 
   <footer class="shell">
@@ -595,6 +595,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=45ac8cc4" defer></script>
+  <script src="app.js?v=a6512c92" defer></script>
 </body>
 </html>

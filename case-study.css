@@ -150,7 +150,7 @@ h1, h2, h3 { text-wrap: balance; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
 /* an odd set opens on a full-width screen instead of ending on a gap */
 .gallery figure:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
-.gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.gallery img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 .gallery figcaption { margin-top: 11px; color: var(--muted); font-size: 14px; }
 .galleryTour { margin-top: 26px; font-weight: 700; }
 .galleryTour a { border-bottom: 2px solid var(--accent); color: var(--accent); }
