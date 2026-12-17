@@ -1,6 +1,6 @@
 // Build step.
 //
-// The six project cards and all six case studies used to exist only as
+// The project cards and all the case studies used to exist only as
 // JavaScript: index.html shipped an empty <div id="projectsGrid">, and each
 // case-studies/<slug>/index.html was a 730-byte file with an empty <body>. That
 // is fine for a browser and useless for everything else — a crawler, a LinkedIn
@@ -31,7 +31,7 @@ const write = async (path, body) => {
 };
 
 const SITE = "https://kareemswidan.github.io";
-const SLUGS = ["smartstay", "velora", "nexora", "lexiguard", "dozo", "electrical"];
+const SLUGS = ["farahna", "smartstay", "velora", "nexora", "lexiguard", "dozo", "electrical"];
 
 /* -------------------------------------------------------------------------- *
  * Loading the browser scripts in Node
@@ -142,7 +142,8 @@ const VERSIONED = ["style.css", "theme.css", "case-card.css", "app.js"];
 const versions = Object.fromEntries(await Promise.all(VERSIONED.map(async (f) => [f, await assetVersion(f)])));
 const caseStudyVersions = {
   "case-study.css": await assetVersion("case-study.css"),
-  "case-study-page.js": await assetVersion("case-study-page.js")
+  "case-study-page.js": await assetVersion("case-study-page.js"),
+  "case-study-demo.js": await assetVersion("case-study-demo.js")
 };
 
 function stampVersions(html) {
@@ -239,15 +240,23 @@ const missing = [...referenced].filter((id) => !sprite.includes(`id="${id}"`));
 if (missing.length) throw new Error(`assets/icons.svg has no symbol for: ${missing.join(", ")}`);
 
 const cards = portfolio.buildProjectsMarkup("en");
-if ((cards.match(/class="projectCard/g) || []).length !== 6) {
-  throw new Error(`expected 6 project cards, rendered ${(cards.match(/class="projectCard/g) || []).length}`);
+if ((cards.match(/class="projectCard/g) || []).length !== SLUGS.length) {
+  throw new Error(`expected ${SLUGS.length} project cards, rendered ${(cards.match(/class="projectCard/g) || []).length}`);
 }
 const badges = portfolio.buildCertificationsMarkup("en");
 if ((badges.match(/class="certificationCard"/g) || []).length !== portfolio.certifications.length) {
   throw new Error("a certification is missing from the rendered rail");
 }
+const stack = portfolio.buildStackMarkup("en");
+if ((stack.match(/<button /g) || []).length !== portfolio.stackSkills.length) {
+  throw new Error("a skill is missing from the rendered stack map");
+}
 const homeOut = stampVersions(
-  replaceRegion(replaceRegion(replaceRegion(home, "icons", sprite), "projects", cards), "certifications", badges)
+  replaceRegion(
+    replaceRegion(replaceRegion(replaceRegion(home, "icons", sprite), "projects", cards), "certifications", badges),
+    "stack",
+    stack
+  )
 );
 written.push(await write("index.html", homeOut));
 
@@ -283,7 +292,9 @@ const caseStudyUrl = (language, slug) => `${SITE}/${language === "ar" ? "ar/" : 
 
 for (const slug of SLUGS) {
   const study = caseStudies.studies[slug];
+  const name = (language) => (typeof study.title === "string" ? study.title : study.title[language]);
   if (!study) throw new Error(`case-study.js has no study named ${slug}`);
+  const { tags } = portfolio.projects[portfolio.caseStudySlugs.indexOf(slug)];
   // A JPEG at the 1200x630 card size, not the WebP the page itself renders:
   // LinkedIn does not reliably unfurl a WebP og:image, and a case-study link is
   // exactly what gets pasted into an application.
@@ -294,7 +305,7 @@ for (const slug of SLUGS) {
     const title = caseStudies.caseStudyTitle(study, language);
     const description = stripTags(study.summary[language]);
     const url = caseStudyUrl(language, slug);
-    const body = caseStudies.buildCaseStudyBody(study, language, "light", paths);
+    const body = caseStudies.buildCaseStudyBody(study, language, "light", { ...paths, tags });
 
     // A renderer that quietly returns undefined would publish empty pages that
     // still look fine in a browser, which is the exact failure this step exists
@@ -310,9 +321,9 @@ for (const slug of SLUGS) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escapeAttr(title)}</title>
   <meta name="description" content="${escapeAttr(description)}">
-  <meta name="author" content="Kareem Swidan">
+  <meta name="author" content="Karim Swidan">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#0b1817">
+  <meta name="theme-color" content="#f5f3ed">
   <link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="en" href="${caseStudyUrl("en", slug)}">
   <link rel="alternate" hreflang="ar" href="${caseStudyUrl("ar", slug)}">
@@ -324,7 +335,7 @@ for (const slug of SLUGS) {
   <meta property="og:image" content="${image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escapeAttr(study.title)} interface">
+  <meta property="og:image:alt" content="${escapeAttr(name(language))}${language === "ar" ? " — واجهة المنتج" : " interface"}">
   <meta property="og:locale" content="${edition.locale}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeAttr(title)}">
@@ -345,9 +356,9 @@ ${JSON.stringify(
     url,
     image,
     inLanguage: language,
-    author: { "@type": "Person", name: "Kareem Swidan", url: `${SITE}/` },
+    author: { "@type": "Person", name: "Karim Swidan", url: `${SITE}/` },
     mainEntityOfPage: url,
-    about: { "@type": "SoftwareApplication", name: study.title, url: study.live, applicationCategory: "WebApplication" }
+    about: { "@type": "SoftwareApplication", name: name(language), url: study.live, applicationCategory: "WebApplication" }
   },
   null,
   2
@@ -358,8 +369,9 @@ ${JSON.stringify(
   </script>
   <!-- The body is server-rendered now, so the stored theme has to land before
        first paint or a dark-mode reader gets a white page and then a flash. -->
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem("portfolioTheme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
-  <script src="${paths.base}case-study-page.js?v=${caseStudyVersions["case-study-page.js"]}" defer></script>
+  <script>try{const t=localStorage.getItem("portfolioTheme");document.documentElement.dataset.theme=/^(light|dark|blend)$/.test(t)?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){}</script>
+  <script src="${paths.base}case-study-page.js?v=${caseStudyVersions["case-study-page.js"]}" defer></script>${study.race ? `
+  <script src="${paths.base}case-study-demo.js?v=${caseStudyVersions["case-study-demo.js"]}" defer></script>` : ""}
 </head>
 <body data-project="${slug}" data-rendered-language="${language}">${body}</body>
 </html>
@@ -378,7 +390,11 @@ const arabicBody = replaceRegion(
   "projects",
   portfolio.buildProjectsMarkup("ar", "../")
 );
-const arabicWithBadges = replaceRegion(arabicBody, "certifications", portfolio.buildCertificationsMarkup("ar", "../"));
+const arabicWithBadges = replaceRegion(
+  replaceRegion(arabicBody, "certifications", portfolio.buildCertificationsMarkup("ar", "../")),
+  "stack",
+  portfolio.buildStackMarkup("ar", "../")
+);
 
 // The <head> is the half translatePage() never touches, and it is the only half
 // a search engine or a link unfurl reads. Each swap must land, or the Arabic
@@ -390,21 +406,23 @@ const EN_DESCRIPTION = "Bilingual, production-ready web products—from polished
 const arabicHead = [
   ['<html lang="en" dir="ltr">', '<html lang="ar" dir="rtl" data-base="../">'],
   [
-    '<meta name="description" content="Kareem Swidan — Full-Stack Developer building bilingual, production-ready web products.">',
+    '<meta name="description" content="Karim Swidan — Full-Stack Developer building bilingual, production-ready web products.">',
     '<meta name="description" content="كريم سويدان — مطوّر Full-Stack يبني منتجات ويب ثنائية اللغة جاهزة للإنتاج.">'
   ],
-  ["<title>Kareem Swidan | Full-Stack Developer</title>", `<title>${AR_TITLE}</title>`],
+  ["<title>Karim Swidan | Full-Stack Developer</title>", `<title>${AR_TITLE}</title>`],
   [`<link rel="canonical" href="${SITE}/">`, `<link rel="canonical" href="${SITE}/ar/">`],
-  ['<meta property="og:title" content="Kareem Swidan | Full-Stack Developer">', `<meta property="og:title" content="${AR_TITLE}">`],
+  ['<meta property="og:title" content="Karim Swidan | Full-Stack Developer">', `<meta property="og:title" content="${AR_TITLE}">`],
   [`<meta property="og:description" content="${EN_DESCRIPTION}">`, `<meta property="og:description" content="${AR_DESCRIPTION}">`],
   [`<meta property="og:url" content="${SITE}/">`, `<meta property="og:url" content="${SITE}/ar/">`],
-  ['<meta property="og:image:alt" content="Kareem Swidan — Full-Stack Developer">', '<meta property="og:image:alt" content="كريم سويدان — مطوّر Full-Stack">'],
+  ['<meta property="og:image:alt" content="Karim Swidan — Full-Stack Developer">', '<meta property="og:image:alt" content="كريم سويدان — مطوّر Full-Stack">'],
   ['<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="ar_PS">'],
   ['<meta property="og:locale:alternate" content="ar_PS">', '<meta property="og:locale:alternate" content="en_US">'],
-  ['<meta name="twitter:title" content="Kareem Swidan | Full-Stack Developer">', `<meta name="twitter:title" content="${AR_TITLE}">`],
+  ['<meta name="twitter:title" content="Karim Swidan | Full-Stack Developer">', `<meta name="twitter:title" content="${AR_TITLE}">`],
   [`<meta name="twitter:description" content="${EN_DESCRIPTION}">`, `<meta name="twitter:description" content="${AR_DESCRIPTION}">`],
-  // the projects grid and the certification rail both carry this marker
-  ['data-rendered-language="en"', 'data-rendered-language="ar"', 2]
+  // each edition plays its own cut of the showreel: the still and the film
+  ["karim-swidan-showreel-v19-en", "karim-swidan-showreel-v19-ar", 2],
+  // the projects grid, the stack map and the certification rail all carry this marker
+  ['data-rendered-language="en"', 'data-rendered-language="ar"', 3]
 ];
 
 let arabic = arabicWithBadges;

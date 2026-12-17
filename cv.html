@@ -3,24 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Kareem Swidan | Full-Stack Developer CV</title>
-  <meta name="description" content="Kareem Swidan — Full-Stack Developer CV: work experience, education, selected projects and technical skills.">
+  <title>Karim Swidan | Full-Stack Web Developer CV</title>
+  <meta name="description" content="Karim Swidan — Full-Stack Web Developer CV: featured projects, technical skills, education, experience and certifications.">
   <link rel="canonical" href="https://kareemswidan.github.io/cv.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <!-- This page is the one source of the CV. scripts/cv/build.mjs prints it to the PDF. -->
   <style>
-    body{margin:0;background:#e9edf1;font-family:Arial,sans-serif;color:#555}.page{width:min(900px,calc(100% - 28px));margin:28px auto;background:#fff;padding:48px;box-shadow:0 12px 35px #26384a22;border-top:10px solid #83aed5}.name{color:#0758a5;font-size:32px;font-weight:800;margin:0}.role{color:#222;font-weight:800;margin:4px 0 12px}.contact{font-size:14px;line-height:1.7}.contact a,.source{color:#0758a5}.section{margin-top:28px}.section h2{color:#0758a5;font-size:20px;margin:0 0 14px;border-bottom:1px solid #aaa;padding-bottom:7px}.entry{margin:0 0 18px}.entry h3{color:#0758a5;margin:0 0 3px;font-size:17px}.meta{font-weight:700;font-style:italic;color:#707070;margin:0 0 7px}.entry p{margin:4px 0}.entry ul{margin:7px 0;padding-left:22px}.skills p{margin:6px 0}.actions{width:min(900px,calc(100% - 28px));margin:20px auto;text-align:right}.actions a{display:inline-block;margin-inline-end:14px;padding:8px 0;color:#0758a5;font-weight:700;text-decoration:none}.actions a:hover{text-decoration:underline}.actions button{background:#0758a5;color:#fff;border:0;padding:11px 18px;border-radius:6px;font-weight:700;cursor:pointer}@media(max-width:650px){.page{padding:27px}.name{font-size:26px}}@media print{body{background:#fff}.actions{display:none}.page{width:auto;margin:0;padding:30px;box-shadow:none;border-top:0}.section{break-inside:avoid}}
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e9e4dc; color: #000; font-family: Inter, Arial, sans-serif; }
+    h1, h2, h3, p, ul { margin: 0; }
+    a { color: inherit; }
+
+    .actions { width: min(880px, calc(100% - 28px)); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px auto 0; font-size: 14px; font-weight: 600; }
+    .actions a, .actions button { min-height: 42px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #34101e; border-radius: 999px; background: none; color: #34101e; font: inherit; text-decoration: none; cursor: pointer; }
+    .actions a:first-child { margin-inline-end: auto; padding-inline: 0; border: 0; }
+    .actions .download { background: #4a1125; color: #fff; }
+    .actions a:focus-visible, .actions button:focus-visible { outline: 3px solid #7a2240; outline-offset: 3px; }
+
+    /* every size below is in em, so the same sheet works on screen and on A4 */
+    .sheet { width: min(880px, calc(100% - 28px)); margin: 18px auto 40px; padding: 48px 54px; background: #fff; box-shadow: 0 14px 40px rgba(52, 16, 30, .16); font-size: 12px; line-height: 1.42; }
+    .top { padding-bottom: .75em; border-bottom: .18em solid #000; text-align: center; }
+    .top h1 { font-size: 2.8em; line-height: 1.15; letter-spacing: .05em; }
+    .role { margin-top: .3em; font-size: 1.14em; font-weight: 600; }
+    .contact { margin-top: .4em; }
+    .contact a { white-space: nowrap; }
+    .contact b, .contact a { font-weight: 600; }
+    .bar { margin: 0 .45em; }
+    section { margin-top: .95em; }
+    h2 { padding-bottom: .24em; border-bottom: .08em solid #000; font-size: 1.16em; letter-spacing: .1em; text-transform: uppercase; }
+    h2 + * { margin-top: .5em; }
+    article + article { margin-top: .62em; }
+    .line { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5em; }
+    .line > :last-child { flex: 0 0 auto; }
+    h3 { font-size: 1.07em; font-weight: 700; }
+    h3 i, .place { font-size: .935em; font-style: italic; font-weight: 400; }
+    .place { font-size: 1em; }
+    .line a { font-weight: 600; }
+    ul { margin-top: .18em; padding-left: 1.5em; }
+    li { padding-left: .1em; }
+    li + li { margin-top: .12em; }
+
+    @media screen and (max-width: 640px) {
+      .sheet { padding: 28px 20px; font-size: 13px; line-height: 1.55; }
+      .top h1 { font-size: 2.2em; }
+      .contact a { display: inline-block; padding: .25em 0; }
+      .line { flex-wrap: wrap; gap: 0 1em; }
+    }
+    @media print {
+      body { background: #fff; }
+      .actions { display: none; }
+      .sheet { width: 210mm; margin: 0; padding: 33pt 38pt 0; box-shadow: none; font-size: 8.1pt; line-height: 1.42; }
+      article, section { break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
-  <div class="actions"><a href="./">← Portfolio</a><a href="Kareem_Swidan_Full_Stack_CV.pdf" target="_blank" rel="noreferrer">Designed CV (PDF)</a><a href="Kareem_Swidan_ATS_CV.pdf" target="_blank" rel="noreferrer">ATS CV (PDF)</a><button onclick="window.print()">Print / Save as PDF</button></div>
-  <main class="page">
-    <header><h1 class="name">KARIM AYMAN IBRAHIM SWIDAN</h1><p class="role">FULL-STACK DEVELOPER</p><div class="contact"><b>Phone:</b> +972 59 893 4925<br><b>Email:</b> <a href="mailto:kareemswidan11@gmail.com">kareemswidan11@gmail.com</a><br><b>Location:</b> Gaza, Palestine<br><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/kareem-swidan/">linkedin.com/in/kareem-swidan</a><br><b>GitHub:</b> <a href="https://github.com/kareemswidan">github.com/kareemswidan</a></div></header>
-    <section class="section"><h2>ABOUT ME</h2><p>Full-Stack Developer and Applied Information Technology graduate based in Gaza, Palestine. I develop bilingual, responsive products using React, Next.js, TypeScript, Node.js, REST APIs, and relational databases. My graduation project, SmartStay AI Palestine, is a three-role accommodation marketplace with AI-assisted planning, secure sessions, and database-level booking-conflict protection. Available immediately for remote and international Full-Stack Developer roles.</p></section>
-    <section class="section"><h2>WORK EXPERIENCE</h2><article class="entry"><h3>Web Development Intern - 180 Training Hours</h3><p class="meta">Electricity Company, Khan Younis | 01/08/2023 - 01/09/2023</p><p>Contributed to an internal electricity-company web system as part of a development team, working with database-backed operational information.</p><ul><li>Implemented responsive interface components and organized application data.</li><li>Participated in functional testing, issue resolution, and team task coordination.</li></ul></article></section>
-    <section class="section"><h2>EDUCATION</h2><article class="entry"><h3>Bachelor's Degree in Applied Information Technology</h3><p class="meta">Al-Aqsa University - College of Computer & Information Technology | 2025</p><p>Final grade: <b>81.7%</b>.</p></article></section>
-    <section class="section"><h2>SELECTED PROJECTS</h2><article class="entry"><h3>SmartStay AI Palestine - Graduation Project</h3><p class="meta">Next.js, React, TypeScript, Cloudflare Workers, D1, Drizzle ORM, Local AI</p><p>Bilingual accommodation marketplace with three user roles, AI planning, secure sessions, moderation workflows, and database-level booking-conflict protection.</p><a class="source" href="smartstay.html">Open product tour</a></article><article class="entry"><h3>Velora Mobility Marketplace</h3><p class="meta">Next.js, React, TypeScript, MySQL/MariaDB, Prisma ORM, Tailwind CSS</p><p>Multi-role vehicle-services marketplace with discovery, reservations, reviews, business operations, administration, and inventory-aware demo checkout.</p><a class="source" href="velora.html">Open product tour</a></article><article class="entry"><h3>Kareem Swidan Electrical Solutions</h3><p class="meta">HTML5, CSS3, JavaScript, Responsive Design, SEO</p><p>Responsive electrical-products website with catalog search, filters, product pages, and direct phone and WhatsApp contact flows.</p><a class="source" href="electrical.html">Open project</a></article></section>
-    <section class="section"><h2>CERTIFICATIONS</h2><article class="entry"><h3>IBM RAG and Agentic AI Professional Certificate</h3><p class="meta">IBM via Coursera — August 2026 — <a href="https://www.credly.com/badges/1f0d6696-b967-4f76-87a7-1071183ed76e">Verify on Credly</a></p><ul><li>Retrieval-augmented generation and agentic AI systems.</li></ul></article><article class="entry"><h3>IBM AI Developer Professional Certificate</h3><p class="meta">IBM via Coursera — August 2026 — <a href="https://www.credly.com/badges/b39026de-ade7-4b01-87b7-6b785c13248f">Verify on Credly</a></p><ul><li>Building and deploying AI-assisted applications.</li></ul></article></section>
-    <section class="section skills"><h2>TECHNICAL SKILLS</h2><p><b>Core Front-End:</b> HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Tailwind CSS, RTL/LTR interfaces</p><p><b>Core Back-End:</b> Node.js, Express.js, REST APIs, role-based workflows, secure server sessions</p><p><b>Data & Cloud:</b> MySQL, PostgreSQL, Prisma ORM, Drizzle ORM, Cloudflare D1/R2, Supabase</p><p><b>Additional:</b> PHP, Laravel, Vue.js, MongoDB, Firebase, Git, GitHub, Postman, Linux, testing</p></section>
-    <section class="section"><h2>LANGUAGES & ADDITIONAL INFORMATION</h2><p><b>Arabic:</b> Native | <b>English:</b> Upper-intermediate (B2, self-assessed)</p><p><b>Availability:</b> Immediately | <b>Work preference:</b> Remote or international | <b>Driving licence:</b> Valid</p></section>
+  <nav class="actions" aria-label="CV">
+    <a href="./">← Portfolio</a>
+    <a class="download" href="Karim_Swidan_CV.pdf" target="_blank" rel="noreferrer">Open the PDF</a>
+    <button type="button" onclick="window.print()">Print</button>
+  </nav>
+  <main class="sheet">
+    <header class="top">
+      <h1>KARIM SWIDAN</h1>
+      <p class="role">Full-Stack Web Developer<span class="bar">|</span>Next.js · Laravel · TypeScript</p>
+      <p class="contact">Based in Egypt, from Gaza, Palestine<span class="bar">|</span><a href="mailto:kareemswidan11@gmail.com">kareemswidan11@gmail.com</a><span class="bar">|</span>+972 59 893 4925<span class="bar">|</span><a href="https://kareemswidan.github.io/">Portfolio</a><span class="bar">|</span><a href="https://www.linkedin.com/in/kareem-swidan/">LinkedIn</a><span class="bar">|</span><a href="https://github.com/kareemswidan">GitHub</a></p>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p>Full-Stack Web Developer who takes bilingual Arabic and English products from the interface to the API, the database, automated tests and deployment. Worked across Farahna, a live wedding-booking platform for Gaza, on booking, deposits, digital invitations and dashboards. Available immediately for remote and international roles.</p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <article>
+        <div class="line"><h3>Bachelor's Degree in Applied Information Technology</h3><span>2025</span></div>
+        <div class="line"><p class="place">Al-Aqsa University, College of Computer and Information Technology</p><b>Final grade: 81.7%</b></div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div>
+        <p><b>Frontend:</b> React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML5/CSS3, Blade, Responsive Design, RTL/LTR Interfaces</p>
+        <p><b>Backend:</b> Laravel, PHP, Node.js, Express.js, REST APIs, Authentication, Role-Based Access Control (RBAC)</p>
+        <p><b>Databases &amp; Cloud:</b> PostgreSQL, MySQL, Redis, Prisma ORM, Drizzle ORM, Cloudflare Workers, D1 and R2</p>
+        <p><b>Testing &amp; Tools:</b> Playwright, PHPUnit, Vitest, Git, GitHub Actions, CI/CD, Docker, Postman, Linux</p>
+        <p><b>Also used:</b> Supabase, Firebase, MongoDB, Vue.js</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Featured Projects</h2>
+      <article>
+        <div class="line"><h3>Farahna <i>– Wedding-Booking Platform for Gaza</i></h3><a href="https://www.farahna-gaza.com/">Live Demo</a></div>
+        <p><b>Tech Stack:</b> Next.js, React, TypeScript, Tailwind CSS, Laravel, PHP, PostgreSQL, Redis, Docker</p>
+        <ul>
+          <li>Implemented 30-minute date holds on a live bilingual platform, so couples keep their hall, studio or salon while they pay the deposit by local transfer, then receive a QR ticket once the payment is verified.</li>
+          <li>Created 12 digital invitation templates that couples personalize and share by link, and worked on the one-booking-per-date rule, the customer and provider dashboards, the browser tests and the deployment.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="line"><h3>SmartStay AI Palestine <i>– Graduation Project, Accommodation Marketplace</i></h3><a href="https://smartstay-palestine.kareemswidan11.workers.dev/">Live Demo</a></div>
+        <p><b>Tech Stack:</b> Next.js, React, TypeScript, Cloudflare Workers, D1, R2, Drizzle ORM</p>
+        <ul>
+          <li>Contributed to three portals for guests, property owners and administrators, with secure sessions and role-aware APIs.</li>
+          <li>Implemented database checks that stop overlapping reservations, AI-assisted trip planning, and Arabic and English interfaces.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="line"><h3>Velora Mobility <i>– Vehicle-Services Marketplace</i></h3><a href="https://velora-mobility.kareemswidan11.workers.dev">Live Demo</a></div>
+        <p><b>Tech Stack:</b> Next.js, React, TypeScript, Prisma ORM, Cloudflare D1, Tailwind CSS</p>
+        <ul>
+          <li>Built a 13-page platform with separate portals for customers, business owners and administrators, JWT sessions and an audit log.</li>
+          <li>Added reservations with conflict checks, reviews and an inventory-aware demo checkout, all in Arabic and English.</li>
+        </ul>
+      </article>
+      <article>
+        <div class="line"><h3>LexiGuard AI <i>– Document Analysis Platform</i></h3><a href="https://kareem-product-suite.kareemswidan11.workers.dev/lexiguard">Live Demo</a></div>
+        <p><b>Tech Stack:</b> Laravel, PHP, MySQL, Blade, Sanctum, REST APIs</p>
+        <ul>
+          <li>Built a Laravel application that extracts text from PDF, DOC, DOCX and TXT files, flags risky clauses, and answers questions about the uploaded document in Arabic and English.</li>
+          <li>Checked document ownership on the server for every read, report, download and delete, covered by 15 passing feature tests.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <article>
+        <div class="line"><h3>Web Development Intern <i>– 180 training hours</i></h3><span>08/2023 – 09/2023</span></div>
+        <p class="place">Electricity Company, Khan Younis</p>
+        <ul>
+          <li>Built responsive interface components and organized database records for an internal web system, as part of a development team.</li>
+          <li>Took part in functional testing, issue resolution and team task coordination.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Certifications &amp; Training</h2>
+      <div>
+        <div class="line"><p><b>IBM RAG and Agentic AI Professional Certificate</b> – <i>IBM via Coursera, 08/2026</i></p><a href="https://www.credly.com/badges/1f0d6696-b967-4f76-87a7-1071183ed76e">Verify on Credly</a></div>
+        <div class="line"><p><b>IBM AI Developer Professional Certificate</b> – <i>IBM via Coursera, 08/2026</i></p><a href="https://www.credly.com/badges/b39026de-ade7-4b01-87b7-6b785c13248f">Verify on Credly</a></div>
+        <div class="line"><p><b>Web Development Course</b></p><span>01/2023 – 07/2023</span></div>
+        <div class="line"><p><b>Entrepreneurship and Freelancing Course</b></p><span>10/2022 – 11/2022</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>Arabic – Native<span class="bar">|</span>English – Upper-Intermediate (B2, self-assessed)</p>
+    </section>
   </main>
 </body>
 </html>

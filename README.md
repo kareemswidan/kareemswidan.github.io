@@ -1,21 +1,22 @@
-# Kareem Swidan — Portfolio
+# Karim Swidan — Portfolio
 
 Live at https://kareemswidan.github.io/
 
 [![CI](https://github.com/kareemswidan/kareemswidan.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/kareemswidan/kareemswidan.github.io/actions/workflows/ci.yml)
 
-Bilingual, responsive full-stack developer portfolio with six public projects, a two-page CV, light/dark themes, and an engineering case study for every project.
+Bilingual, responsive full-stack developer portfolio with seven projects, a one-page CV, three colour themes, and an engineering case study for every project.
 
 The portfolio also includes verified automated-test evidence, a privacy-safe academic recommendation, worldwide availability, structured profile data, a sitemap, a web app manifest and share metadata.
 
-![Kareem Swidan portfolio](https://kareemswidan.github.io/og.jpg)
+![Karim Swidan portfolio](https://kareemswidan.github.io/og.jpg)
 
 ## Highlights
 
-- Six detailed engineering case studies with responsive product screenshots.
+- Seven engineering case studies in their products' own colours. The Farahna one includes a playable illustration of its one-booking-per-date rule (`case-study-demo.js`).
+- An interactive stack map that traces each skill to the projects that use it, read from the same tags the project cards print.
 - Bilingual English/Arabic content with complete RTL/LTR behavior.
-- Accessible light and dark themes, reduced-motion support, and keyboard-friendly controls.
-- Downloadable ATS and visual CV editions, project tour video, and direct contact actions.
+- Three accessible themes (dark burgundy, warm sand with burgundy, light beige), reduced-motion support, and keyboard-friendly controls.
+- One-page downloadable CV, project tour video, and direct contact actions.
 - Search-engine metadata, Open Graph cards, sitemap, robots policy, and installable web app manifest.
 - Dependency-free static delivery through GitHub Pages with automated verification.
 
@@ -59,29 +60,29 @@ endpoint that accepts a JSON `POST`.
 
 ## CV
 
-`scripts/cv/` holds the two ReportLab generators that produce the PDFs, plus the
-portrait they embed. They were written outside this repo and never committed, so
-for a while the downloadable CV could not be corrected at all — and reprinting it
-from `cv.html` instead quietly dropped Core Competencies, the graduation-project
-entry, the training courses and the per-project links, because `cv.html` is the
-shorter document. Both are in version control now.
+`cv.html` is the one source of the CV. `scripts/cv/build.mjs` prints it to PDF,
+so the page and the download cannot disagree:
 
 ```bash
-pip install reportlab
 npm run cv:pdf
 ```
 
-That regenerates `Kareem_Swidan_Full_Stack_CV.pdf` (designed, two pages) and
-`Kareem_Swidan_ATS_CV.pdf` (single column, no colour, selectable text for
-applicant tracking systems).
+That writes `Karim_Swidan_CV.pdf`, plus the same file under the two names
+earlier applications link to. The script refuses to write a CV that runs past
+one page, and `npm test` fails when the PDFs are older than `cv.html`.
 
-ReportLab draws straight onto a canvas and never paginates, so a new section
-pushes content off the bottom of the page, where it still extracts as text and
-is simply invisible. `build_designed_cv.py` measures the final Y on both pages
-and refuses to write the file if either one clears the footer.
+## Showreel
 
-`cv.html` is a separate, shorter edition of the same CV. It is not the source
-for the PDFs.
+The 52-second film is drawn by `scripts/showreel/reel.html`, where every frame is
+a function of time, over a soundtrack synthesised by `music.py`. To rebuild both
+language editions after a project or a line of text changes:
+
+```bash
+node scripts/showreel/render.mjs
+```
+
+It needs ffmpeg and Python with numpy. Open `reel.html?lang=en&play` to watch it
+without rendering.
 
 ## Run and verify locally
 
