@@ -199,6 +199,66 @@ body.navOpen .menuToggle span:last-child { translate: 0 0; transform: rotate(-45
 }
 .hero h1 em { margin-top: .16em; color: var(--accent); font-family: inherit; font-size: .62em; line-height: 1.12; font-style: normal; font-weight: 500; letter-spacing: -.04em; }
 .heroLead { max-width: 560px; margin: 24px 0 0; color: var(--muted); font-size: 17px; line-height: 1.8; }
+/* The opening screen. It shows once per browser session, on a first visit with motion
+   on: the head script of index.html sets introOn, so without JavaScript there is no
+   screen. It takes about two seconds: the name opens from the centre, the role line
+   rises, a thin bar fills, and the screen closes with the band wipe the showreel uses.
+   A press or key press ends it at once (app.js). */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  place-items: center;
+  background: var(--deep);
+  color: var(--on-deep);
+}
+.introOn .intro { display: grid; animation: introShut .6s cubic-bezier(.65,0,.35,1) 1.7s both; }
+.introFrame { display: grid; justify-items: center; padding-inline: 24px; text-align: center; }
+.introName {
+  margin: 0;
+  font-size: clamp(44px, 9.5vw, 128px);
+  font-weight: 800;
+  letter-spacing: -.06em;
+  line-height: 1;
+  white-space: nowrap;
+  animation: introOpen .8s cubic-bezier(.65,0,.35,1) .12s both;
+}
+.introRole {
+  margin: 22px 0 0;
+  color: var(--accent-bright);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  animation: introRise .6s ease .45s both;
+}
+.introBar {
+  position: relative;
+  width: min(320px, 60vw);
+  height: 1px;
+  margin-top: 26px;
+  background: color-mix(in srgb, var(--on-deep) 22%, transparent);
+  overflow: hidden;
+}
+.introBar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-bright);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: introBar 1s cubic-bezier(.4,0,.2,1) .5s forwards;
+}
+[dir="rtl"] .introName { letter-spacing: 0; }
+[dir="rtl"] .introRole { letter-spacing: .02em; text-transform: none; }
+[dir="rtl"] .introBar::after { transform-origin: right; }
+html[lang="en"] .intro [lang="ar"],
+html[lang="ar"] .intro [lang="en"] { display: none; }
+@keyframes introOpen { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes introRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes introBar { to { transform: scaleX(1); } }
+@keyframes introShut { from { clip-path: inset(0 0 0 0); visibility: visible; } to { clip-path: inset(50% 0 50% 0); visibility: hidden; } }
 .heroActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 .button {
   min-height: 48px;
@@ -312,7 +372,29 @@ body.navOpen .menuToggle span:last-child { translate: 0 0; transform: rotate(-45
 .principlesGrid h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.035em; }
 .principlesGrid p { max-width: 470px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
 
-.projectsGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.projectsGrid { display: grid; gap: 56px; min-width: 0; }
+.projectsFeatured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.projectsFeatured.isSingle { grid-template-columns: minmax(0, 1fr); }
+.projectsFeatured[hidden],
+.projectsMore[hidden] { display: none !important; }
+.projectsMore { display: grid; gap: 22px; min-width: 0; }
+.projectsMoreHead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px; }
+.projectsEyebrow { margin: 0; color: var(--accent); font: 700 12px/1.3 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.projectsMoreHeading { margin: 12px 0 0; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -.045em; }
+.projectsNav { display: flex; align-items: center; gap: 10px; }
+.projectsCount { margin: 0; margin-inline-end: 8px; color: var(--muted); font: 700 12px/1 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+[dir="rtl"] :is(.projectsEyebrow, .projectsCount) { font-family: "IBM Plex Sans Arabic", Manrope, sans-serif; letter-spacing: 0; text-transform: none; }
+.carouselButton { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink); cursor: pointer; transition: transform .22s ease, border-color .22s ease, color .22s ease, opacity .22s ease; }
+.projectsGrid[data-carousel-ready] .carouselButton { display: grid; }
+.carouselButton svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.carouselButton:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+.carouselButton:disabled { opacity: .35; cursor: default; }
+[dir="rtl"] .carouselButton svg { transform: scaleX(-1); }
+/* Vertical room lets a lifted card and its shadow show. Sideways the track stays inside
+   the shell: the shell's side margin is 12px on phones, so a sideways bleed would run
+   past the viewport. */
+.projectsTrack { display: flex; gap: 22px; margin: -18px 0 -48px; padding: 18px 0 48px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.projectsTrack > .projectCard { flex: 0 0 min(360px, 80vw); scroll-snap-align: start; }
 .projectFilters { display: flex; flex-wrap: wrap; gap: 8px; margin: -18px 0 28px; }
 .projectFilters button { min-height: 39px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 750; transition: transform .22s ease, border-color .22s ease, color .22s ease, background-color .22s ease; }
 .projectFilters button:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
@@ -326,18 +408,10 @@ body.navOpen .menuToggle span:last-child { translate: 0 0; transform: rotate(-45
   background: var(--card);
   transition: transform .35s cubic-bezier(.2,.75,.2,1), box-shadow .35s, border-color .25s;
 }
-.featuredProject { grid-column: span 6; }
-.compactProject { grid-column: span 6; }
-.featuredProject:first-child { grid-column: 1 / -1; display: block; }
-.featuredProject:first-child .projectMedia { height: auto; aspect-ratio: 16 / 9; } .projectMedia .shotSquare { display: none; } @media (min-width: 1200px) { .featuredProject:first-child { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(390px, .85fr); } .featuredProject:first-child .projectMedia { aspect-ratio: 1 / 1; align-self: start; } .featuredProject:first-child .shotSquare { display: block; } .featuredProject:first-child .shotWide { display: none; } }
-.featuredProject:first-child .projectBody { display: flex; flex-direction: column; justify-content: center; padding: clamp(30px, 4vw, 52px); }
 .compactProject .projectMedia { height: auto; aspect-ratio: 16 / 9; }
 .compactProject .projectFeatures { display: none; }
 .compactProject .projectTags span:nth-child(n+5) { display: none; }
 .projectCard[hidden] { display: none !important; }
-.projectsGrid.isFiltered .projectCard:not([hidden]) { grid-column: span 6; display: block; }
-.projectsGrid.isFiltered .featuredProject:first-child .projectMedia { height: auto; aspect-ratio: 16 / 9; } .projectsGrid.isFiltered .featuredProject:first-child .shotSquare { display: none; } .projectsGrid.isFiltered .featuredProject:first-child .shotWide { display: block; }
-.projectsGrid.isFiltered .featuredProject:first-child .projectBody { display: block; padding: 25px; }
 .projectCard:hover,
 .projectCard:focus-within { transform: translateY(-10px); border-color: color-mix(in srgb, var(--accent) 68%, var(--line)); box-shadow: 0 32px 78px rgba(9,37,33,.18); }
 .projectMedia { position: relative; height: auto; aspect-ratio: 16 / 9; display: block; overflow: hidden; background: var(--accent-soft); }
@@ -588,12 +662,7 @@ footer a:hover { color: var(--accent); }
   .metrics div:nth-last-child(-n+2) { border-bottom: 0; }
   .metrics div:nth-child(3) { border-inline-end: 1px solid var(--line); }
   .sectionHeader { grid-template-columns: 1fr; gap: 20px; }
-  .projectsGrid { grid-template-columns: 1fr; }
-  .featuredProject,
-  .compactProject,
-  .featuredProject:first-child { grid-column: auto; display: block; }
-  .featuredProject:first-child .projectMedia { min-height: 0; height: auto; aspect-ratio: 16 / 9; }
-  .projectsGrid.isFiltered .featuredProject:first-child .projectMedia { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+  .projectsFeatured { grid-template-columns: minmax(0, 1fr); }
   .compactProject .projectMedia { height: auto; aspect-ratio: 16 / 9; }
   .compactProject .projectFeatures { display: grid; }
   .proofGrid { grid-template-columns: 1fr; }

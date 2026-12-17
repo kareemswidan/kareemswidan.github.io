@@ -33,9 +33,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>try{const t=localStorage.getItem("portfolioTheme");document.documentElement.dataset.theme=/^(light|dark|blend)$/.test(t)?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){}</script>
-  <link rel="stylesheet" href="../style.css?v=ba55d1aa">
+  <link rel="stylesheet" href="../style.css?v=32091b3d">
   <link rel="stylesheet" href="../theme.css?v=b97d9a07">
   <link rel="stylesheet" href="../case-card.css?v=fff93d80">
+  <script>try{if(!sessionStorage.getItem("introSeen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("introOn");sessionStorage.setItem("introSeen","1")}}catch(e){}</script>
   <noscript>
     <!-- Every revealed block starts at opacity:0 and is switched on by an
          IntersectionObserver. With no script that reveal never runs and the
@@ -86,6 +87,13 @@
   </script>
 </head>
 <body>
+  <div class="intro" aria-hidden="true">
+    <div class="introFrame">
+      <p class="introName"><span lang="en">Karim Swidan</span><span lang="ar">كريم سويدان</span></p>
+      <p class="introRole"><span lang="en">Full-Stack Developer</span><span lang="ar">مطوّر فل ستاك</span></p>
+      <span class="introBar"></span>
+    </div>
+  </div>
   <a class="skipLink" href="#top" data-i18n="nav.skip">تخطَّ إلى المحتوى</a>
   <!-- build:icons --><!-- Bootstrap Icons v1.11.3 — MIT License, (c) 2019-2024 The Bootstrap Authors.
      https://github.com/twbs/icons/blob/main/LICENSE
@@ -205,7 +213,7 @@
 
     <section class="metrics proofStrip shell" aria-label="أبرز معلومات الملف المهني" data-i18n-aria="aria.profileHighlights" data-reveal>
       <div><strong data-count="7">07</strong><span data-i18n="metrics.projects">مشاريع منشورة</span></div>
-      <div><strong data-count="43">43</strong><span data-i18n="metrics.tests">اختبارات آلية</span></div>
+      <div><strong data-count="47">47</strong><span data-i18n="metrics.tests">اختبارات آلية</span></div>
       <div><strong>AR / EN</strong><span data-i18n="metrics.bilingual">منتجات ثنائية اللغة</span></div>
       <div><strong>RTL / LTR</strong><span data-i18n="metrics.directions">اتجاهات أصلية</span></div>
       <div><strong>CI</strong><span data-i18n="metrics.ci">بناء متحقق</span></div>
@@ -242,7 +250,7 @@
           <p class="sectionIndex">02 — <span data-i18n="projects.label">أعمال مختارة</span></p>
           <h2 data-i18n="projects.title">منتجات صُممت لتعمل،<br>لا لتبدو جميلة فقط.</h2>
         </div>
-          <p data-i18n="projects.description">تقود ثلاثة منتجات رئيسية القصة، ثم أربعة مشاريع مركزة، مع نسخ تشغيل ونتائج قابلة للقياس ودراسات حالة هندسية.</p>
+          <p data-i18n="projects.description">يقود منتجان رئيسيان القصة، ثم خمسة مشاريع مركزة، مع نسخ تشغيل ونتائج قابلة للقياس ودراسات حالة هندسية.</p>
       </div>
       <div class="projectFilters" role="group" aria-label="تصفية المشاريع" data-i18n-aria="aria.projectFilters" data-reveal>
         <button class="isActive" type="button" data-project-filter="all" aria-pressed="true" data-i18n="projects.filterAll">كل المشاريع</button>
@@ -255,9 +263,10 @@
       <p class="visuallyHidden" id="projectsStatus" role="status" aria-live="polite"></p>
       <div id="projectsGrid" class="projectsGrid" data-rendered-language="ar">
         <!-- build:projects -->
+    <div class="projectsFeatured">
     <article class="projectCard featuredProject" data-project-categories="fullstack business" data-reveal>
       <a class="projectMedia" href="../case-studies/farahna/" aria-label="دراسة الحالة: فرحنا">
-        <img class="shotSquare" src="../media/project-mockups/farahna-mockup-square.webp" alt="الصفحة الرئيسية لمنصة فرحنا بالعربية على شاشة وبالإنجليزية على هاتف" width="1200" height="1200" loading="lazy" decoding="async"><img class="shotWide" src="../media/project-mockups/farahna-mockup.webp" alt="الصفحة الرئيسية لمنصة فرحنا بالعربية على شاشة وبالإنجليزية على هاتف" width="1600" height="900" loading="lazy" decoding="async">
+        <img src="../media/project-mockups/farahna-mockup.webp" alt="الصفحة الرئيسية لمنصة فرحنا بالعربية على شاشة وبالإنجليزية على هاتف" width="1600" height="900" loading="eager" decoding="async">
         <span class="projectMediaIcon"><svg class="bi bi-arrow-up-right" aria-hidden="true" focusable="false"><use href="#bi-arrow-up-right"></use></svg></span>
       </a>
       <div class="projectBody">
@@ -292,8 +301,21 @@
           <a class="liveAction" href="https://smartstay-palestine.kareemswidan11.workers.dev/" target="_blank" rel="noreferrer"><svg class="bi bi-box-arrow-up-right" aria-hidden="true" focusable="false"><use href="#bi-box-arrow-up-right"></use></svg>ديمو مباشر</a>
         </div>
       </div>
-    </article>
-    <article class="projectCard featuredProject" data-project-categories="fullstack ai" data-reveal>
+    </article></div>
+    <div class="projectsMore" role="group" aria-labelledby="projectsMoreHeading">
+      <div class="projectsMoreHead">
+        <div>
+          <p class="projectsEyebrow">أعمال إضافية</p>
+          <h3 class="projectsMoreHeading" id="projectsMoreHeading">مشاريع أخرى</h3>
+        </div>
+        <div class="projectsNav">
+          <p class="projectsCount"><span class="projectsCountNumber">05</span> مشاريع</p>
+          <button class="carouselButton" type="button" data-carousel="prev" aria-label="المشاريع السابقة" disabled><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+          <button class="carouselButton" type="button" data-carousel="next" aria-label="المشاريع التالية"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+        </div>
+      </div>
+      <div class="projectsTrack">
+    <article class="projectCard compactProject" data-project-categories="fullstack ai" data-reveal>
       <a class="projectMedia" href="../case-studies/lexiguard/" aria-label="دراسة الحالة: LexiGuard AI">
         <img src="../media/project-mockups/lexiguard-mockup.webp" alt="واجهة تحليل المستندات في LexiGuard AI معروضة على شاشة وحاسوب محمول وهاتف" width="1600" height="900" loading="lazy" decoding="async">
         <span class="projectMediaIcon"><svg class="bi bi-arrow-up-right" aria-hidden="true" focusable="false"><use href="#bi-arrow-up-right"></use></svg></span>
@@ -387,7 +409,8 @@
           <a class="liveAction" href="https://kareemswidan.github.io/kareem-swidan-electrical/" target="_blank" rel="noreferrer"><svg class="bi bi-box-arrow-up-right" aria-hidden="true" focusable="false"><use href="#bi-box-arrow-up-right"></use></svg>ديمو مباشر</a>
         </div>
       </div>
-    </article><!-- /build:projects -->
+    </article></div>
+    </div><!-- /build:projects -->
       </div>
     </section>
 
@@ -476,11 +499,11 @@
           <article class="verificationCard" data-reveal>
             <div class="proofIcon"><svg class="bi bi-patch-check" aria-hidden="true" focusable="false"><use href="#bi-patch-check"></use></svg></div>
             <p class="proofEyebrow" data-i18n="proof.qualityLabel">جودة موثقة</p>
-            <h3 data-i18n="proof.qualityTitle">نجاح 43 اختبارًا آليًا</h3>
+            <h3 data-i18n="proof.qualityTitle">نجاح 47 اختبارًا آليًا</h3>
             <div class="testMatrix" aria-label="نتائج الاختبارات الآلية" data-i18n-aria="aria.testResults">
               <span><b>722/722</b> Farahna</span><span><b>15/15</b> LexiGuard</span><span><b>6/6</b> Velora</span><span><b>5/5</b> SmartStay</span><span><b>11/11</b> DOZO</span><span><b>4/4</b> Nexora</span><span><b>3/3</b> Electrical</span>
             </div>
-            <p data-i18n="proof.qualityText">34 اختبار محتوى وبيانات وصفية و9 اختبارات تخطيط بمتصفح حقيقي، يشغّلها CI مع كل دفعة على هذا المستودع.</p>
+            <p data-i18n="proof.qualityText">36 اختبار محتوى وبيانات وصفية و11 اختبار تخطيط بمتصفح حقيقي، يشغّلها CI مع كل دفعة على هذا المستودع.</p>
           </article>
 
           <article class="availabilityCard" data-reveal>
@@ -595,6 +618,6 @@
     </div>
   </footer>
 
-  <script src="../app.js?v=a6512c92" defer></script>
+  <script src="../app.js?v=77aef64c" defer></script>
 </body>
 </html>
