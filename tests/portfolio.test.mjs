@@ -1,16 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, readFile, stat } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
-const slugs = ["smartstay", "velora", "nexora", "lexiguard", "dozo", "electrical"];
+// the order of `projects` in app.js, which the stack map numbers them by
+const slugs = ["smartstay", "velora", "nexora", "lexiguard", "dozo", "electrical", "farahna"];
 
 test("portfolio links every project to an independent case study", async () => {
   const [home, app] = await Promise.all([read("index.html"), read("app.js")]);
   assert.match(home, /case-card\.css/);
   assert.match(app, /caseStudySlugs/);
-  assert.match(app, /const displayOrder=\[0,3,1,2,4,5\]/);
+  assert.match(app, /const displayOrder=\[6,0,3,1,2,4,5\]/);
   assert.match(app, /case-studies\/\$\{slug\}\//);
   for (const slug of slugs) {
     const page = "case-studies/" + slug + "/index.html";
@@ -28,13 +30,13 @@ test("world-class upgrade ships all eight portfolio improvements", async () => {
 
   // Derive the cut under test from the page rather than naming one here, so the
   // test can never demand a different build than the site actually serves.
-  const source = home.match(/<source src="(media\/kareem-swidan-showreel-v(\d+)\.mp4)"/);
+  const source = home.match(/<source src="(media\/karim-swidan-showreel-v(\d+)-en\.mp4)"/);
   assert.ok(source, "index.html must reference an encoded showreel");
-  const poster = home.match(/poster="(media\/kareem-swidan-showreel-v\d+-poster\.jpg)"/);
+  const poster = home.match(/poster="(media\/karim-swidan-showreel-v\d+-en-poster\.jpg)"/);
   assert.ok(poster, "the showreel must ship a poster frame");
 
   // v7-v13 and v16-v18 built their opening from another creator's footage and
-  // must never reach production. v6 and v15 are the clean cuts.
+  // must never reach production. v19 is drawn from scratch by scripts/showreel.
   const borrowed = [7, 8, 9, 10, 11, 12, 13, 16, 17, 18];
   assert.ok(!borrowed.includes(Number(source[2])),
     `showreel v${source[2]} is built on borrowed footage and cannot be published`);
@@ -45,11 +47,15 @@ test("world-class upgrade ships all eight portfolio improvements", async () => {
   await access(new URL(poster[1], root));
   assert.ok(video.size > 1_000_000, "portfolio story should be a real encoded video");
   assert.match(home, /id="storyDialog"/);
-  // Arabic is burned into the frame; a same-language <track> would double every line
-  assert.doesNotMatch(home, /<track[^>]*srclang="ar"/);
+  // the Arabic page plays the Arabic cut, not the English one with subtitles
+  const arabic = await read("ar/index.html");
+  const arabicCut = source[1].replace("-en.mp4", "-ar.mp4");
+  assert.ok(arabic.includes('<source src="../' + arabicCut + '"') && arabic.includes('poster="../' + arabicCut.replace(".mp4", "-poster.jpg") + '"'));
+  assert.ok((await stat(new URL(arabicCut, root))).size > 1_000_000);
+  await access(new URL(arabicCut.replace(".mp4", "-poster.jpg"), root));
   assert.match(home, /<b>1080p<\/b>/);
   // the superseded cut must not linger next to the one in use
-  await assert.rejects(access(new URL("media/kareem-swidan-showreel-v5.mp4", root)));
+  await assert.rejects(access(new URL("media/kareem-swidan-showreel-v6.mp4", root)));
   assert.match(home, /id="about"/);
   assert.match(home, /class="credibilityRail"/);
   assert.match(home, /class="hireFacts"/);
@@ -67,7 +73,14 @@ test("case studies include the complete engineering evidence model", async () =>
   for (const section of ["problem", "roleText", "stack", "architecture", "challenges", "evidence", "quality"]) {
     assert.match(source, new RegExp("\\b" + section + ":"));
   }
-  assert.match(source, /Open full-stack lab/);
+  // A project offers its live demo and its case study, and nothing else.
+  for (const slug of slugs) {
+    const page = await read("case-studies/" + slug + "/index.html");
+    const hero = page.match(/class="shell caseHero"[\s\S]*?<\/section>/)[0];
+    assert.equal((hero.match(/<a /g) || []).length, 1, slug + " should offer one link, to its demo");
+    assert.match(hero, />Open the live demo</, slug);
+    assert.doesNotMatch(page.split("<body")[1], /github\.com/, slug + " links to its source");
+  }
   // case-study.js is a build-time module now: it holds the studies and the
   // renderer, and scripts/build.mjs turns them into HTML. The controls a
   // rendered page still needs live in the small runtime that ships instead.
@@ -80,10 +93,9 @@ test("case studies include the complete engineering evidence model", async () =>
 
 test("CV, portrait and public contact destinations remain available", async () => {
   const home = await read("index.html");
-  await access(new URL("Kareem_Swidan_Full_Stack_CV.pdf", root));
-  await access(new URL("Kareem_Swidan_ATS_CV.pdf", root));
+  await access(new URL("Karim_Swidan_CV.pdf", root));
   await access(new URL("kareem-swidan-v2.webp", root));
-  assert.match(home, /Kareem_Swidan_Full_Stack_CV\.pdf/);
+  assert.match(home, /class="button ghost" href="Karim_Swidan_CV\.pdf"/);
   assert.match(home, /kareem-swidan-v2\.webp/);
   assert.match(home, /fetchpriority="high"/);
   assert.match(home, /linkedin\.com\/in\/kareem-swidan\//);
@@ -100,7 +112,7 @@ test("CV, portrait and public contact destinations remain available", async () =
   assert.doesNotMatch(home, /01 \/ 06/);
 });
 
-test("all six projects use optimized original device mockups", async () => {
+test("all seven projects use optimized original device mockups", async () => {
   const app = await read("app.js");
   for (const slug of slugs) {
     const asset = `media/project-mockups/${slug}-mockup.webp`;
@@ -111,9 +123,20 @@ test("all six projects use optimized original device mockups", async () => {
 });
 
 test("portfolio keeps bilingual, theme and motion controls", async () => {
-  const [home, app, styles] = await Promise.all([read("index.html"), read("app.js"), read("style.css")]);
+  const [home, app, styles, themes, study] = await Promise.all([read("index.html"), read("app.js"), read("style.css"), read("theme.css"), read("case-study.css")]);
   assert.match(home, /id="languageToggle"/);
-  assert.match(home, /id="themeToggle"/);
+  // darkest to lightest, offered on every page
+  for (const page of ["index.html", "ar/index.html", ...slugs.flatMap((slug) => ["case-studies/" + slug + "/index.html", "ar/case-studies/" + slug + "/index.html"])]) {
+    const choices = [...(await read(page)).matchAll(/data-theme-choice="(\w+)"/g)].map((m) => m[1]);
+    assert.deepEqual(choices, ["dark", "blend", "light"], page);
+  }
+  // the two stylesheets each carry both palettes, and must not drift apart
+  for (const name of ["dark", "blend"]) {
+    const tokens = (css) => Object.fromEntries([...css.split(':root[data-theme="' + name + '"] {')[1].split("}")[0].matchAll(/--([\w-]+): ([^;]+);/g)].map((m) => [m[1], m[2]]));
+    const [site, pages] = [tokens(themes), tokens(study)];
+    for (const token of ["ink", "paper", "card", "muted", "line"]) assert.equal(pages[token], site[token], name + " --" + token);
+    assert.equal(pages["theme-accent"], site.accent, name + " accent");
+  }
   assert.match(app, /portfolioLanguage/);
   assert.match(app, /portfolioTheme/);
   assert.match(app, /IntersectionObserver/);
@@ -143,7 +166,7 @@ test("interactive portfolio layer includes the eight requested premium upgrades"
   assert.equal((home.match(/class="expertiseGrid"/g) || []).length, 1);
   assert.equal((home.match(/expertise\.(?:frontend|backend|data|delivery|cloud|quality)Title/g) || []).length, 6);
 
-  assert.match(home, /data-count="6"/);
+  assert.match(home, /data-count="7"/);
   assert.match(home, /<strong data-count="\d+">/);
   assert.match(app, /animateProofCounters/);
   assert.match(styles, /\.projectCard:focus-within/);
@@ -190,19 +213,19 @@ test("portfolio exposes crawlable SEO metadata and current Cloudflare deployment
   assert.match(home, /"@type": "ProfilePage"/);
   assert.match(app, /smartstay-palestine\.kareemswidan11\.workers\.dev/);
   assert.match(app, /velora-mobility\.kareemswidan11\.workers\.dev/);
-  assert.match(app, /kareemswidan\.github\.io\/nexora-laravel\//);
-  assert.match(app, /kareemswidan\.github\.io\/lexiguard-ai-laravel\//);
+  assert.match(app, /kareem-product-suite\.kareemswidan11\.workers\.dev\/nexora"/);
+  assert.match(app, /kareem-product-suite\.kareemswidan11\.workers\.dev\/lexiguard"/);
   assert.doesNotMatch(app + studies + electrical, /chatgpt\.site/);
   // Case-study galleries used to hotlink raw.githubusercontent.com. It is rate
   // limited, so a random case study 404'd and reddened CI on most runs.
   assert.doesNotMatch(studies, /raw\.githubusercontent\.com/);
   assert.match(robots, /Sitemap:/);
   assert.match(sitemap, /case-studies\/lexiguard/);
-  assert.match(manifest, /Kareem Swidan/);
+  assert.match(manifest, /Karim Swidan/);
 
   // smartstay.html, velora.html and electrical.html predate the case studies and
   // shipped with no metadata at all, while cv.html links to them — three thin
-  // pages competing with the six real case studies for the same project names.
+  // pages competing with the real case studies for the same project names.
   for (const [tour, slug] of [["smartstay.html", "smartstay"], ["velora.html", "velora"], ["electrical.html", "electrical"]]) {
     const page = await read(tour);
     assert.match(
@@ -236,7 +259,7 @@ test("intrinsic size attributes cannot override the CSS box of an image", async 
   assert.match(styles, /^\.portraitCard img \{[^}]*aspect-ratio: 4 \/ 4\.5[^}]*\}/m);
 });
 
-test("contact form reaches Kareem without depending on WhatsApp", async () => {
+test("contact form reaches Karim without depending on WhatsApp", async () => {
   const app = await read("app.js");
   assert.match(app, /mailto:kareemswidan11@gmail\.com\?subject=/);
   assert.match(app, /wa\.me\/972598934925\?text=/);
@@ -269,19 +292,17 @@ test("every published page and document is reachable", async () => {
   assert.match(home, /<main id="top" tabindex="-1">/);
   assert.match(styles, /\.skipLink:focus \{[^}]*top: 12px/);
 
-  // cv.html and the ATS CV shipped but nothing on the site linked to them
+  // cv.html shipped but nothing on the site linked to it
   assert.match(home, /href="cv\.html"/);
-  assert.match(home, /href="Kareem_Swidan_ATS_CV\.pdf"/);
   assert.match(sitemap, /<loc>https:\/\/kareemswidan\.github\.io\/cv\.html<\/loc>/);
 
   // cv.html was a dead end with no metadata and no way back
   assert.match(cv, /<link rel="canonical" href="https:\/\/kareemswidan\.github\.io\/cv\.html">/);
   assert.match(cv, /<meta name="description"/);
   assert.match(cv, /href="\.\/"/);
-  assert.match(cv, /href="Kareem_Swidan_Full_Stack_CV\.pdf"/);
-  assert.match(cv, /href="Kareem_Swidan_ATS_CV\.pdf"/);
+  assert.match(cv, /href="Karim_Swidan_CV\.pdf"/);
 
-  for (const key of ["nav.skip", "footer.cvWeb", "footer.cvAts"]) {
+  for (const key of ["nav.skip", "footer.cvWeb", "footer.cvPdf"]) {
     assert.equal((app.match(new RegExp('"' + key.replace(".", "\\.") + '"', "g")) || []).length, 2, key + " needs both languages");
   }
 });
@@ -347,7 +368,7 @@ test("every project states its evidence as a count somebody can reproduce", asyn
   // ran no tests at all. A word cannot be checked; a ratio can.
   const app = await read("app.js");
   const claims = [...app.matchAll(/title:"([^"]+)"[\s\S]{0,1500}?evidence:\{en:"([^"]*)",ar:"([^"]*)"/g)];
-  assert.equal(claims.length, 6, "every project card needs an evidence claim");
+  assert.equal(claims.length, slugs.length, "every project card needs an evidence claim");
   for (const [, title, en, ar] of claims) {
     assert.match(en, /^\d+\/\d+ /, title + " must lead with a count in English");
     assert.match(ar, /\d+\/\d+/, title + " must carry the same count in Arabic");
@@ -361,9 +382,9 @@ test("the served HTML carries the work, not an empty div for a script to fill", 
   // whose script request failed all got a portfolio with no portfolio in it.
   const home = await read("index.html");
   assert.match(home, /<!-- build:projects -->/, "index.html needs the generated region markers");
-  assert.equal((home.match(/class="projectCard/g) || []).length, 6, "all six cards belong in the served HTML");
+  assert.equal((home.match(/class="projectCard/g) || []).length, slugs.length, "all the cards belong in the served HTML");
 
-  for (const title of ["SmartStay AI Palestine", "Velora Mobility", "Nexora", "LexiGuard AI", "DOZO Intelligence", "Electrical Solutions"]) {
+  for (const title of ["Farahna", "SmartStay AI Palestine", "Velora Mobility", "Nexora", "LexiGuard AI", "DOZO Intelligence", "Electrical Solutions"]) {
     assert.match(home, new RegExp("<h3>" + title + "</h3>"), title + " is missing from the markup");
   }
   for (const slug of slugs) {
@@ -504,10 +525,6 @@ test("icons ship with the page instead of a third-party font", async () => {
   const missing = [...referenced].filter((id) => !sprite.includes('id="' + id + '"'));
   assert.deepEqual(missing, [], "every referenced glyph needs a symbol in the sprite");
   assert.doesNotMatch(home + app, /bi-filetype-ts"/);
-
-  // className on an SVGElement is read-only, so the theme swap cannot use it
-  assert.doesNotMatch(app, /icon\.className=/);
-  assert.match(app, /icon\.setAttribute\("class"/);
 });
 
 test("the page still renders when the script does not", async () => {
@@ -518,19 +535,24 @@ test("the page still renders when the script does not", async () => {
     "without a no-script fallback the whole page renders blank");
 });
 
-test("a project link says whether it opens an application or a walkthrough", async () => {
-  // LexiGuard, Nexora and DOZO link to a static click-through export of a
-  // backend app. Labelling that "Public deployment available" next to "Real
-  // registration and login" is the one claim on this page a recruiter can
-  // disprove in a single click.
+test("every live demo opens something that runs, and says which edition it is", async () => {
+  // LexiGuard, Nexora and DOZO used to link to a static click-through export
+  // next to "Real registration and login", the one claim on this page a
+  // recruiter could disprove in a single click.
   const [app, home] = await Promise.all([read("app.js"), read("index.html")]);
-  const kinds = [...app.matchAll(/deployment:"(app|walkthrough)"/g)].map((m) => m[1]);
-  assert.equal(kinds.length, 6, "every project must declare what its live link opens");
-  assert.equal(kinds.filter((kind) => kind === "walkthrough").length, 3);
-
-  assert.equal((home.match(/Static walkthrough — backend not hosted/g) || []).length, 3);
-  assert.equal((home.match(/Live application, publicly deployed/g) || []).length, 3);
-  assert.equal((home.match(/>Open walkthrough</g) || []).length, 3);
+  const kinds = [...app.matchAll(/deployment:"(app|edition)"/g)].map((m) => m[1]);
+  assert.equal(kinds.length, slugs.length, "every project must declare what its live link opens");
+  assert.equal(kinds.filter((kind) => kind === "edition").length, 2);
+  assert.equal((home.match(/Live interactive edition, hosted on Cloudflare/g) || []).length, 2);
+  assert.equal((home.match(/Live application, publicly deployed/g) || []).length, 5);
+  for (const snapshot of ["nexora-laravel", "lexiguard-ai-laravel", "dozoo"]) {
+    assert.doesNotMatch(home, new RegExp('class="liveAction" href="https://kareemswidan\\.github\\.io/' + snapshot), snapshot + " is a static export");
+  }
+  // the buttons are the same two on every card; the line above them says which is which
+  for (const card of home.split('<article class="projectCard').slice(1)) {
+    const actions = card.match(/class="projectActions">([\s\S]*?)<\/div>/)[1];
+    assert.deepEqual([...actions.matchAll(/<\/svg>([^<]+)<\/a>/g)].map((m) => m[1]), ["Case study", "Live demo"]);
+  }
   assert.doesNotMatch(home, /Public deployment available/);
 });
 
@@ -541,7 +563,7 @@ test("a card's three stats say three things its evidence line does not", async (
   const app = await read("app.js");
   const outcomes = app.slice(app.indexOf("const projectOutcomes"), app.indexOf("const projectCategories"));
   const evidence = [...app.matchAll(/evidence:\{en:"(\d+)\/(\d+)/g)].map((m) => m[1] + "/" + m[2]);
-  assert.equal(evidence.length, 6, "every project needs a reproducible ratio");
+  assert.equal(evidence.length, slugs.length, "every project needs a reproducible ratio");
 
   for (const ratio of evidence) {
     const padded = ratio.split("/").map((part) => part.padStart(2, "0")).join("/");
@@ -557,7 +579,6 @@ test("a changed stylesheet or script cannot be served under a stale cache token"
   // either without remembering the bump serves a returning visitor the new HTML
   // against their cached old stylesheet, and the page arrives unstyled. The
   // build derives the token from the file, so the two cannot come apart.
-  const { createHash } = await import("node:crypto");
   // normalised: a Windows checkout has CRLF where CI has LF, and the token has
   // to identify the content, not the line endings
   const hash = async (file) =>
@@ -583,6 +604,8 @@ test("a changed stylesheet or script cannot be served under a stale cache token"
       const prefix = base.replace(/\./g, "\\.");
       assert.match(page, new RegExp('href="' + prefix + 'case-study\\.css\\?v=' + (await hash("case-study.css")) + '"'), dir);
       assert.match(page, new RegExp('src="' + prefix + 'case-study-page\\.js\\?v=' + (await hash("case-study-page.js")) + '"'), dir);
+      // only Farahna's page has something to play, so only it loads the player
+      assert.equal(page.includes('src="' + base + 'case-study-demo.js?v=' + (await hash("case-study-demo.js")) + '"'), slug === "farahna", dir);
     }
   }
 
@@ -643,39 +666,33 @@ test("certifications are published as verifiable credentials, not decoration", a
   }
 });
 
-test("the CV generators live in the repo, so the PDFs can be corrected", async () => {
-  // Both PDFs were built by ReportLab scripts that were never committed. That
-  // made the downloadable CV unmaintainable: it could not be corrected, and
-  // reprinting it from cv.html instead silently dropped Core Competencies, the
-  // graduation-project entry, the training courses and the per-project links,
-  // because cv.html is the shorter document. The scripts are here now.
-  for (const script of ["scripts/cv/build_designed_cv.py", "scripts/cv/build_ats_cv.py"]) {
-    const source = await read(script);
-    assert.match(source, /reportlab/, script + " is not the ReportLab generator");
-    assert.match(source, /credly\.com\/badges\//, script + " does not publish the certificates");
-    // the old auto-generated LinkedIn handle was corrected everywhere else
-    assert.doesNotMatch(source, /kareem-swidan-21b064263/, script + " uses the stale LinkedIn handle");
-  }
-  await access(new URL("scripts/cv/kareem-swidan-portrait.jpeg", root));
-
-  // ReportLab draws on a canvas with no pagination: a new section pushes content
-  // off the bottom, where it still extracts as text and is simply not visible.
-  const designed = await read("scripts/cv/build_designed_cv.py");
-  assert.match(designed, /page 2 overflows/, "the generator needs its overflow guard");
-
-  for (const file of ["Kareem_Swidan_Full_Stack_CV.pdf", "Kareem_Swidan_ATS_CV.pdf"]) {
+test("the CV is one page, one source, and the PDFs match it", async () => {
+  // The web CV and two PDFs used to be three documents written by hand, and they
+  // drifted: one still counted six projects after the seventh shipped.
+  const cv = (await read("cv.html")).replace(/\r\n/g, "\n");
+  const stamp = createHash("sha256").update(cv).digest("hex");
+  // the last two names are the ones earlier applications link to
+  for (const file of ["Karim_Swidan_CV.pdf", "Kareem_Swidan_Full_Stack_CV.pdf", "Kareem_Swidan_ATS_CV.pdf"]) {
     const pdf = await readFile(new URL(file, root), "latin1");
     assert.match(pdf, /^%PDF-/, file + " is not a PDF");
-    assert.match(pdf, /\/Producer\s*\(ReportLab/, file + " did not come from scripts/cv");
-    const pages = (pdf.match(/\/Type\s*\/Page[^s]/g) || []).length;
-    assert.equal(pages, 2, file + " should be two pages, got " + pages);
+    assert.ok(pdf.includes("cv.html sha256 " + stamp), file + " is older than cv.html: run npm run cv:pdf");
+    assert.equal((pdf.match(/\/Type\s*\/Page\b(?!s)/g) || []).length, 1, file + " should be one page");
+    assert.doesNotMatch(pdf, /\/Subtype\s*\/Image/, file + " should carry no photo");
   }
 
-  // both editions are linked from the site, and the web CV carries the section
-  const [home, cv] = await Promise.all([read("index.html"), read("cv.html")]);
-  assert.match(cv, /<h2>CERTIFICATIONS<\/h2>/);
-  assert.match(home, /Kareem_Swidan_Full_Stack_CV\.pdf/);
-  assert.match(home, /Kareem_Swidan_ATS_CV\.pdf/);
+  assert.match(cv, /<h1>KARIM SWIDAN<\/h1>/);
+  assert.doesNotMatch(cv, /<img/);
+  // the strongest project leads, and every demo it links is one the site links too
+  assert.ok(cv.indexOf("<h3>Farahna") > 0 && cv.indexOf("<h3>Farahna") < cv.indexOf("<h3>SmartStay"));
+  const app = await read("app.js");
+  for (const [, url] of cv.matchAll(/<a href="([^"]+)">Live Demo<\/a>/g)) assert.ok(app.includes(url), url + " is not a demo the portfolio links");
+});
+
+test("the name is spelled one way", async () => {
+  for (const page of ["index.html", "ar/index.html", "cv.html", ...slugs.map((slug) => "case-studies/" + slug + "/index.html")]) {
+    const text = (await read(page)).replace(/"alternateName": \[[^\]]*\]/, "");
+    assert.doesNotMatch(text, /\bKareem\b(?![-_])/, page + " still says Kareem");
+  }
 });
 
 test("the hero motion degrades to a complete page without it", async () => {
@@ -709,8 +726,78 @@ test("the hero motion degrades to a complete page without it", async () => {
   // the wordmark is the name again as decoration, so it must not be read out,
   // and it is one unbreakable phrase, so the footer has to clip it
   for (const [where, page] of [["index.html", home], ["ar/index.html", arabic]]) {
-    assert.match(page, /<p class="footerWordmark" aria-hidden="true">Kareem Swidan<\/p>/, where + " is missing the wordmark");
+    assert.match(page, /<p class="footerWordmark" aria-hidden="true">Karim Swidan<\/p>/, where + " is missing the wordmark");
   }
   assert.match(styles, /\.footerWordmark \{[^}]*overflow: hidden/, "the wordmark must be clipped, not push the page wide");
   assert.match(styles, /\.footerWordmark \{[^}]*white-space: nowrap/);
+});
+
+test("no stylesheet rule still styles the icon font's <i> tag", async () => {
+  // The icons moved from <i> to an inline <svg class="bi">, and 21 rules
+  // kept selecting <i>. Nothing failed: the service, timeline and contact icons
+  // just lost their colour and their chip, and shipped that way.
+  const [styles, home] = await Promise.all([read("style.css"), read("index.html")]);
+  assert.doesNotMatch(home, /<i[ >]/);
+  const selectors = styles.replace(/\/\*[\s\S]*?\*\//g, "").match(/[^{}]+(?=\{)/g);
+  const stale = selectors.filter((selector) => /(^|[\s>+~,])i(?=[\s:.,>+~]|$)/m.test(selector.trim()));
+  assert.deepEqual(stale, [], "these rules match nothing");
+});
+
+test("the stack map claims a skill only where the project card shows it", async () => {
+  const [home, arabic] = await Promise.all([read("index.html"), read("ar/index.html")]);
+  const cards = new Map(
+    home.split('<article class="projectCard').slice(1).map((card) => [
+      card.match(/href="case-studies\/([a-z]+)\/"/)[1],
+      [...card.match(/class="projectTags">([\s\S]*?)<\/div>/)[1].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1])
+    ])
+  );
+  for (const [where, page] of [["index.html", home], ["ar/index.html", arabic]]) {
+    const board = page.slice(page.indexOf("<!-- build:stack -->"), page.indexOf("<!-- /build:stack -->"));
+    const skills = [...board.matchAll(/data-uses="([^"]+)"><span>([^<]+)</g)];
+    assert.equal(skills.length, 9, where + " should serve every skill without a script");
+    assert.equal((board.match(/data-stack-project=/g) || []).length, slugs.length, where + " should link every project");
+    for (const [, uses, name] of skills) {
+      const tag = { "Next.js": /^Next\.js/, TypeScript: /^TypeScript$/, "Cloudflare D1": /D1$/, "MySQL &amp; PostgreSQL": /^(MySQL|PostgreSQL)$/, JavaScript: /^JavaScript$/ }[name];
+      if (!tag) continue;
+      const expected = slugs.map((slug, index) => (cards.get(slug).some((item) => tag.test(item)) ? index : -1)).filter((index) => index >= 0);
+      assert.deepEqual(uses.split(" ").map(Number).sort(), expected, where + ": " + name + " disagrees with the project tags");
+    }
+  }
+});
+
+test("Farahna is shown as a case study and a live demo, never as code", async () => {
+  // The portfolio may link to the product; it may not link to, or offer, its source.
+  const app = await read("app.js");
+  const entry = app.split("\n").find((line) => line.includes('{title:"Farahna"'));
+  assert.ok(entry, "Farahna should be one of the projects");
+
+  for (const page of ["index.html", "ar/index.html"]) {
+    const first = (await read(page)).split('<article class="projectCard')[1];
+    assert.match(first, /case-studies\/farahna\//, page + " should open its project list with Farahna");
+    assert.match(first, /href="https:\/\/www\.farahna-gaza\.com\/"/, page);
+    assert.doesNotMatch(first, /sourceAction|github\.com/, page + " offers Farahna's source");
+  }
+  for (const page of ["case-studies/farahna/index.html", "ar/case-studies/farahna/index.html"]) {
+    const body = (await read(page)).split("<body")[1];
+    assert.match(body, /class="primary" href="https:\/\/www\.farahna-gaza\.com\/"/, page + " has no demo button");
+    assert.doesNotMatch(body, /github\.com|<pre|<code/, page + " shows or links to Farahna's code");
+    for (const name of ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "PHP", "PostgreSQL", "Redis", "Docker"]) {
+      assert.ok(body.includes("<li>" + name + "</li>"), page + " should name " + name);
+    }
+  }
+});
+
+test("a case study lists the sections it has, and leads on to the next one", async () => {
+  const seen = new Set();
+  let slug = slugs[0];
+  while (!seen.has(slug)) {
+    seen.add(slug);
+    const page = await read("case-studies/" + slug + "/index.html");
+    const listed = [...page.matchAll(/<li><a href="#([a-z-]+)">/g)].map((m) => m[1]);
+    const present = [...page.matchAll(/<section class="caseSection" id="([a-z-]+)">/g)].map((m) => m[1]);
+    assert.ok(present.length >= 5, slug + " is missing sections");
+    assert.deepEqual(listed, present, slug + " has a contents list that does not match its page");
+    slug = page.match(/class="primary nextCase" href="\.\.\/([a-z]+)\/"/)[1];
+  }
+  assert.equal(seen.size, slugs.length, "following the next link should pass through every case study");
 });

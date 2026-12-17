@@ -1,33 +1,63 @@
+/* Three themes. Darkest to lightest: "dark" is a deep burgundy with gold,
+   "blend" is a warm sand with burgundy type and burgundy bands, and light is
+   the beige :root in style.css. case-study.css repeats both palettes. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #ecf4f1;
-  --paper: #081211;
-  --card: #101c1a;
-  --card-strong: #142320;
-  --muted: #9aa9a5;
-  --line: #263633;
-  --accent: #55d7c0;
-  --accent-bright: #58e0c7;
-  --accent-soft: #16352f;
-  --deep: #050e0d;
-  --deep-2: #0a1816;
-  --on-deep: #f2f7f5;
-  --shadow: 0 24px 70px rgba(0, 0, 0, .32);
-  --header-bg: rgba(8, 18, 17, .86);
+  --ink: #fdf3ee;
+  --paper: #2a0a17;
+  --card: #381221;
+  --card-strong: #441a2b;
+  --muted: #d2b3ba;
+  --line: #5e2d40;
+  --accent: #efc48d;
+  --accent-bright: #f3cd98;
+  --accent-soft: #501d30;
+  --deep: #1d0610;
+  --deep-2: #2b0d19;
+  --on-deep: #fdf3ee;
+  --on-accent: #2a0a17;
+  --on-bright: #2a0a17;
+  --shadow: 0 24px 70px rgba(12, 0, 6, .42);
+  --header-bg: rgba(42, 10, 23, .88);
 }
 
-:root[data-theme="dark"] .brandMark { background: #eef6f3; color: #0d5e52; }
+:root[data-theme="blend"] {
+  --ink: #34101e;
+  --paper: #dcc6b6;
+  --card: #eadacd;
+  --card-strong: #f3e7da;
+  --muted: #633b47;
+  --line: #c4a596;
+  --accent: #7a2240;
+  --accent-bright: #f3d3a6;
+  --accent-soft: #d8baad;
+  --deep: #4a1125;
+  --deep-2: #5a1a30;
+  --on-deep: #fff5ec;
+  --on-deep-faint: color-mix(in srgb, var(--on-deep) 62%, var(--deep));
+  --on-accent: #fff5ec;
+  --on-bright: #3a0f20;
+  --shadow: 0 24px 70px rgba(74, 17, 37, .2);
+  --header-bg: rgba(220, 198, 182, .9);
+}
+/* The gold belongs on the burgundy bands; on the sand it would disappear. */
+:root[data-theme="blend"] :is(.siteHeader, .hero, .metrics, .techRail, main > .section, footer) { --accent-bright: var(--accent); }
+:root[data-theme="blend"] .brandMark { --accent-bright: #f3d3a6; }
+
+/* On the dark page the solid buttons turn light, or they would sink into it. */
+:root[data-theme="dark"] .brandMark { background: var(--on-deep); color: var(--deep); }
 :root[data-theme="dark"] .navCta,
 :root[data-theme="dark"] .button.primary,
-:root[data-theme="dark"] .projectActions a.liveAction { border-color: #eef6f3; background: #eef6f3; color: #07110f; }
+:root[data-theme="dark"] .projectFilters button.isActive,
+:root[data-theme="dark"] .projectActions a.liveAction { border-color: var(--on-deep); background: var(--on-deep); color: var(--deep); }
 :root[data-theme="dark"] .navCta:hover,
 :root[data-theme="dark"] .button.primary:hover,
-:root[data-theme="dark"] .projectActions a.liveAction:hover { border-color: var(--accent); background: var(--accent); color: #06110f; }
+:root[data-theme="dark"] .projectActions a.liveAction:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 :root[data-theme="dark"] .portraitCard,
 :root[data-theme="dark"] .expertiseBand,
-:root[data-theme="dark"] .contactSection { background: #050e0d; }
-:root[data-theme="dark"] .projectMediaIcon { background: rgba(6, 17, 15, .9); color: #eff7f4; }
-:root[data-theme="dark"] .floatingBadge { background: rgba(16, 28, 26, .94); }
+:root[data-theme="dark"] .contactSection { background: var(--deep); }
+:root[data-theme="dark"] .projectMediaIcon { background: color-mix(in srgb, var(--deep) 90%, transparent); color: var(--on-deep); }
+:root[data-theme="dark"] .floatingBadge { background: color-mix(in srgb, var(--card) 94%, transparent); }
 :root[data-theme="dark"] .pageGlow { opacity: .72; }
 
 .imageUnavailable::after {

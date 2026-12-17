@@ -1,6 +1,124 @@
 const pair = (en, ar) => ({ en, ar });
 
 const studies = {
+  farahna: {
+    title: pair("Farahna", "فرحنا"),
+    kicker: pair("Live product · Gaza's wedding-booking platform", "منتج حي · منصة حجز خدمات الأفراح في غزة"),
+    summary: pair(
+      "Couples in Gaza find a hall, a photo studio or a salon, hold the date while they pay the deposit, and design their digital invitation, all in one bilingual product that is live today.",
+      "يجد العروسان في غزة القاعة أو استديو التصوير أو الصالون، ويُحجز لهما التاريخ ريثما يدفعان العربون، ثم يصمّمان دعوتهما الرقمية، في منتج واحد ثنائي اللغة يعمل الآن."
+    ),
+    role: pair("Full-stack development", "تطوير Full-Stack"),
+    status: pair("Live and open to the public", "منصة حية ومتاحة للجميع"),
+    image: "../../media/case-heroes/farahna",
+    imageAr: "../../media/case-heroes/farahna-ar",
+    phone: pair("../../media/case-screens/farahna-phone.webp", "../../media/case-screens/farahna-phone-ar.webp"),
+    gallery: [
+      ["../../media/case-screens/farahna-invitation-studio.webp", pair("Invitation studio: pick a template, fill it in, watch the card change", "استوديو الدعوات: اختر القالب واملأ البيانات وشاهد البطاقة تتغيّر")],
+      ["../../media/case-screens/farahna-invitation-templates.webp", pair("Twelve print-ready invitation templates", "اثنا عشر قالب دعوة جاهزًا للطباعة")],
+      ["../../media/case-screens/farahna-dark-mode.webp", pair("The same home page in dark mode", "الصفحة الرئيسية نفسها في الوضع الداكن")],
+      ["https://www.farahna-gaza.com/invite/demo", pair("Design an invitation yourself, no account needed", "صمّم دعوة بنفسك دون حساب")]
+    ],
+    live: "https://www.farahna-gaza.com/",
+    problem: pair(
+      "Booking a wedding in Gaza means phone calls, visits and a date kept on paper. Two families can be promised the same evening, deposits move by local transfer with no record, and nobody knows whether the hall has power or water until they ask.",
+      "حجز العرس في غزة يعني اتصالات وزيارات وتاريخًا مكتوبًا على ورق. قد تُوعَد عائلتان بالليلة نفسها، وينتقل العربون بتحويل محلي دون سجل، ولا يعرف أحد إن كانت القاعة فيها كهرباء أو ماء قبل أن يسأل."
+    ),
+    roleText: pair(
+      "I worked across the whole product: the booking and deposit flow, the invitation studio, the customer and provider dashboards, the browser tests and the deployment.",
+      "عملت على المنتج كاملًا: مسار الحجز والعربون، واستوديو الدعوات، ولوحات العميل ومزوّد الخدمة، واختبارات المتصفح، والنشر."
+    ),
+    race: {
+      title: pair("Two families. One date.", "عائلتان، وتاريخ واحد."),
+      text: pair(
+        "The hardest rule in Farahna: a hall can be given away once. Make both families book at the same moment and see what each of them is told.",
+        "أصعب قاعدة في فرحنا: القاعة تُحجز مرة واحدة فقط في اليوم. اجعل العائلتين تحجزان في اللحظة نفسها، وشاهد ما يظهر لكل واحدة."
+      ),
+      day: pair(["Friday", "18", "June"], ["الجمعة", "18", "حزيران"]),
+      couples: pair(["Sara and Ali", "Huda and Omar"], ["سارة وعلي", "هدى وعمر"]),
+      words: {
+        en: {
+          status: { free: "Available", held: "On hold", review: "Being confirmed", booked: "Booked" },
+          won: {
+            held: "The date is yours for 30 minutes while you pay the deposit.",
+            review: "Receipt received. Your transfer is being matched.",
+            booked: "Confirmed. Your QR ticket is ready."
+          },
+          lost: {
+            held: "This date is on hold right now. Choose another date.",
+            review: "This date is being confirmed. Choose another date.",
+            booked: "This date is booked. Choose another date."
+          },
+          idle: "Looking at this date.",
+          note: {
+            free: "Nobody holds the date. The first request to reach the database takes it.",
+            both: "Both requests arrived together. The database accepted one and refused the other.",
+            held: "One request reached the database first, so the date is locked for that family.",
+            review: "The hold no longer runs out. A person checks the transfer before anything is confirmed.",
+            booked: "One date, one booking. The other family was told why, and can pick another day.",
+            expired: "No deposit in 30 minutes, so the date opened again for everyone."
+          },
+          book: "Book this date", both: "Both book at once", pay: "Send the deposit",
+          wait: "Let 30 minutes pass", confirm: "Match the transfer", reset: "Start over"
+        },
+        ar: {
+          status: { free: "متاح", held: "قيد الحجز", review: "قيد التأكيد", booked: "محجوز" },
+          won: {
+            held: "التاريخ لكما 30 دقيقة ريثما تدفعان العربون.",
+            review: "وصل الإيصال، والتحويل قيد المطابقة.",
+            booked: "تأكّد الحجز، وتذكرة QR جاهزة."
+          },
+          lost: {
+            held: "هذا التاريخ قيد الحجز الآن. اختارا تاريخًا آخر.",
+            review: "هذا التاريخ قيد التأكيد. اختارا تاريخًا آخر.",
+            booked: "هذا التاريخ محجوز. اختارا تاريخًا آخر."
+          },
+          idle: "ينظران إلى هذا التاريخ.",
+          note: {
+            free: "لا أحد يحجز التاريخ بعد. أول طلب يصل إلى قاعدة البيانات يأخذه.",
+            both: "وصل الطلبان معًا. قبلت قاعدة البيانات واحدًا ورفضت الآخر.",
+            held: "وصل طلب واحد أولًا، فقُفل التاريخ لتلك العائلة.",
+            review: "لم تعد المهلة تنتهي. يراجع شخص التحويل قبل أي تأكيد.",
+            booked: "تاريخ واحد لحجز واحد. عرفت العائلة الأخرى السبب، ويمكنها اختيار يوم آخر.",
+            expired: "مرّت 30 دقيقة دون عربون، فعاد التاريخ متاحًا للجميع."
+          },
+          book: "احجزا هذا التاريخ", both: "العائلتان تحجزان معًا", pay: "إرسال العربون",
+          wait: "مرور 30 دقيقة", confirm: "مطابقة التحويل", reset: "البدء من جديد"
+        }
+      },
+      disclaimer: pair(
+        "An illustration of the rule, with made-up names. It is not connected to Farahna.",
+        "محاكاة توضيحية للقاعدة بأسماء غير حقيقية، وغير متصلة بفرحنا."
+      )
+    },
+    stack: [
+      ["Next.js 16 + React 19", pair("Fast Arabic-first pages, with the whole interface available in English.", "صفحات سريعة بالعربية أولًا، والواجهة كاملة متاحة بالإنجليزية.")],
+      ["TypeScript + Tailwind CSS 4", pair("Mistakes caught before they ship, and one set of styles for both languages and dark mode.", "أخطاء تُكتشف قبل النشر، وتنسيق واحد للغتين والوضع الداكن.")],
+      ["Laravel 13 + PHP 8.4", pair("Every rule about who may book, pay or approve lives on the server.", "كل قاعدة تحدد من يحجز أو يدفع أو يوافق موجودة على الخادم.")],
+      ["PostgreSQL", pair("The database itself settles a race over a date, so two requests can never both win.", "قاعدة البيانات نفسها تحسم التزاحم على التاريخ، فلا يمكن أن يُقبل طلبان معًا.")],
+      ["Redis", pair("Carries the queued work, so nobody waits on an email or a reminder.", "يحمل المهام المؤجلة، فلا ينتظر أحد إرسال بريد أو تذكير.")],
+      ["PHPUnit + Vitest + Playwright", pair("The server rules, the interface, and whole journeys in a real browser, each with its own tests.", "لقواعد الخادم والواجهة والرحلات الكاملة بمتصفح حقيقي اختباراتها الخاصة.")],
+      ["Docker + GitHub Actions", pair("The app ships in containers, and every change is checked before it can be deployed.", "يُنشر التطبيق في حاويات، ويُفحص كل تعديل قبل أن يُسمح بنشره.")]
+    ],
+    architecture: [
+      [pair("Interface", "الواجهة"), pair("Search, booking, invitations and the dashboards", "بحث وحجز ودعوات ولوحات تحكم")],
+      [pair("API", "الخادم"), pair("Accounts, permissions and booking rules", "الحسابات والصلاحيات وقواعد الحجز")],
+      [pair("Data", "البيانات"), pair("Dates, deposits and invitations", "التواريخ والعربون والدعوات")],
+      [pair("Background work", "مهام الخلفية"), pair("Releasing unpaid dates, reminders, nightly backups", "تحرير التواريخ غير المدفوعة والتذكيرات والنسخ الليلي")]
+    ],
+    challenges: [
+      [pair("Deposits without a card gateway", "عربون دون بوابة بطاقات"), pair("Families pay through Jawwal Pay, PalPay or Bank of Palestine and upload the receipt. A person matches the transfer before the booking is confirmed, and one transfer cannot pay for two bookings.", "تدفع العائلات عبر جوال باي أو بال باي أو بنك فلسطين وترفع الإيصال. يطابق شخص التحويل قبل تأكيد الحجز، ولا يمكن لتحويل واحد أن يدفع حجزين.")],
+      [pair("Weak internet, real power cuts", "إنترنت ضعيف وانقطاع كهرباء"), pair("The site installs like an app and keeps visited pages available offline. Every hall states its power, water and cooling before anyone books.", "يُثبَّت الموقع كتطبيق ويُبقي الصفحات التي زرتها متاحة دون اتصال. وتعرض كل قاعة مصدر الكهرباء والماء والتكييف قبل الحجز.")],
+      [pair("Trust between strangers", "الثقة بين غرباء"), pair("Providers are verified before they are listed. Families message them inside Farahna, so nobody has to share a phone number.", "يجري توثيق المزوّدين قبل ظهورهم. وتراسلهم العائلات من داخل فرحنا، فلا يضطر أحد إلى مشاركة رقمه.")]
+    ],
+    evidence: [["722", pair("automated tests", "اختبار آلي")], ["114", pair("of them in a real browser", "منها بمتصفح حقيقي")], ["12", pair("invitation templates", "قالب دعوة")], ["2", pair("languages", "لغتان")]],
+    quality: [
+      pair("The test count comes from the last green build: 321 API tests, 287 interface tests and 114 browser tests.", "العدد من آخر بناء ناجح: 321 اختبارًا للخادم و287 للواجهة و114 بالمتصفح."),
+      pair("A version whose checks are not green is refused at deployment, and a release that fails to start rolls back on its own.", "يُرفض نشر أي نسخة لم تنجح فحوصها، وإن لم تعمل النسخة الجديدة يعود الموقع للسابقة تلقائيًا."),
+      pair("Every night the database is backed up, then restored into a spare copy to prove the backup works.", "تُنسخ قاعدة البيانات كل ليلة، ثم تُستعاد في نسخة جانبية لإثبات أن النسخة صالحة.")
+    ],
+    demos: []
+  },
   smartstay: {
     title: "SmartStay AI Palestine",
     kicker: pair("Graduation project · Full-stack marketplace", "مشروع تخرج · منصة Full-Stack"),
@@ -17,7 +135,6 @@ const studies = {
       ["../../media/case-screens/smartstay-admin-dashboard.webp", pair("Administration dashboard", "لوحة الإدارة")]
     ],
     live: "https://smartstay-palestine.kareemswidan11.workers.dev/",
-    repo: "https://github.com/kareemswidan/smartstay-ai-palestine",
     problem: pair(
       "Local accommodation discovery is fragmented across social pages and messages. Guests cannot reliably verify availability, while hosts need professional listings, inventory control, and a clear approval workflow.",
       "البحث عن أماكن الإقامة المحلية موزّع بين صفحات ورسائل متفرقة؛ لا يستطيع الضيف التأكد من التوفر بسهولة، ويحتاج المالك إلى إعلانات احترافية وتحكم بالمواعيد ومسار اعتماد واضح."
@@ -71,8 +188,6 @@ const studies = {
       ["../../media/case-screens/velora-admin-dashboard.webp", pair("Platform administration", "إدارة المنصة")]
     ],
     live: "https://velora-mobility.kareemswidan11.workers.dev",
-    backend: "https://velora-mobility.kareemswidan11.workers.dev",
-    repo: "https://github.com/kareemswidan/velora-mobility-marketplace",
     problem: pair(
       "Mobility services are usually split across maps, calls, store visits, and disconnected booking tools. The product needed one discovery and operations layer without losing ownership boundaries.",
       "غالبًا ما تكون خدمات المركبات موزعة بين الخرائط والاتصالات وزيارات المتجر وأنظمة حجز منفصلة. احتاج المنتج إلى طبقة موحدة للاكتشاف والتشغيل مع الحفاظ على حدود ملكية كل نشاط."
@@ -119,16 +234,14 @@ const studies = {
     ),
     role: pair("Product design and full-stack development", "تصميم المنتج وتطوير Full-Stack"),
     team: pair("Individual project", "مشروع فردي"),
-    status: pair("Original UI + persistent order lab", "التصميم الأصلي + طلبات محفوظة"),
+    status: pair("Live interactive edition", "نسخة تفاعلية حية"),
     image: "../../media/case-heroes/nexora",
     gallery: [
       ["../../media/case-screens/nexora-product-details.webp", pair("Product details", "تفاصيل المنتج")],
       ["../../media/case-screens/nexora-guest-checkout.webp", pair("Guest checkout", "الدفع كزائر")],
-      ["https://kareemswidan.github.io/nexora-laravel/", pair("Full application walkthrough (16 pages)", "جولة كاملة داخل التطبيق (16 صفحة)")]
+      ["https://kareemswidan.github.io/nexora-laravel/", pair("See the Laravel edition, page by page", "شاهد نسخة Laravel صفحة بصفحة")]
     ],
-    live: "https://kareemswidan.github.io/nexora-laravel/",
-    backend: "https://kareemswidan.github.io/nexora-laravel/",
-    repo: "https://github.com/kareemswidan/nexora-laravel",
+    live: "https://kareem-product-suite.kareemswidan11.workers.dev/nexora",
     problem: pair(
       "The goal was to prove an end-to-end marketplace flow, not a landing-page mockup: visitors must discover a product, keep a cart, complete checkout, receive an order number, and retrieve the same order safely.",
       "كان الهدف إثبات مسار متجر كامل وليس Landing Page فقط: يكتشف الزائر المنتج ويحفظ السلة ويتم الطلب ويحصل على رقم ثم يستطيع استرجاع نفس الطلب بأمان."
@@ -158,7 +271,8 @@ const studies = {
     quality: [
       pair("Feature tests prove signed confirmation access and email-scoped tracking.", "تثبت اختبارات Feature الوصول الموقع للتأكيد والتتبع المقيد بالبريد."),
       pair("CI compiles Laravel Mix assets and runs the PHP suite with in-memory SQLite.", "يبني CI ملفات Laravel Mix ويشغل اختبارات PHP باستخدام SQLite في الذاكرة."),
-      pair("Docker Compose supplies MySQL, migrations, seed products, and the complete multi-page app.", "يوفر Docker Compose قاعدة MySQL والترحيلات والمنتجات التجريبية والتطبيق متعدد الصفحات.")
+      pair("Docker Compose supplies MySQL, migrations, seed products, and the complete multi-page app.", "يوفر Docker Compose قاعدة MySQL والترحيلات والمنتجات التجريبية والتطبيق متعدد الصفحات."),
+      pair("The live demo is a Cloudflare edition of the store: an order is saved in D1 and can be tracked with its number and email.", "الديمو المباشر نسخة من المتجر على Cloudflare: يُحفظ الطلب في D1 ويمكن تتبعه برقمه وبريده.")
     ],
     demos: []
   },
@@ -171,17 +285,15 @@ const studies = {
     ),
     role: pair("Product design and full-stack development", "تصميم المنتج وتطوير Full-Stack"),
     team: pair("Individual project", "مشروع فردي"),
-    status: pair("Original UI + public secure backend", "التصميم الأصلي + Backend آمن"),
+    status: pair("Live interactive edition", "نسخة تفاعلية حية"),
     image: "../../media/case-heroes/lexiguard",
     gallery: [
       ["../../media/case-screens/lexiguard-dashboard.webp", pair("Contract intelligence dashboard", "لوحة تحليل العقود")],
       ["../../media/case-screens/lexiguard-risk-analysis.webp", pair("Risk and obligations analysis", "تحليل المخاطر والالتزامات")],
       ["../../media/case-screens/lexiguard-arabic-chat.webp", pair("Arabic document assistant", "المساعد الذكي بالعربية")],
-      ["https://kareemswidan.github.io/lexiguard-ai-laravel/", pair("Full application walkthrough (29 pages)", "جولة كاملة داخل التطبيق (29 صفحة)")]
+      ["https://kareemswidan.github.io/lexiguard-ai-laravel/", pair("See the Laravel edition, page by page", "شاهد نسخة Laravel صفحة بصفحة")]
     ],
-    live: "https://kareemswidan.github.io/lexiguard-ai-laravel/",
-    backend: "https://kareemswidan.github.io/lexiguard-ai-laravel/",
-    repo: "https://github.com/kareemswidan/lexiguard-ai-laravel",
+    live: "https://kareem-product-suite.kareemswidan11.workers.dev/lexiguard",
     problem: pair(
       "Document analysis products handle sensitive files, so a convincing demo must do more than display a score. It needs real accounts, private ownership, validated uploads, extractable text, explainable findings, and safe deletion.",
       "تتعامل منتجات تحليل المستندات مع ملفات حساسة، لذلك لا يكفي عرض نسبة. يلزم حساب حقيقي وملكية خاصة ورفع متحقق واستخراج نص ونتائج قابلة للشرح وحذف آمن."
@@ -211,7 +323,7 @@ const studies = {
     quality: [
       pair("The feature suite covers authentication, upload validation, document questions, reports, deletion, admin access, and ownership rejection.", "تغطي الاختبارات الحسابات والتحقق من الرفع والأسئلة والتقارير والحذف ووصول الإدارة ورفض الملكية الخاطئة."),
       pair("CI builds Vite assets and runs Laravel tests; Docker includes PHP extensions and Poppler.", "يبني CI ملفات Vite ويشغل Laravel، ويتضمن Docker إضافات PHP وPoppler."),
-      pair("The public backend stores each demo document under the authenticated user and scopes D1/R2 operations by that user.", "يحفظ الـBackend العام كل مستند تجريبي للمستخدم المسجل ويقيد عمليات D1/R2 به.")
+      pair("The live demo is a Cloudflare edition of the app: it stores each document under the signed-in user and limits every D1 and R2 operation to that user.", "الديمو المباشر نسخة من التطبيق على Cloudflare: يحفظ كل مستند للمستخدم المسجل، ويقيد كل عمليات D1 وR2 به.")
     ],
     demos: [["Legal analyst", "demo@lexiguard.ai", "LexiGuard2026!"]]
   },
@@ -224,16 +336,14 @@ const studies = {
     ),
     role: pair("Product design and full-stack development", "تصميم المنتج وتطوير Full-Stack"),
     team: pair("Individual project", "مشروع فردي"),
-    status: pair("Public multi-page full-stack demo", "تجربة Full-Stack عامة متعددة الصفحات"),
+    status: pair("Live full-stack application", "تطبيق Full-Stack حي"),
     image: "../../media/case-heroes/dozo",
     gallery: [
       ["../../media/case-screens/dozo-landing.webp", pair("Arabic-first landing page", "الصفحة الرئيسية بواجهة عربية")],
       ["../../media/case-screens/dozo-workspace.webp", pair("Client workspace", "مساحة عمل العميل")],
-      ["../../media/case-screens/dozo-ai-brief.webp", pair("Generated AI project brief", "مخرجات المستشار الذكي")],
-      ["https://kareemswidan.github.io/dozoo/", pair("Full application walkthrough (9 pages)", "جولة كاملة داخل التطبيق (9 صفحات)")]
+      ["../../media/case-screens/dozo-ai-brief.webp", pair("Generated AI project brief", "مخرجات المستشار الذكي")]
     ],
-    live: "https://kareemswidan.github.io/dozoo/",
-    repo: "https://github.com/kareemswidan/dozoo",
+    live: "https://kareem-product-suite.kareemswidan11.workers.dev/original/dozo/html/",
     problem: pair(
       "A product studio needs to turn a vague idea into a structured brief while also proving that its public website, account journey, and client workspace are one connected product.",
       "يحتاج استوديو المنتجات إلى تحويل الفكرة غير الواضحة إلى موجز منظم، مع إثبات أن الموقع العام ومسار الحساب ومساحة العميل منتج واحد مترابط."
@@ -283,7 +393,6 @@ const studies = {
       ["../../media/case-screens/electrical-product-photo.webp", pair("Original product photography", "صورة المنتج الأصلية")]
     ],
     live: "https://kareemswidan.github.io/kareem-swidan-electrical/",
-    repo: "https://github.com/kareemswidan/kareem-swidan-electrical",
     problem: pair(
       "A local electrical supplier needs customers to find the right category and contact the business quickly. A heavy account system would add cost without helping that job.",
       "يحتاج مورد كهربائيات محلي إلى وصول العميل بسرعة للتصنيف الصحيح ثم التواصل. إضافة نظام حسابات ثقيل سترفع التكلفة دون خدمة هذا الهدف."
@@ -319,91 +428,141 @@ const studies = {
   }
 };
 
+// The order the home page shows them in; "next case study" follows it round.
+const readingOrder = ["farahna", "smartstay", "lexiguard", "velora", "nexora", "dozo", "electrical"];
+
 const labels = {
   en: {
-    back: "← Back to portfolio", language: "العربية", themeDark: "Dark", themeLight: "Light",
-    live: "Open live product ↗", backend: "Open full-stack lab ↗", source: "View source",
-    type: "Project type", role: "My role", team: "Ownership", status: "Deployment",
-    overview: "01 / Overview", problem: "The problem and my contribution.",
-    architecture: "02 / Architecture", architectureTitle: "How the product is put together.",
-    stack: "Technology choices", challenges: "03 / Engineering", challengesTitle: "Challenges and decisions.",
-    gallery: "04 / Product", galleryTitle: "Real screens, not mockups.",
-    evidence: "05 / Evidence", evidenceTitle: "Quality you can verify.",
-    demo: "Demo access", demoTitle: "Try the protected workflows.",
+    language: "العربية",
+    theme: "Colour theme", dark: "Dark burgundy", blend: "Warm sand and burgundy", light: "Light beige",
+    live: "Open the live demo",
+    notes: "Project notes", contents: "On this page",
+    role: "My role", team: "Team", status: "Status",
+    overview: "Overview", problem: "The problem and my contribution",
+    problemLabel: "The problem", roleLabel: "What I did",
+    race: "Try the booking rule",
+    architecture: "How it works", architectureTitle: "How the product is put together",
+    stack: "Technologies", stackTitle: "Technologies used, and why", challenges: "Decisions", challengesTitle: "Challenges and decisions",
+    gallery: "Screens", galleryTitle: "Real screens from the product",
+    evidence: "Evidence", evidenceTitle: "Quality you can verify",
+    demo: "Demo access", demoTitle: "Try the protected workflows",
     demoRole: "Role", demoEmail: "Email", demoPassword: "Password",
     demoNote: "Demo credentials are public. Do not upload private data or reuse these passwords.",
-    cta: "Want to inspect the implementation?", portfolio: "Portfolio", built: "Designed and built by Kareem Swidan"
+    done: "End of case study:", next: "Next project", go: "Go to", all: "All projects", portfolio: "Portfolio", built: "Designed and built by Karim Swidan"
   },
   ar: {
-    back: "العودة إلى Portfolio →", language: "English", themeDark: "داكن", themeLight: "فاتح",
-    live: "فتح المشروع الكامل ↗", backend: "فتح تجربة الـFull-Stack ↗", source: "عرض الكود",
-    type: "نوع المشروع", role: "دوري", team: "الملكية", status: "حالة النشر",
-    overview: "01 / نظرة عامة", problem: "المشكلة ومساهمتي في الحل.",
-    architecture: "02 / المعمارية", architectureTitle: "كيف تم بناء المنتج.",
-    stack: "أسباب اختيار التقنيات", challenges: "03 / الهندسة", challengesTitle: "التحديات والقرارات.",
-    gallery: "04 / المنتج", galleryTitle: "شاشات حقيقية وليست Mockups.",
-    evidence: "05 / الأدلة", evidenceTitle: "جودة تستطيع التحقق منها.",
-    demo: "حسابات التجربة", demoTitle: "جرّب المسارات المحمية.",
+    language: "English",
+    theme: "ألوان الموقع", dark: "بورغندي غامق", blend: "رملي دافئ وبورغندي", light: "بيج فاتح",
+    live: "افتح الديمو المباشر",
+    notes: "بطاقة المشروع", contents: "في هذه الصفحة",
+    role: "دوري", team: "الفريق", status: "الحالة",
+    overview: "نظرة عامة", problem: "المشكلة ومساهمتي في الحل",
+    problemLabel: "المشكلة", roleLabel: "ما الذي أنجزته",
+    race: "جرّب قاعدة الحجز",
+    architecture: "كيف يعمل", architectureTitle: "كيف بُني المنتج",
+    stack: "التقنيات", stackTitle: "التقنيات المستخدمة ولماذا", challenges: "القرارات", challengesTitle: "التحديات والقرارات",
+    gallery: "الشاشات", galleryTitle: "شاشات حقيقية من المنتج",
+    evidence: "الأدلة", evidenceTitle: "جودة تستطيع التحقق منها",
+    demo: "حسابات التجربة", demoTitle: "جرّب المسارات المحمية",
     demoRole: "الدور", demoEmail: "البريد", demoPassword: "كلمة المرور",
     demoNote: "هذه حسابات تجربة عامة. لا ترفع بيانات خاصة ولا تستخدم كلمات المرور نفسها في خدماتك.",
-    cta: "هل تريد فحص التنفيذ؟", portfolio: "Portfolio", built: "صُمم وطُوّر بواسطة كريم سويدان"
+    done: "نهاية دراسة الحالة:", next: "المشروع التالي", go: "انتقل إلى", all: "كل المشاريع", portfolio: "البورتفوليو", built: "صُمم وطُوّر بواسطة كريم سويدان"
   }
 };
+
+const textIn = (value, language) => (typeof value === "string" ? value : value[language]);
+const arrow = '<span class="go" aria-hidden="true">↗</span>';
+
+// The one interactive piece: a rule of the product, acted out. It is served
+// showing a held date, which reads on its own; case-study-demo.js makes it play.
+function buildRace(race, language) {
+  const words = race.words[language];
+  const day = race.day[language];
+  const couple = function (index) {
+    const won = index === 0;
+    return '<div class="raceCouple ' + (won ? "isWinner" : "isLoser") + '" data-couple="' + index + '"><strong>' + race.couples[language][index] + '</strong><p>' + (won ? words.won.held : words.lost.held) + '</p><button type="button" data-act="book">' + words.book + '</button></div>';
+  };
+  const control = (act) => '<button type="button" data-act="' + act + '"' + (act === "both" ? "" : " hidden") + '>' + words[act] + '</button>';
+  return '<div class="race" data-race data-state="held" data-words="' + JSON.stringify(words).replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">' +
+    '<div class="raceBoard">' + couple(0) +
+    '<div class="raceDate"><span class="raceDay">' + day[0] + '<b>' + day[1] + '</b>' + day[2] + '</span><span class="raceStatus">' + words.status.held + '</span><span class="raceClock" aria-hidden="true">30:00</span></div>' +
+    couple(1) + '</div>' +
+    '<p class="raceNote" role="status">' + words.note.both + '</p>' +
+    '<div class="raceControls">' + ["both", "pay", "confirm", "wait", "reset"].map(control).join("") + '</div></div>' +
+    '<p class="raceDisclaimer">' + textIn(race.disclaimer, language) + '</p>';
+}
 
 /* -------------------------------------------------------------------------- *
  * Pure renderer.
  *
  * scripts/build.mjs calls this to write each case study into its own
- * index.html, and the browser calls it on a language switch. One
- * implementation, so the served page and the client-rendered page cannot drift.
+ * index.html, once per language.
  * -------------------------------------------------------------------------- */
 function buildCaseStudyBody(study, language, theme, paths) {
   const t = labels[language];
-  const pick = (value) => (typeof value === "string" ? value : value[language]);
+  const pick = (value) => textIn(value, language);
   // base  — how far the page sits from the repo root, for media
   // home   — the portfolio index in this page's own language
   const base = (paths && paths.base) || "../../";
   const home = (paths && paths.home) || "../../index.html";
   const asset = (path) => path.replace(/^(?:\.\.\/)+/, base);
-  const stack = study.stack.map(function (item) {
-    return '<article><span>TECH</span><h3>' + item[0] + '</h3><p>' + pick(item[1]) + '</p></article>';
-  }).join("");
-  const architecture = study.architecture.map(function (item, index) {
-    return '<article><span>0' + (index + 1) + '</span><h3>' + pick(item[0]) + '</h3><p>' + pick(item[1]) + '</p></article>';
-  }).join("");
-  const challenges = study.challenges.map(function (item) {
-    return '<article><strong>' + pick(item[0]) + '</strong><p>' + pick(item[1]) + '</p></article>';
-  }).join("");
-  const gallery = study.gallery.map(function (item) {
-    const isPage = !/\.(webp|jpe?g|png|gif|avif|svg)$/i.test(item[0]);
-    return '<figure>' + (isPage ? '<a href="' + asset(item[0]) + '" target="_blank" rel="noreferrer"><div class="galleryPage">↗ ' + pick(item[1]) + '</div></a>' : '<img src="' + asset(item[0]) + '" alt="' + pick(item[1]) + '" loading="lazy"><figcaption>' + pick(item[1]) + '</figcaption>') + '</figure>';
-  }).join("");
-  const evidence = study.evidence.map(function (item) {
-    return '<div><strong>' + item[0] + '</strong><span>' + pick(item[1]) + '</span></div>';
-  }).join("");
-  const quality = study.quality.map(function (item) { return '<li>' + pick(item) + '</li>'; }).join("");
-  const demos = study.demos.length ? '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.demo + '</p><div class="sectionContent"><h2>' + t.demoTitle + '</h2><table class="demoTable"><thead><tr><th>' + t.demoRole + '</th><th>' + t.demoEmail + '</th><th>' + t.demoPassword + '</th></tr></thead><tbody>' + study.demos.map(function (item) { return '<tr><td>' + item[0] + '</td><td><code>' + item[1] + '</code></td><td><code>' + item[2] + '</code></td></tr>'; }).join("") + '</tbody></table><p class="demoNote">' + t.demoNote + '</p></div></div></section>' : "";
+  // the tags the project card prints, so the two cannot disagree
+  const tags = (paths && paths.tags) || [];
+  const title = pick(study.title);
+  const image = asset(language === "ar" && study.imageAr ? study.imageAr : study.image);
+
+  const slug = Object.keys(studies).find((key) => studies[key] === study);
+  const nextSlug = readingOrder[(readingOrder.indexOf(slug) + 1) % readingOrder.length];
+  const next = studies[nextSlug];
+
+  const link = (href, text, primary) => '<a' + (primary ? ' class="primary"' : '') + ' href="' + href + '" target="_blank" rel="noreferrer">' + text + arrow + '</a>';
+  const liveLink = link(study.live, t.live, true);
+
+  const facts = [[t.role, pick(study.role)], study.team && [t.team, pick(study.team)], [t.status, pick(study.status)]].filter(Boolean);
+
+  const stack = study.stack.map((item) => '<div><dt>' + item[0] + '</dt><dd>' + pick(item[1]) + '</dd></div>').join("");
+  const architecture = study.architecture.map((item) => '<li><h3>' + pick(item[0]) + '</h3><p>' + pick(item[1]) + '</p></li>').join("");
+  const challenges = study.challenges.map((item) => '<article><h3>' + pick(item[0]) + '</h3><p>' + pick(item[1]) + '</p></article>').join("");
+  const isImage = (item) => /\.(webp|jpe?g|png|gif|avif|svg)$/i.test(item[0]);
+  const gallery = study.gallery.filter(isImage).map((item) => '<figure><img src="' + asset(item[0]) + '" alt="' + pick(item[1]) + '" loading="lazy"><figcaption>' + pick(item[1]) + '</figcaption></figure>').join("");
+  const tours = study.gallery.filter((item) => !isImage(item)).map((item) => '<p class="galleryTour">' + link(item[0], pick(item[1])) + '</p>').join("");
+  const evidence = study.evidence.map((item) => '<div><dt>' + pick(item[1]) + '</dt><dd>' + item[0] + '</dd></div>').join("");
+  const quality = study.quality.map((item) => '<li>' + pick(item) + '</li>').join("");
+
+  // Every section names itself once; the contents list is built from the same
+  // array, so it cannot list a section the page does not have.
+  const sections = [
+    { id: "overview", label: t.overview, title: t.problem, body: '<div class="overviewPair"><div><h3>' + t.problemLabel + '</h3><p>' + pick(study.problem) + '</p></div><div><h3>' + t.roleLabel + '</h3><p>' + pick(study.roleText) + '</p></div></div>' },
+    { id: "technologies", label: t.stack, title: t.stackTitle, body: '<dl class="stackList">' + stack + '</dl>' },
+    study.race && { id: "try-it", label: t.race, title: pick(study.race.title), body: '<p class="sectionLead">' + pick(study.race.text) + '</p>' + buildRace(study.race, language) },
+    { id: "how-it-works", label: t.architecture, title: t.architectureTitle, body: '<ol class="architecture">' + architecture + '</ol>' },
+    { id: "decisions", label: t.challenges, title: t.challengesTitle, body: '<div class="challengeList">' + challenges + '</div>' },
+    { id: "screens", label: t.gallery, title: t.galleryTitle, body: '<div class="gallery">' + gallery + '</div>' + tours },
+    { id: "evidence", label: t.evidence, title: t.evidenceTitle, body: '<dl class="evidenceGrid">' + evidence + '</dl><ul class="qualityList">' + quality + '</ul>' },
+    study.demos.length && { id: "demo-access", label: t.demo, title: t.demoTitle, body: '<div class="tableScroll"><table class="demoTable"><thead><tr><th>' + t.demoRole + '</th><th>' + t.demoEmail + '</th><th>' + t.demoPassword + '</th></tr></thead><tbody>' + study.demos.map((item) => '<tr><td>' + item[0] + '</td><td><code>' + item[1] + '</code></td><td><code>' + item[2] + '</code></td></tr>').join("") + '</tbody></table></div><p class="demoNote">' + t.demoNote + '</p>' }
+  ].filter(Boolean);
 
   return (
-    '<header class="caseHeader"><nav class="shell caseNav"><a class="backLink" href="' + home + '#projects">' + t.back + '</a><div class="navTools"><button id="languageToggle">' + t.language + '</button><button id="themeToggle">' + (theme === "dark" ? t.themeLight : t.themeDark) + '</button></div></nav></header>' +
-    '<main><section class="shell caseHero"><p class="eyebrow">' + pick(study.kicker) + '</p><h1>' + study.title + '</h1><p class="heroSummary">' + pick(study.summary) + '</p><div class="heroActions"><a class="primary" href="' + study.live + '" target="_blank" rel="noreferrer">' + t.live + '</a>' + (study.backend ? '<a href="' + study.backend + '" target="_blank" rel="noreferrer">' + t.backend + '</a>' : '') + '<a href="' + study.repo + '" target="_blank" rel="noreferrer">' + t.source + '</a></div><div class="factStrip"><div><span>' + t.type + '</span><strong>' + pick(study.kicker).split("·")[0] + '</strong></div><div><span>' + t.role + '</span><strong>' + pick(study.role) + '</strong></div><div><span>' + t.team + '</span><strong>' + pick(study.team) + '</strong></div><div><span>' + t.status + '</span><strong>' + pick(study.status) + '</strong></div></div></section>' +
-    '<div class="heroMedia"><img src="' + asset(study.image) + '-1280.webp" srcset="' + asset(study.image) + '-1280.webp 1280w, ' + asset(study.image) + '-2560.webp 2560w" sizes="(max-width: 1304px) calc(100vw - 24px), 1280px" fetchpriority="high" alt="' + study.title + ' interface"></div>' +
-    '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.overview + '</p><div class="sectionContent"><h2>' + t.problem + '</h2><p>' + pick(study.problem) + '</p><div class="roleCard"><div><span>' + t.role + '</span><strong>' + pick(study.role) + '</strong></div><div><span>' + t.team + '</span><strong>' + pick(study.team) + '</strong></div></div><p>' + pick(study.roleText) + '</p></div></div></section>' +
-    '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.architecture + '</p><div class="sectionContent"><h2>' + t.architectureTitle + '</h2><div class="architecture">' + architecture + '</div><h3>' + t.stack + '</h3><div class="stackGrid">' + stack + '</div></div></div></section>' +
-    '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.challenges + '</p><div class="sectionContent"><h2>' + t.challengesTitle + '</h2><div class="challengeList">' + challenges + '</div></div></div></section>' +
-    '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.gallery + '</p><div class="sectionContent"><h2>' + t.galleryTitle + '</h2><div class="gallery">' + gallery + '</div></div></div></section>' +
-    '<section class="caseSection"><div class="shell sectionGrid"><p class="sectionLabel">' + t.evidence + '</p><div class="sectionContent"><h2>' + t.evidenceTitle + '</h2><div class="evidenceGrid">' + evidence + '</div><div class="qualityCard"><ul>' + quality + '</ul></div></div></div></section>' +
-    demos +
-    '<section class="caseCta shell"><p class="eyebrow">' + study.title + '</p><h2>' + t.cta + '</h2><div class="heroActions" style="justify-content:center"><a class="primary" href="' + study.live + '" target="_blank" rel="noreferrer">' + t.live + '</a><a href="' + study.repo + '" target="_blank" rel="noreferrer">' + t.source + '</a></div></section></main>' +
+    '<header class="caseHeader"><nav class="shell caseNav"><a class="backLink" href="' + home + '#projects"><span aria-hidden="true">' + (language === "ar" ? "→" : "←") + '</span> ' + t.portfolio + '</a><div class="navTools"><div class="themePicker" role="group" aria-label="' + t.theme + '">' + ["dark", "blend", "light"].map((name) => '<button type="button" data-theme-choice="' + name + '" aria-pressed="' + (name === theme) + '" aria-label="' + t[name] + '" title="' + t[name] + '"></button>').join("") + '</div><button id="languageToggle">' + t.language + '</button></div></nav><span class="readingBar" aria-hidden="true"></span></header>' +
+    '<main><section class="shell caseHero"><div><p class="eyebrow">' + pick(study.kicker) + '</p><h1>' + title + '</h1></div><div><p class="heroSummary">' + pick(study.summary) + '</p><ul class="techChips" aria-label="' + t.stack + '">' + tags.map((tag) => '<li>' + tag + '</li>').join("") + '</ul><div class="heroActions">' + liveLink + '</div></div></section>' +
+    '<div class="heroStage' + (study.phone ? ' hasPhone' : '') + '"><div class="heroMedia"><img src="' + image + '-1280.webp" srcset="' + image + '-1280.webp 1280w, ' + image + '-2560.webp 2560w" sizes="(max-width: 1304px) 88vw, 1080px" width="1280" height="720" fetchpriority="high" alt="' + title + (language === "ar" ? " — واجهة المنتج" : " interface") + '"></div>' +
+    (study.phone ? '<div class="heroPhone"><img src="' + asset(pick(study.phone)) + '" width="390" height="844" alt="' + title + (language === "ar" ? " على الهاتف" : " on a phone") + '"></div>' : '') + '</div>' +
+    '<div class="shell caseBody"><aside class="caseNotes"><div class="notesCard"><p class="notesTitle">' + t.notes + '</p><dl>' + facts.map((item) => '<div><dt>' + item[0] + '</dt><dd>' + item[1] + '</dd></div>').join("") + '</dl><div class="heroActions">' + liveLink + '</div></div>' +
+    '<nav class="contents" aria-label="' + t.contents + '"><ol>' + sections.map((item) => '<li><a href="#' + item.id + '">' + item.label + '</a></li>').join("") + '</ol></nav></aside>' +
+    '<div class="caseSections">' + sections.map((item) => '<section class="caseSection" id="' + item.id + '"><h2>' + item.title + '</h2>' + item.body + '</section>').join("") + '</div></div>' +
+    // Outside the study's own column and in the next product's colours, so it
+    // reads as the way out rather than as one more section of this study.
+    '<section class="caseEnd" data-project="' + nextSlug + '" aria-labelledby="next-project"><div class="shell"><p class="caseDone">' + t.done + ' ' + title + '</p><div class="caseEndGrid"><div><h2 id="next-project"><span>' + t.next + '</span> ' + pick(next.title) + '</h2><p class="caseEndType">' + pick(next.kicker).split("·").pop().trim() + '</p><div class="heroActions"><a class="primary nextCase" href="../' + nextSlug + '/">' + t.go + ' ' + pick(next.title) + '<span class="onward" aria-hidden="true">' + (language === "ar" ? "←" : "→") + '</span></a><a href="' + home + '#projects">' + t.all + '</a></div></div>' +
+    '<a class="caseEndMedia" href="../' + nextSlug + '/" tabindex="-1"><img src="' + base + 'media/project-mockups/' + nextSlug + '-mockup.webp" width="1600" height="900" loading="lazy" alt="' + pick(next.title) + '"></a></div></div></section></main>' +
     '<footer class="shell caseFooter"><span>' + t.built + '</span><a href="' + home + '">' + t.portfolio + '</a></footer>'
   );
 }
 
 function caseStudyTitle(study, language) {
-  return study.title + (language === "ar" ? " — دراسة حالة" : " — Case Study");
+  return textIn(study.title, language) + (language === "ar" ? " — دراسة حالة" : " — Case Study");
 }
 
-globalThis.CASE_STUDY_MODEL = { studies, labels, buildCaseStudyBody, caseStudyTitle };
+globalThis.CASE_STUDY_MODEL = { studies, readingOrder, labels, buildCaseStudyBody, caseStudyTitle };
 
 // No browser loads this file any more. scripts/build.mjs renders every case
 // study into its own HTML, and case-study-page.js carries the two controls the

@@ -7,5 +7,5 @@
 .projectActions a.caseAction:hover {
   border-color: var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }

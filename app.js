@@ -1,37 +1,41 @@
 const translations = {
   en: {
-    "aria.primaryNav":"Primary navigation","aria.socialProfiles":"Social profiles","aria.profileHighlights":"Profile highlights","aria.testResults":"Automated test results","aria.contactLinks":"Contact links","aria.verifiedReferences":"Verified professional references","aria.availabilityDetails":"Availability details","aria.closeVideo":"Close video","aria.techStack":"Core technology stack","aria.projectFilters":"Filter projects",
+    "aria.primaryNav":"Primary navigation","aria.theme":"Colour theme","theme.dark":"Dark burgundy","theme.blend":"Warm sand and burgundy","theme.light":"Light beige","aria.socialProfiles":"Social profiles","aria.profileHighlights":"Profile highlights","aria.testResults":"Automated test results","aria.contactLinks":"Contact links","aria.verifiedReferences":"Verified professional references","aria.availabilityDetails":"Availability details","aria.closeVideo":"Close video","aria.techStack":"Core technology stack","aria.projectFilters":"Filter projects",
     "nav.about":"About","nav.projects":"Projects","nav.expertise":"Expertise","nav.experience":"Experience","nav.proof":"Proof","nav.contact":"Contact","nav.talk":"Let's talk",
-    "hero.status":"Available for remote opportunities","hero.intro":"Hello, I'm Kareem","hero.name":"Full-Stack Developer<br><em>with a product mindset.</em>","hero.role":"Full-Stack Developer","hero.lead":"I turn ideas into reliable bilingual web products—from polished interfaces to secure APIs, databases and cloud deployment.","hero.work":"View selected work","hero.story":"Watch my showreel","hero.cv":"View my CV","hero.follow":"Find me online","hero.location":"Gaza, Palestine","hero.remote":"Remote ready",
+    "hero.status":"Available for remote opportunities","hero.intro":"Hello, I'm Karim","hero.name":"Full-Stack Developer<br><em>with a product mindset.</em>","hero.lead":"I turn ideas into reliable bilingual web products—from polished interfaces to secure APIs, databases and cloud deployment.","hero.work":"View selected work","hero.story":"Watch my showreel","hero.cv":"View my CV","hero.follow":"Find me online","hero.location":"From Gaza · Based in Egypt","hero.remote":"Remote ready",
     "metrics.projects":"Live projects","metrics.tests":"Automated checks","metrics.bilingual":"Bilingual products","metrics.directions":"Native directions","metrics.ci":"Verified builds","metrics.cloud":"Production deployment",
     "about.label":"Product mindset","about.title":"I care about the whole product,<br>not only the code.","about.text":"I work from the user's problem to the production release. I value clear decisions, honest collaboration and interfaces that feel simple because the engineering underneath is deliberate.","about.principleOneTitle":"Understand first","about.principleOneText":"Define the real user and business problem before choosing a stack.","about.principleTwoTitle":"Build end to end","about.principleTwoText":"Connect interface, API, data, permissions and deployment as one product.","about.principleThreeTitle":"Prove the work","about.principleThreeText":"Use tests, live demos and documented decisions instead of unsupported claims.",
-    "projects.label":"Selected work","projects.title":"Products built to work,<br>not just to look good.","projects.description":"Three flagship products lead the story, followed by three focused builds—with live demos, source code, measurable results and engineering case studies.","projects.filterAll":"All projects","projects.filterFullstack":"Full-Stack","projects.filterAi":"AI & Data","projects.filterBusiness":"Business sites",
+    "projects.label":"Selected work","projects.title":"Products built to work,<br>not just to look good.","projects.description":"Three flagship products lead the story, followed by four focused builds—with live demos, measurable results and engineering case studies.","projects.filterAll":"All projects","projects.filterFullstack":"Full-Stack","projects.filterAi":"AI & Data","projects.filterBusiness":"Business sites",
+    "stack.title":"Pick a skill. See where I used it.","stack.text":"Each line runs from a skill to a project built with it. Open any project to read its case study.",
     "expertise.label":"Services","expertise.title":"One developer.<br>A complete product view.","expertise.description":"Clear product services that take an idea from a useful plan to a tested, deployed experience.","expertise.frontendTitle":"Full-Stack web applications","expertise.frontendText":"Production-ready products connecting polished interfaces, secure APIs, databases and deployment.","expertise.backendTitle":"Marketplaces & role portals","expertise.backendText":"Customer, owner and admin journeys with secure sessions, permissions and complete business workflows.","expertise.dataTitle":"AI-assisted product features","expertise.dataText":"Useful AI planning, matching, analysis and structured outputs grounded in the product experience.","expertise.deliveryTitle":"Bilingual product experiences","expertise.deliveryText":"Arabic and English interfaces with native RTL/LTR direction, accessibility and responsive behavior.","expertise.cloudTitle":"Data & cloud delivery","expertise.cloudText":"Relational data models, Cloudflare deployment and reliable persistence built for real workflows.","expertise.qualityTitle":"Performance, testing & SEO","expertise.qualityText":"Automated checks, production builds, crawlable pages and careful performance-minded delivery.",
     "experience.label":"Journey","experience.title":"Learning by building<br>real systems.","experience.degreeType":"Bachelor's Degree — Final grade 81.7%","experience.degreeTitle":"Applied Information Technology","experience.degreeText":"Al-Aqsa University, College of Computer & Information Technology. Graduation project: SmartStay AI Palestine.","experience.internType":"Web Development Intern — 180 hours","experience.internTitle":"Electricity Company, Khan Younis","experience.internText":"Worked within a development team on an internal database-backed web system, responsive interfaces, functional testing and issue resolution.","experience.trainingType":"Professional development","experience.trainingTitle":"Web Development and Freelancing","experience.trainingText":"Focused training in web development, entrepreneurship, client communication and project delivery.",
-    "proof.label":"Professional proof","proof.title":"Evidence beyond<br>the interface.","proof.description":"Working software, automated checks and verified professional evidence make the work easy to evaluate.","proof.recommendationLabel":"Academic recommendation · August 2026","proof.quote":"His analytical thinking and problem-solving skills were especially noteworthy, distinguishing him from his peers.","proof.recommenderRole":"Head of Networks and Mobile Departments, Faculty of Computers & Information Technology, Al-Aqsa University","proof.qualityLabel":"Verified quality","proof.qualityTitle":"35 automated checks passing","proof.qualityText":"29 content and metadata checks plus 6 browser layout checks, run by CI on every push to this repository.","proof.availabilityLabel":"Open to opportunities","proof.availabilityTitle":"Available worldwide","proof.fulltime":"Full-time roles","proof.remote":"Remote opportunities","proof.freelance":"Selected freelance projects","proof.languages":"Arabic and English products","proof.credentialAcademic":"Academic recommendations","proof.credentialAcademicText":"Two signed recommendations from Al-Aqsa University","proof.credentialTeam":"Team product experience","proof.credentialTeamText":"Full-Stack contribution within the SmartStay graduation team","proof.certificationsLabel":"Verified certifications","proof.certificationsTitle":"Credentials you can check.","proof.credentialIndustry":"Industry training","proof.credentialIndustryText":"180 hours with the Electricity Company development team",
-    "contact.label":"Contact","contact.title":"Let's build something useful.","contact.text":"Available for Full-Stack Developer opportunities and selected freelance projects worldwide.","contact.remote":"Remote worldwide","contact.languages":"Arabic and English","contact.role":"Full-Stack roles","contact.hire":"Hire Kareem","contact.download":"Download CV","contact.formTitle":"Start a conversation","contact.formHint":"Share your project or opportunity.","contact.name":"Name","contact.email":"Email","contact.message":"Project or opportunity","contact.namePlaceholder":"Your name","contact.emailPlaceholder":"you@example.com","contact.messagePlaceholder":"Tell me what you would like to build...","contact.send":"Send message","contact.error":"Please complete the three fields with a valid email.","contact.ready":"Your message is ready — choose how to send it:","contact.sending":"Sending your message…","contact.sent":"Message sent. I will reply to the address you gave.","contact.failed":"The message could not be sent.","contact.fallback":"Send it directly instead:","contact.viaWhatsapp":"Send on WhatsApp","contact.viaEmail":"Send by email","contact.mailSubject":"Portfolio enquiry","contact.whatsappIntro":"Hello Kareem, I found your portfolio and would like to discuss an opportunity.","story.eyebrow":"67-second portfolio showreel","story.title":"Products, motion and engineering proof.","story.fallback":"Your browser does not support the portfolio video.","story.voice":"English voiceover","story.captions":"Cinematic Arabic subtitles","nav.skip":"Skip to content","footer.note":"Designed with care. Built with code.","footer.cvWeb":"CV (web)","footer.cvAts":"ATS CV (PDF)","footer.back":"Back to top ↑"
+    "proof.label":"Professional proof","proof.title":"Evidence beyond<br>the interface.","proof.description":"Working software, automated checks and verified professional evidence make the work easy to evaluate.","proof.recommendationLabel":"Academic recommendation · August 2026","proof.quote":"His analytical thinking and problem-solving skills were especially noteworthy, distinguishing him from his peers.","proof.recommenderRole":"Head of Networks and Mobile Departments, Faculty of Computers & Information Technology, Al-Aqsa University","proof.qualityLabel":"Verified quality","proof.qualityTitle":"43 automated checks passing","proof.qualityText":"34 content and metadata checks plus 9 browser layout checks, run by CI on every push to this repository.","proof.availabilityLabel":"Open to opportunities","proof.availabilityTitle":"Available worldwide","proof.fulltime":"Full-time roles","proof.remote":"Remote opportunities","proof.freelance":"Selected freelance projects","proof.languages":"Arabic and English products","proof.credentialAcademic":"Academic recommendations","proof.credentialAcademicText":"Two signed recommendations from Al-Aqsa University","proof.credentialTeam":"Team product experience","proof.credentialTeamText":"Full-Stack contribution within the SmartStay graduation team","proof.certificationsLabel":"Verified certifications","proof.certificationsTitle":"Credentials you can check.","proof.credentialIndustry":"Industry training","proof.credentialIndustryText":"180 hours with the Electricity Company development team",
+    "contact.label":"Contact","contact.title":"Let's build something useful.","contact.text":"Available for Full-Stack Developer opportunities and selected freelance projects worldwide.","contact.remote":"Remote worldwide","contact.languages":"Arabic and English","contact.role":"Full-Stack roles","contact.hire":"Hire Karim","contact.download":"Download CV","contact.formTitle":"Start a conversation","contact.formHint":"Share your project or opportunity.","contact.name":"Name","contact.email":"Email","contact.message":"Project or opportunity","contact.namePlaceholder":"Your name","contact.emailPlaceholder":"you@example.com","contact.messagePlaceholder":"Tell me what you would like to build...","contact.send":"Send message","contact.error":"Please complete the three fields with a valid email.","contact.ready":"Your message is ready — choose how to send it:","contact.sending":"Sending your message…","contact.sent":"Message sent. I will reply to the address you gave.","contact.failed":"The message could not be sent.","contact.fallback":"Send it directly instead:","contact.viaWhatsapp":"Send on WhatsApp","contact.viaEmail":"Send by email","contact.mailSubject":"Portfolio enquiry","contact.whatsappIntro":"Hello Karim, I found your portfolio and would like to discuss an opportunity.","story.eyebrow":"52-second showreel","story.title":"My products, in motion.","story.fallback":"Your browser does not support the portfolio video.","story.languages":"Arabic and English editions","nav.skip":"Skip to content","footer.note":"Designed with care. Built with code.","footer.cvWeb":"CV (web)","footer.cvPdf":"CV (PDF)","footer.back":"Back to top ↑"
   },
   ar: {
-    "aria.primaryNav":"التنقل الرئيسي","aria.socialProfiles":"الحسابات الاجتماعية","aria.profileHighlights":"أبرز معلومات الملف المهني","aria.testResults":"نتائج الاختبارات الآلية","aria.contactLinks":"روابط التواصل","aria.verifiedReferences":"المراجع المهنية الموثقة","aria.availabilityDetails":"تفاصيل التوفر","aria.closeVideo":"إغلاق الفيديو","aria.techStack":"التقنيات الأساسية","aria.projectFilters":"تصفية المشاريع",
+    "aria.primaryNav":"التنقل الرئيسي","aria.theme":"ألوان الموقع","theme.dark":"بورغندي غامق","theme.blend":"رملي دافئ وبورغندي","theme.light":"بيج فاتح","aria.socialProfiles":"الحسابات الاجتماعية","aria.profileHighlights":"أبرز معلومات الملف المهني","aria.testResults":"نتائج الاختبارات الآلية","aria.contactLinks":"روابط التواصل","aria.verifiedReferences":"المراجع المهنية الموثقة","aria.availabilityDetails":"تفاصيل التوفر","aria.closeVideo":"إغلاق الفيديو","aria.techStack":"التقنيات الأساسية","aria.projectFilters":"تصفية المشاريع",
     "nav.about":"عني","nav.projects":"المشاريع","nav.expertise":"الخبرات","nav.experience":"المسيرة","nav.proof":"الدليل","nav.contact":"تواصل","nav.talk":"تواصل معي",
-    "hero.status":"متاح لفرص العمل عن بُعد","hero.intro":"مرحبًا، أنا كريم","hero.name":"مطوّر فل ستاك<br><em>بعقلية بناء المنتجات.</em>","hero.role":"مطوّر فل ستاك","hero.lead":"أحوّل الأفكار إلى منتجات ويب ثنائية اللغة وموثوقة، من الواجهات المصقولة إلى واجهات البرمجة الآمنة وقواعد البيانات والنشر السحابي.","hero.work":"استعرض أعمالي","hero.story":"شاهد الـShowreel","hero.cv":"عرض سيرتي الذاتية","hero.follow":"تجدني هنا","hero.location":"غزة، فلسطين","hero.remote":"جاهز للعمل عن بُعد",
+    "hero.status":"متاح لفرص العمل عن بُعد","hero.intro":"مرحبًا، أنا كريم","hero.name":"مطوّر فل ستاك<br><em>بعقلية بناء المنتجات.</em>","hero.lead":"أحوّل الأفكار إلى منتجات ويب ثنائية اللغة وموثوقة، من الواجهات المصقولة إلى واجهات البرمجة الآمنة وقواعد البيانات والنشر السحابي.","hero.work":"استعرض أعمالي","hero.story":"شاهد الـShowreel","hero.cv":"عرض سيرتي الذاتية","hero.follow":"تجدني هنا","hero.location":"من غزة · حاليًا في مصر","hero.remote":"جاهز للعمل عن بُعد",
     "metrics.projects":"مشاريع منشورة","metrics.tests":"اختبارات آلية","metrics.bilingual":"منتجات ثنائية اللغة","metrics.directions":"اتجاهات أصلية","metrics.ci":"بناء متحقق","metrics.cloud":"نشر إنتاجي سحابي",
     "about.label":"عقلية المنتج","about.title":"أهتم بالمنتج كاملًا،<br>وليس بالكود وحده.","about.text":"أعمل من مشكلة المستخدم حتى إصدار المنتج. أقدّر القرارات الواضحة والتعاون الصادق والواجهات التي تبدو بسيطة لأن الهندسة خلفها مدروسة.","about.principleOneTitle":"الفهم أولًا","about.principleOneText":"أحدد مشكلة المستخدم والعمل الحقيقية قبل اختيار التقنيات.","about.principleTwoTitle":"بناء متكامل","about.principleTwoText":"أربط الواجهة وواجهة البرمجة والبيانات والصلاحيات والنشر في منتج واحد.","about.principleThreeTitle":"إثبات العمل","about.principleThreeText":"أعتمد على الاختبارات والنسخ الحية والقرارات الموثقة بدل الادعاءات.",
-    "projects.label":"أعمال مختارة","projects.title":"منتجات صُممت لتعمل،<br>لا لتبدو جميلة فقط.","projects.description":"تقود ثلاثة منتجات رئيسية القصة، ثم ثلاثة مشاريع مركزة، مع نسخ تشغيل وكود ونتائج قابلة للقياس ودراسات حالة هندسية.","projects.filterAll":"كل المشاريع","projects.filterFullstack":"فل ستاك","projects.filterAi":"الذكاء والبيانات","projects.filterBusiness":"مواقع الأعمال",
+    "projects.label":"أعمال مختارة","projects.title":"منتجات صُممت لتعمل،<br>لا لتبدو جميلة فقط.","projects.description":"تقود ثلاثة منتجات رئيسية القصة، ثم أربعة مشاريع مركزة، مع نسخ تشغيل ونتائج قابلة للقياس ودراسات حالة هندسية.","projects.filterAll":"كل المشاريع","projects.filterFullstack":"فل ستاك","projects.filterAi":"الذكاء والبيانات","projects.filterBusiness":"مواقع الأعمال",
+    "stack.title":"اختر مهارة، وشاهد أين استخدمتها.","stack.text":"كل خط يصل مهارة بمشروع بُني بها. افتح أي مشروع لقراءة دراسة الحالة.",
     "expertise.label":"الخدمات","expertise.title":"مطوّر واحد.<br>رؤية متكاملة للمنتج.","expertise.description":"خدمات واضحة تنقل الفكرة من خطة مفيدة إلى تجربة مختبرة ومنشورة.","expertise.frontendTitle":"تطبيقات ويب فل ستاك","expertise.frontendText":"منتجات جاهزة للإنتاج تربط واجهات مصقولة بواجهات برمجة آمنة وقواعد بيانات ونشر فعلي.","expertise.backendTitle":"منصات وأسواق متعددة الأدوار","expertise.backendText":"مسارات للعميل والمالك والإدارة مع جلسات آمنة وصلاحيات وتدفقات عمل متكاملة.","expertise.dataTitle":"ميزات منتجات مدعومة بالذكاء","expertise.dataText":"تخطيط ومطابقة وتحليل ومخرجات منظمة بالذكاء الاصطناعي تخدم تجربة المنتج فعلًا.","expertise.deliveryTitle":"تجارب منتجات ثنائية اللغة","expertise.deliveryText":"واجهات عربية وإنجليزية باتجاهي RTL وLTR أصليين، مع سهولة وصول واستجابة لكل الشاشات.","expertise.cloudTitle":"البيانات والنشر السحابي","expertise.cloudText":"نماذج بيانات علائقية ونشر على Cloudflare وحفظ موثوق يدعم تدفقات العمل الحقيقية.","expertise.qualityTitle":"الأداء والاختبارات وSEO","expertise.qualityText":"اختبارات آلية وبناء إنتاج وصفحات قابلة للأرشفة وتسليم يراعي الأداء بعناية.",
     "experience.label":"المسيرة","experience.title":"أتعلّم ببناء<br>أنظمة حقيقية.","experience.degreeType":"درجة البكالوريوس — المعدل النهائي 81.7%","experience.degreeTitle":"تكنولوجيا المعلومات التطبيقية","experience.degreeText":"جامعة الأقصى، كلية الحاسبات وتكنولوجيا المعلومات. مشروع التخرج: SmartStay AI Palestine.","experience.internType":"متدرب تطوير ويب — 180 ساعة","experience.internTitle":"شركة الكهرباء، خان يونس","experience.internText":"عملت ضمن فريق تطوير على نظام ويب داخلي يعتمد على قاعدة بيانات، وشاركت في الواجهات المتجاوبة والاختبار الوظيفي وحل المشكلات.","experience.trainingType":"تطوير مهني","experience.trainingTitle":"تطوير الويب والعمل الحر","experience.trainingText":"تدريب مركز في تطوير الويب وريادة الأعمال والتواصل مع العملاء وتسليم المشاريع.",
-    "proof.label":"أدلة مهنية","proof.title":"أدلة تتجاوز<br>جمال الواجهة.","proof.description":"برمجيات تعمل واختبارات آلية وأدلة مهنية موثقة تجعل تقييم عملي واضحًا وسهلًا.","proof.recommendationLabel":"توصية أكاديمية · أغسطس 2026","proof.quote":"تميّز تفكيره التحليلي ومهاراته في حل المشكلات بشكل لافت، وميّزه عن أقرانه.","proof.recommenderRole":"رئيس قسمي الشبكات والهواتف النقالة، كلية الحاسبات وتكنولوجيا المعلومات، جامعة الأقصى","proof.qualityLabel":"جودة موثقة","proof.qualityTitle":"نجاح 35 اختبارًا آليًا","proof.qualityText":"29 اختبار محتوى وبيانات وصفية و6 اختبارات تخطيط بمتصفح حقيقي، يشغّلها CI مع كل دفعة على هذا المستودع.","proof.availabilityLabel":"متاح للفرص","proof.availabilityTitle":"متاح للعمل عالميًا","proof.fulltime":"وظائف بدوام كامل","proof.remote":"فرص عمل عن بُعد","proof.freelance":"مشاريع عمل حر مختارة","proof.languages":"منتجات بالعربية والإنجليزية","proof.credentialAcademic":"توصية أكاديمية","proof.credentialAcademicText":"توصيتان موقّعتان من جامعة الأقصى","proof.credentialTeam":"خبرة منتج ضمن فريق","proof.credentialTeamText":"مساهمة فل ستاك ضمن فريق مشروع تخرج SmartStay","proof.certificationsLabel":"شهادات موثّقة","proof.certificationsTitle":"شهادات يمكنك التحقق منها.","proof.credentialIndustry":"تدريب عملي","proof.credentialIndustryText":"180 ساعة مع فريق التطوير في شركة الكهرباء",
-    "contact.label":"تواصل","contact.title":"لنبنِ شيئًا مفيدًا.","contact.text":"متاح لفرص مطوّر فل ستاك ولمشاريع عمل حر مختارة من مختلف أنحاء العالم.","contact.remote":"عمل عن بُعد عالميًا","contact.languages":"العربية والإنجليزية","contact.role":"وظائف فل ستاك","contact.hire":"وظّف كريم","contact.download":"تحميل السيرة الذاتية","contact.formTitle":"ابدأ محادثة","contact.formHint":"شارك تفاصيل مشروعك أو الفرصة.","contact.name":"الاسم","contact.email":"البريد الإلكتروني","contact.message":"المشروع أو الفرصة","contact.namePlaceholder":"اسمك","contact.emailPlaceholder":"you@example.com","contact.messagePlaceholder":"أخبرني ماذا تريد أن نبني معًا...","contact.send":"إرسال الرسالة","contact.error":"يرجى إكمال الحقول الثلاثة وإدخال بريد صحيح.","contact.ready":"رسالتك جاهزة — اختر طريقة الإرسال:","contact.sending":"جارٍ إرسال رسالتك…","contact.sent":"تم إرسال الرسالة. سأرد على البريد الذي أدخلته.","contact.failed":"تعذّر إرسال الرسالة.","contact.fallback":"أرسلها مباشرة بدلًا من ذلك:","contact.viaWhatsapp":"أرسل عبر واتساب","contact.viaEmail":"أرسل عبر البريد","contact.mailSubject":"رسالة من البورتفوليو","contact.whatsappIntro":"مرحبًا كريم، وجدت ملفك المهني وأرغب في مناقشة فرصة معك.","story.eyebrow":"Showreel للـPortfolio في 67 ثانية","story.title":"منتجات وحركة ودليل هندسي.","story.fallback":"متصفحك لا يدعم فيديو الـPortfolio.","story.voice":"تعليق صوتي إنجليزي","story.captions":"ترجمة عربية سينمائية","nav.skip":"تخطَّ إلى المحتوى","footer.note":"صُمم بعناية. وبُني بالكود.","footer.cvWeb":"السيرة الذاتية (ويب)","footer.cvAts":"سيرة متوافقة مع ATS (PDF)","footer.back":"العودة للأعلى ↑"
+    "proof.label":"أدلة مهنية","proof.title":"أدلة تتجاوز<br>جمال الواجهة.","proof.description":"برمجيات تعمل واختبارات آلية وأدلة مهنية موثقة تجعل تقييم عملي واضحًا وسهلًا.","proof.recommendationLabel":"توصية أكاديمية · أغسطس 2026","proof.quote":"تميّز تفكيره التحليلي ومهاراته في حل المشكلات بشكل لافت، وميّزه عن أقرانه.","proof.recommenderRole":"رئيس قسمي الشبكات والهواتف النقالة، كلية الحاسبات وتكنولوجيا المعلومات، جامعة الأقصى","proof.qualityLabel":"جودة موثقة","proof.qualityTitle":"نجاح 43 اختبارًا آليًا","proof.qualityText":"34 اختبار محتوى وبيانات وصفية و9 اختبارات تخطيط بمتصفح حقيقي، يشغّلها CI مع كل دفعة على هذا المستودع.","proof.availabilityLabel":"متاح للفرص","proof.availabilityTitle":"متاح للعمل عالميًا","proof.fulltime":"وظائف بدوام كامل","proof.remote":"فرص عمل عن بُعد","proof.freelance":"مشاريع عمل حر مختارة","proof.languages":"منتجات بالعربية والإنجليزية","proof.credentialAcademic":"توصية أكاديمية","proof.credentialAcademicText":"توصيتان موقّعتان من جامعة الأقصى","proof.credentialTeam":"خبرة منتج ضمن فريق","proof.credentialTeamText":"مساهمة فل ستاك ضمن فريق مشروع تخرج SmartStay","proof.certificationsLabel":"شهادات موثّقة","proof.certificationsTitle":"شهادات يمكنك التحقق منها.","proof.credentialIndustry":"تدريب عملي","proof.credentialIndustryText":"180 ساعة مع فريق التطوير في شركة الكهرباء",
+    "contact.label":"تواصل","contact.title":"لنبنِ شيئًا مفيدًا.","contact.text":"متاح لفرص مطوّر فل ستاك ولمشاريع عمل حر مختارة من مختلف أنحاء العالم.","contact.remote":"عمل عن بُعد عالميًا","contact.languages":"العربية والإنجليزية","contact.role":"وظائف فل ستاك","contact.hire":"وظّف كريم","contact.download":"تحميل السيرة الذاتية","contact.formTitle":"ابدأ محادثة","contact.formHint":"شارك تفاصيل مشروعك أو الفرصة.","contact.name":"الاسم","contact.email":"البريد الإلكتروني","contact.message":"المشروع أو الفرصة","contact.namePlaceholder":"اسمك","contact.emailPlaceholder":"you@example.com","contact.messagePlaceholder":"أخبرني ماذا تريد أن نبني معًا...","contact.send":"إرسال الرسالة","contact.error":"يرجى إكمال الحقول الثلاثة وإدخال بريد صحيح.","contact.ready":"رسالتك جاهزة — اختر طريقة الإرسال:","contact.sending":"جارٍ إرسال رسالتك…","contact.sent":"تم إرسال الرسالة. سأرد على البريد الذي أدخلته.","contact.failed":"تعذّر إرسال الرسالة.","contact.fallback":"أرسلها مباشرة بدلًا من ذلك:","contact.viaWhatsapp":"أرسل عبر واتساب","contact.viaEmail":"أرسل عبر البريد","contact.mailSubject":"رسالة من البورتفوليو","contact.whatsappIntro":"مرحبًا كريم، وجدت ملفك المهني وأرغب في مناقشة فرصة معك.","story.eyebrow":"فيديو تعريفي في 52 ثانية","story.title":"مشاريعي بالصوت والحركة.","story.fallback":"متصفحك لا يدعم فيديو الـPortfolio.","story.languages":"نسخة عربية ونسخة إنجليزية","nav.skip":"تخطَّ إلى المحتوى","footer.note":"صُمم بعناية. وبُني بالكود.","footer.cvWeb":"السيرة الذاتية (ويب)","footer.cvPdf":"السيرة الذاتية (PDF)","footer.back":"العودة للأعلى ↑"
   }
 };
 
 const projects = [
-  {title:"SmartStay AI Palestine",type:{en:"Graduation project - Accommodation marketplace",ar:"مشروع تخرج - منصة لحجز أماكن الإقامة"},description:{en:"Bilingual accommodation marketplace with customer, property-owner and administrator portals, secure sessions, AI trip planning and database-level booking-conflict protection.",ar:"منصة ثنائية اللغة لحجز أماكن الإقامة، تضم بوابات للعميل ومالك العقار والإدارة، وجلسات آمنة وتخطيط رحلات بالذكاء الاصطناعي وحماية على مستوى قاعدة البيانات من تعارض الحجوزات."},features:{en:["Registration and role-based access","Owner and admin dashboards","Arabic/English RTL support"],ar:["تسجيل وصلاحيات حسب الدور","لوحات للمالك والإدارة","دعم العربية والإنجليزية وRTL"]},evidence:{en:"5/5 automated checks passing",ar:"نجاح 5/5 اختبارات آلية"},tags:["Next.js","TypeScript","Cloudflare Workers","D1","Drizzle","Local AI"],image:"media/project-mockups/smartstay-mockup.webp",imageAlt:{en:"SmartStay AI Palestine stay-discovery home page shown on a monitor, a laptop and a phone",ar:"الصفحة الرئيسية لاستكشاف أماكن الإقامة في SmartStay AI Palestine معروضة على شاشة وحاسوب محمول وهاتف"},repo:"https://github.com/kareemswidan/smartstay-ai-palestine",deployment:"app",live:"https://smartstay-palestine.kareemswidan11.workers.dev/"},
-  {title:"Velora Mobility",type:{en:"Full-stack mobility marketplace",ar:"منصة فل ستاك لخدمات المركبات"},description:{en:"A 13-page platform connecting drivers with fuel stations, car washes and vehicle-service businesses, with customer, business-owner and administrator portals, JWT sessions and an audit log. Bilingual Arabic and English down to the database rows.",ar:"منصة من 13 صفحة تربط السائقين بمحطات الوقود ومغاسل السيارات ومراكز الخدمة، ببوابات للعميل ومالك النشاط والإدارة، وجلسات JWT وسجل تدقيق. ثنائية اللغة حتى مستوى صفوف قاعدة البيانات."},features:{en:["Three role portals with server-side guards","Reservations with conflict checks","Full Arabic RTL, data included"],ar:["ثلاث بوابات أدوار بحراسة على الخادم","حجوزات مع فحص التعارض","عربي RTL كامل يشمل البيانات"]},evidence:{en:"6/6 automated tests passing",ar:"نجاح 6/6 اختبارات آلية"},tags:["Next.js 15","React 19","TypeScript","Prisma","Cloudflare D1","RTL"],image:"media/project-mockups/velora-mockup.webp",imageAlt:{en:"Velora Mobility service-discovery home page shown on a monitor, a laptop and a phone",ar:"الصفحة الرئيسية لاكتشاف خدمات المركبات في Velora Mobility معروضة على شاشة وحاسوب محمول وهاتف"},repo:"https://github.com/kareemswidan/velora-mobility-marketplace",deployment:"app",live:"https://velora-mobility.kareemswidan11.workers.dev"},
-  {title:"Nexora",type:{en:"Laravel digital marketplace",ar:"متجر رقمي مبني بـLaravel"},description:{en:"Bilingual digital-products marketplace with storefront, product pages, shopping cart, checkout, order tracking and a privacy-first local AI matcher.",ar:"متجر ثنائي اللغة للمنتجات الرقمية يضم صفحات المنتجات والسلة والدفع وتتبع الطلبات ومطابقة محلية بالذكاء الاصطناعي تراعي الخصوصية."},features:{en:["Complete shopping workflow","Light/dark themes and RTL","MySQL-backed orders"],ar:["مسار شراء متكامل","وضع فاتح وداكن ودعم RTL","طلبات محفوظة في MySQL"]},evidence:{en:"4/4 Laravel tests passing",ar:"نجاح 4/4 اختبارات Laravel"},tags:["Laravel","PHP","MySQL","Blade","Eloquent","Local AI"],image:"media/project-mockups/nexora-mockup.webp",imageAlt:{en:"Nexora digital-products storefront shown on a monitor, a laptop and a phone",ar:"واجهة متجر المنتجات الرقمية Nexora معروضة على شاشة وحاسوب محمول وهاتف"},repo:"https://github.com/kareemswidan/nexora-laravel",deployment:"walkthrough",live:"https://kareemswidan.github.io/nexora-laravel/"},
-  {title:"LexiGuard AI",type:{en:"AI document analysis platform",ar:"منصة لتحليل المستندات بالذكاء الاصطناعي"},description:{en:"Authenticated Laravel application for document uploads, text extraction, risk analysis, reports and bilingual questions grounded in the uploaded document.",ar:"تطبيق Laravel مع تسجيل دخول لرفع المستندات واستخراج النص وتحليل المخاطر وإنشاء التقارير وطرح أسئلة بالعربية والإنجليزية اعتمادًا على محتوى الملف."},features:{en:["Real registration and login","PDF, DOC, DOCX and TXT processing","User ownership and admin review"],ar:["تسجيل حساب ودخول حقيقي","معالجة PDF وDOC وDOCX وTXT","ملكية ملفات ومراجعة إدارية"]},evidence:{en:"15/15 Laravel tests passing",ar:"نجاح 15/15 اختبار Laravel"},tags:["Laravel","PHP","MySQL","Document AI","Sanctum","OpenAI optional"],image:"media/project-mockups/lexiguard-mockup.webp",imageAlt:{en:"LexiGuard AI document-analysis interface shown on a monitor, a laptop and a phone",ar:"واجهة تحليل المستندات في LexiGuard AI معروضة على شاشة وحاسوب محمول وهاتف"},repo:"https://github.com/kareemswidan/lexiguard-ai-laravel",deployment:"walkthrough",live:"https://kareemswidan.github.io/lexiguard-ai-laravel/"},
-  {title:"DOZO Intelligence",type:{en:"Authenticated AI product studio",ar:"استوديو منتجات مع بوابة عملاء وذكاء اصطناعي"},description:{en:"Arabic-first product studio with real accounts, secure sessions, persisted project requests and an AI Product Strategist that creates structured briefs.",ar:"استوديو منتجات عربي أولًا مع حسابات حقيقية وجلسات آمنة وطلبات مشاريع محفوظة ومستشار ذكاء اصطناعي ينشئ موجزات منظمة."},features:{en:["Secure signup and login","Authenticated AI workspace","Cloud database persistence"],ar:["تسجيل ودخول آمن","مساحة ذكاء اصطناعي محمية","حفظ دائم في قاعدة بيانات سحابية"]},evidence:{en:"11/11 automated checks passing",ar:"نجاح 11/11 اختبارًا آليًا"},tags:["JavaScript","Cloudflare D1","Web Crypto","Responsive UI","AI Briefs"],image:"media/project-mockups/dozo-mockup.webp",imageAlt:{en:"DOZO Intelligence Arabic product-studio interface shown on a monitor, a laptop and a phone",ar:"واجهة استوديو المنتجات العربي DOZO Intelligence معروضة على شاشة وحاسوب محمول وهاتف"},repo:"https://github.com/kareemswidan/dozoo",deployment:"walkthrough",live:"https://kareemswidan.github.io/dozoo/"},
-  {title:"Electrical Solutions",type:{en:"Responsive business website",ar:"موقع أعمال متجاوب"},description:{en:"Public electrical-products website with catalog search, filters, product pages, accessible navigation and direct phone and WhatsApp contact paths.",ar:"موقع عام للمنتجات الكهربائية يضم بحثًا وفلاتر وصفحات منتجات وتنقلًا سهل الوصول ومسارات اتصال مباشرة عبر الهاتف وواتساب."},features:{en:["Public live website","Searchable product catalog","Responsive desktop and mobile UI"],ar:["موقع عام يعمل مباشرة","كتالوج منتجات قابل للبحث","واجهة متجاوبة للحاسوب والهاتف"]},evidence:{en:"3/3 site checks passing",ar:"نجاح 3/3 اختبارات للموقع"},tags:["HTML5","CSS3","JavaScript","Responsive UI","SEO"],image:"media/project-mockups/electrical-mockup.webp",imageAlt:{en:"Electrical Solutions product catalog shown on a monitor, a laptop and a phone",ar:"كتالوج منتجات Electrical Solutions معروضًا على شاشة وحاسوب محمول وهاتف"},repo:"https://github.com/kareemswidan/kareem-swidan-electrical",deployment:"app",live:"https://kareemswidan.github.io/kareem-swidan-electrical/"}
+  {title:"SmartStay AI Palestine",type:{en:"Graduation project - Accommodation marketplace",ar:"مشروع تخرج - منصة لحجز أماكن الإقامة"},description:{en:"Bilingual accommodation marketplace with customer, property-owner and administrator portals, secure sessions, AI trip planning and database-level booking-conflict protection.",ar:"منصة ثنائية اللغة لحجز أماكن الإقامة، تضم بوابات للعميل ومالك العقار والإدارة، وجلسات آمنة وتخطيط رحلات بالذكاء الاصطناعي وحماية على مستوى قاعدة البيانات من تعارض الحجوزات."},features:{en:["Registration and role-based access","Owner and admin dashboards","Arabic/English RTL support"],ar:["تسجيل وصلاحيات حسب الدور","لوحات للمالك والإدارة","دعم العربية والإنجليزية وRTL"]},evidence:{en:"5/5 automated checks passing",ar:"نجاح 5/5 اختبارات آلية"},tags:["Next.js","TypeScript","Cloudflare Workers","D1","Drizzle","Local AI"],image:"media/project-mockups/smartstay-mockup.webp",imageAlt:{en:"SmartStay AI Palestine stay-discovery home page shown on a monitor, a laptop and a phone",ar:"الصفحة الرئيسية لاستكشاف أماكن الإقامة في SmartStay AI Palestine معروضة على شاشة وحاسوب محمول وهاتف"},deployment:"app",live:"https://smartstay-palestine.kareemswidan11.workers.dev/"},
+  {title:"Velora Mobility",type:{en:"Full-stack mobility marketplace",ar:"منصة فل ستاك لخدمات المركبات"},description:{en:"A 13-page platform connecting drivers with fuel stations, car washes and vehicle-service businesses, with customer, business-owner and administrator portals, JWT sessions and an audit log. Bilingual Arabic and English down to the database rows.",ar:"منصة من 13 صفحة تربط السائقين بمحطات الوقود ومغاسل السيارات ومراكز الخدمة، ببوابات للعميل ومالك النشاط والإدارة، وجلسات JWT وسجل تدقيق. ثنائية اللغة حتى مستوى صفوف قاعدة البيانات."},features:{en:["Three role portals with server-side guards","Reservations with conflict checks","Full Arabic RTL, data included"],ar:["ثلاث بوابات أدوار بحراسة على الخادم","حجوزات مع فحص التعارض","عربي RTL كامل يشمل البيانات"]},evidence:{en:"6/6 automated tests passing",ar:"نجاح 6/6 اختبارات آلية"},tags:["Next.js 15","React 19","TypeScript","Prisma","Cloudflare D1","RTL"],image:"media/project-mockups/velora-mockup.webp",imageAlt:{en:"Velora Mobility service-discovery home page shown on a monitor, a laptop and a phone",ar:"الصفحة الرئيسية لاكتشاف خدمات المركبات في Velora Mobility معروضة على شاشة وحاسوب محمول وهاتف"},deployment:"app",live:"https://velora-mobility.kareemswidan11.workers.dev"},
+  {title:"Nexora",type:{en:"Laravel digital marketplace",ar:"متجر رقمي مبني بـLaravel"},description:{en:"Bilingual digital-products marketplace with storefront, product pages, shopping cart, checkout, order tracking and a privacy-first local AI matcher.",ar:"متجر ثنائي اللغة للمنتجات الرقمية يضم صفحات المنتجات والسلة والدفع وتتبع الطلبات ومطابقة محلية بالذكاء الاصطناعي تراعي الخصوصية."},features:{en:["Complete shopping workflow","Light/dark themes and RTL","MySQL-backed orders"],ar:["مسار شراء متكامل","وضع فاتح وداكن ودعم RTL","طلبات محفوظة في MySQL"]},evidence:{en:"4/4 Laravel tests passing",ar:"نجاح 4/4 اختبارات Laravel"},tags:["Laravel","PHP","MySQL","Blade","Eloquent","Local AI"],image:"media/project-mockups/nexora-mockup.webp",imageAlt:{en:"Nexora digital-products storefront shown on a monitor, a laptop and a phone",ar:"واجهة متجر المنتجات الرقمية Nexora معروضة على شاشة وحاسوب محمول وهاتف"},deployment:"edition",live:"https://kareem-product-suite.kareemswidan11.workers.dev/nexora"},
+  {title:"LexiGuard AI",type:{en:"AI document analysis platform",ar:"منصة لتحليل المستندات بالذكاء الاصطناعي"},description:{en:"Authenticated Laravel application for document uploads, text extraction, risk analysis, reports and bilingual questions grounded in the uploaded document.",ar:"تطبيق Laravel مع تسجيل دخول لرفع المستندات واستخراج النص وتحليل المخاطر وإنشاء التقارير وطرح أسئلة بالعربية والإنجليزية اعتمادًا على محتوى الملف."},features:{en:["Real registration and login","PDF, DOC, DOCX and TXT processing","User ownership and admin review"],ar:["تسجيل حساب ودخول حقيقي","معالجة PDF وDOC وDOCX وTXT","ملكية ملفات ومراجعة إدارية"]},evidence:{en:"15/15 Laravel tests passing",ar:"نجاح 15/15 اختبار Laravel"},tags:["Laravel","PHP","MySQL","Document AI","Sanctum","OpenAI optional"],image:"media/project-mockups/lexiguard-mockup.webp",imageAlt:{en:"LexiGuard AI document-analysis interface shown on a monitor, a laptop and a phone",ar:"واجهة تحليل المستندات في LexiGuard AI معروضة على شاشة وحاسوب محمول وهاتف"},deployment:"edition",live:"https://kareem-product-suite.kareemswidan11.workers.dev/lexiguard"},
+  {title:"DOZO Intelligence",type:{en:"Authenticated AI product studio",ar:"استوديو منتجات مع بوابة عملاء وذكاء اصطناعي"},description:{en:"Arabic-first product studio with real accounts, secure sessions, persisted project requests and an AI Product Strategist that creates structured briefs.",ar:"استوديو منتجات عربي أولًا مع حسابات حقيقية وجلسات آمنة وطلبات مشاريع محفوظة ومستشار ذكاء اصطناعي ينشئ موجزات منظمة."},features:{en:["Secure signup and login","Authenticated AI workspace","Cloud database persistence"],ar:["تسجيل ودخول آمن","مساحة ذكاء اصطناعي محمية","حفظ دائم في قاعدة بيانات سحابية"]},evidence:{en:"11/11 automated checks passing",ar:"نجاح 11/11 اختبارًا آليًا"},tags:["JavaScript","Cloudflare D1","Web Crypto","Responsive UI","AI Briefs"],image:"media/project-mockups/dozo-mockup.webp",imageAlt:{en:"DOZO Intelligence Arabic product-studio interface shown on a monitor, a laptop and a phone",ar:"واجهة استوديو المنتجات العربي DOZO Intelligence معروضة على شاشة وحاسوب محمول وهاتف"},deployment:"app",live:"https://kareem-product-suite.kareemswidan11.workers.dev/original/dozo/html/"},
+  {title:"Electrical Solutions",type:{en:"Responsive business website",ar:"موقع أعمال متجاوب"},description:{en:"Public electrical-products website with catalog search, filters, product pages, accessible navigation and direct phone and WhatsApp contact paths.",ar:"موقع عام للمنتجات الكهربائية يضم بحثًا وفلاتر وصفحات منتجات وتنقلًا سهل الوصول ومسارات اتصال مباشرة عبر الهاتف وواتساب."},features:{en:["Public live website","Searchable product catalog","Responsive desktop and mobile UI"],ar:["موقع عام يعمل مباشرة","كتالوج منتجات قابل للبحث","واجهة متجاوبة للحاسوب والهاتف"]},evidence:{en:"3/3 site checks passing",ar:"نجاح 3/3 اختبارات للموقع"},tags:["HTML5","CSS3","JavaScript","Responsive UI","SEO"],image:"media/project-mockups/electrical-mockup.webp",imageAlt:{en:"Electrical Solutions product catalog shown on a monitor, a laptop and a phone",ar:"كتالوج منتجات Electrical Solutions معروضًا على شاشة وحاسوب محمول وهاتف"},deployment:"app",live:"https://kareemswidan.github.io/kareem-swidan-electrical/"},
+  // imageWide: the first card is nearly square on a wide screen and would crop the phone off.
+  {title:"Farahna",titleAr:"فرحنا",type:{en:"Live wedding-booking platform",ar:"منصة حية لحجز خدمات الأفراح"},description:{en:"Gaza's wedding-booking platform. Couples find a hall, studio or salon, hold the date while they pay the deposit by local transfer, and design their digital invitation.",ar:"منصة لحجز خدمات الأفراح في غزة. يجد العروسان القاعة أو الاستديو أو الصالون، ويُحجز لهما التاريخ ريثما يدفعان العربون بتحويل محلي، ثم يصمّمان دعوتهما الرقمية."},features:{en:["One booking per date, even when requests collide","Deposit receipts matched before confirmation","12 digital invitation templates"],ar:["حجز واحد لكل تاريخ حتى لو تزامنت الطلبات","مطابقة إيصال العربون قبل التأكيد","12 قالبًا للدعوات الرقمية"]},evidence:{en:"722/722 automated tests on the last green build",ar:"نجاح 722/722 اختبارًا آليًا في آخر بناء ناجح"},tags:["Next.js","React","TypeScript","Tailwind CSS","Laravel","PHP","PostgreSQL","Redis","Docker"],image:"media/project-mockups/farahna-mockup.webp",imageWide:"media/project-mockups/farahna-mockup-square.webp",imageAlt:{en:"Farahna wedding-booking home page in Arabic on a monitor and in English on a phone",ar:"الصفحة الرئيسية لمنصة فرحنا بالعربية على شاشة وبالإنجليزية على هاتف"},deployment:"app",live:"https://www.farahna-gaza.com/"}
 ];
 
 // Each card shows three facts here plus one test ratio in `evidence`. The three
@@ -43,7 +47,8 @@ const projectOutcomes = [
   [{value:"07",label:{en:"public pages",ar:"صفحات عامة"}},{value:"AR/EN",label:{en:"storefront",ar:"واجهة المتجر"}},{value:"SQL",label:{en:"persisted orders",ar:"طلبات محفوظة"}}],
   [{value:"04",label:{en:"document formats",ar:"صيغ مستندات"}},{value:"02",label:{en:"languages",ar:"لغتان"}},{value:"RBAC",label:{en:"secure review",ar:"مراجعة آمنة"}}],
   [{value:"D1",label:{en:"cloud persistence",ar:"حفظ سحابي"}},{value:"AI",label:{en:"structured briefs",ar:"موجزات منظمة"}},{value:"Auth",label:{en:"secure sessions",ar:"جلسات آمنة"}}],
-  [{value:"07",label:{en:"complete pages",ar:"صفحات كاملة"}},{value:"SEO",label:{en:"crawlable pages",ar:"صفحات قابلة للأرشفة"}},{value:"RWD",label:{en:"mobile ready",ar:"جاهز للهاتف"}}]
+  [{value:"07",label:{en:"complete pages",ar:"صفحات كاملة"}},{value:"SEO",label:{en:"crawlable pages",ar:"صفحات قابلة للأرشفة"}},{value:"RWD",label:{en:"mobile ready",ar:"جاهز للهاتف"}}],
+  [{value:"03",label:{en:"kinds of provider",ar:"أنواع مزوّدين"}},{value:"30",label:{en:"minutes on hold",ar:"دقيقة حجز مؤقت"}},{value:"QR",label:{en:"booking ticket",ar:"تذكرة حجز"}}]
 ];
 
 const projectCategories = [
@@ -52,7 +57,8 @@ const projectCategories = [
   ["fullstack","business"],
   ["fullstack","ai"],
   ["ai","business"],
-  ["business"]
+  ["business"],
+  ["fullstack","business"]
 ];
 
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
@@ -61,7 +67,9 @@ const requestedLanguage = new URLSearchParams(window.location.search).get("lang"
 // "?lang=ar" is kept working so links shared before /ar/ existed still land right.
 const pageLanguage = document.documentElement.lang === "ar" ? "ar" : "en";
 let currentLanguage = requestedLanguage === "ar" || requestedLanguage === "en" ? requestedLanguage : pageLanguage;
-let currentTheme = localStorage.getItem("portfolioTheme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+// dark (burgundy), blend (sand and burgundy) or light (beige). The inline script in <head> has
+// already read the stored choice, before first paint.
+let currentTheme = document.documentElement.dataset.theme || "light";
 let activeProjectFilter = "all";
 // "" on the English page, "../" on /ar/. The cards carry relative asset and
 // case-study paths, and /ar/ is one directory down from both.
@@ -92,29 +100,23 @@ function translatePage(language){
   updateThemeControl();
   renderProjects(language);
   renderCertifications(language);
+  renderStackMap(language);
 }
 
 function applyTheme(theme){
-  currentTheme=theme==="dark"?"dark":"light";
+  currentTheme=theme;
   document.documentElement.dataset.theme=currentTheme;
   localStorage.setItem("portfolioTheme",currentTheme);
   updateThemeControl();
 }
 
 function updateThemeControl(){
-  const dark=currentTheme==="dark";
-  const label=document.getElementById("themeLabel");
-  const icon=document.getElementById("themeIcon");
-  const toggle=document.getElementById("themeToggle");
-  if(!label||!icon||!toggle)return;
-  label.textContent=currentLanguage==="ar"?(dark?"فاتح":"داكن"):(dark?"Light":"Dark");
-  // className on an SVGElement is a read-only SVGAnimatedString, so this has to
-  // go through setAttribute — and the sprite reference has to move with it.
-  const glyph=dark?"bi-sun":"bi-moon-stars";
-  icon.setAttribute("class","bi "+glyph);
-  icon.querySelector("use")?.setAttribute("href","#"+glyph);
-  toggle.setAttribute("aria-label",currentLanguage==="ar"?(dark?"التبديل إلى الوضع الفاتح":"التبديل إلى الوضع الداكن"):(dark?"Switch to light mode":"Switch to dark mode"));
-  toggle.setAttribute("aria-pressed",String(dark));
+  document.querySelectorAll("[data-theme-choice]").forEach(button=>{
+    button.setAttribute("aria-pressed",String(button.dataset.themeChoice===currentTheme));
+    button.title=button.getAttribute("aria-label");
+  });
+  // the phone's own browser bar takes the colour of the page
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",getComputedStyle(document.documentElement).getPropertyValue("--paper").trim());
 }
 
 // Two IBM professional certificates, issued through Coursera. Each links to
@@ -162,16 +164,17 @@ const heroRotations={
   ar:["بعقلية بناء المنتجات.","يصل إلى الإنتاج فعليًا.","بالعربية والإنجليزية.","مثبت باختباراته."]
 };
 
-const caseStudySlugs=["smartstay","velora","nexora","lexiguard","dozo","electrical"];
-const displayOrder=[0,3,1,2,4,5];
+const caseStudySlugs=["smartstay","velora","nexora","lexiguard","dozo","electrical","farahna"];
+const displayOrder=[6,0,3,1,2,4,5];
+const projectTitle=(project,language)=>language==="ar"&&project.titleAr||project.title;
 
 function projectWords(language){
   // A card that says "Live project" about a click-through export of a Laravel
   // app is the one claim on this page a recruiter can disprove in one click.
   // `deployment` splits the two so each link promises what it opens.
   return language==="ar"
-    ? {caseStudy:"دراسة الحالة",live:"فتح المشروع",walkthrough:"فتح العرض التفاعلي",source:"الكود",pending:"يحتاج استضافة Backend",available:"تطبيق كامل يعمل مباشرة",staticDemo:"عرض تفاعلي ثابت — الـBackend غير مستضاف"}
-    : {caseStudy:"Case study",live:"Live project",walkthrough:"Open walkthrough",source:"Source",pending:"Backend hosting required",available:"Live application, publicly deployed",staticDemo:"Static walkthrough — backend not hosted"};
+    ? {caseStudy:"دراسة الحالة",live:"ديمو مباشر",available:"تطبيق كامل يعمل مباشرة",edition:"نسخة تفاعلية تعمل مباشرة على Cloudflare"}
+    : {caseStudy:"Case study",live:"Live demo",available:"Live application, publicly deployed",edition:"Live interactive edition, hosted on Cloudflare"};
 }
 
 // Pure: the same string is written into index.html at build time and used by the
@@ -182,35 +185,70 @@ function buildProjectsMarkup(language,base=""){
     const project=projects[projectIndex];
     const slug=caseStudySlugs[projectIndex];
     const outcomes=projectOutcomes[projectIndex];
-    const isWalkthrough=project.deployment==="walkthrough";
-    const openLabel=isWalkthrough?words.walkthrough:words.live;
-    const statusLabel=project.live?(isWalkthrough?words.staticDemo:words.available):words.pending;
+    // "edition": the Laravel app itself is not hosted, its Cloudflare edition is
+    const statusLabel=project.deployment==="edition"?words.edition:words.available;
     return `
     <article class="projectCard ${displayIndex<3?"featuredProject":"compactProject"}" data-project-categories="${projectCategories[projectIndex].join(" ")}" data-reveal>
-      <a class="projectMedia" href="${base}case-studies/${slug}/" aria-label="${words.caseStudy}: ${project.title}">
-        <img src="${base}${project.image}" alt="${project.imageAlt[language]}" width="1600" height="900" loading="${displayIndex < 2 ? "eager" : "lazy"}" decoding="async">
+      <a class="projectMedia" href="${base}case-studies/${slug}/" aria-label="${words.caseStudy}: ${projectTitle(project,language)}">
+        ${project.imageWide?`<picture><source media="(min-width: 781px)" srcset="${base}${project.imageWide}">`:""}<img src="${base}${project.image}" alt="${project.imageAlt[language]}" width="1600" height="900" loading="${displayIndex < 2 ? "eager" : "lazy"}" decoding="async">${project.imageWide?"</picture>":""}
         <span class="projectMediaIcon"><svg class="bi bi-arrow-up-right" aria-hidden="true" focusable="false"><use href="#bi-arrow-up-right"></use></svg></span>
       </a>
       <div class="projectBody">
         <div class="projectTopline"><p class="projectType">${project.type[language]}</p><span class="projectNumber">0${displayIndex+1}</span></div>
-        <h3>${project.title}</h3><p class="projectDescription">${project.description[language]}</p>
+        <h3>${projectTitle(project,language)}</h3><p class="projectDescription">${project.description[language]}</p>
         <div class="projectOutcomes">${outcomes.map(item=>`<span><b>${item.value}</b>${item.label[language]}</span>`).join("")}</div>
         <ul class="projectFeatures">${project.features[language].map(feature=>`<li>${feature}</li>`).join("")}</ul>
         <p class="projectEvidence"><svg class="bi bi-patch-check-fill" aria-hidden="true" focusable="false"><use href="#bi-patch-check-fill"></use></svg>${project.evidence[language]}</p>
         <div class="projectTags">${project.tags.map(tag=>`<span>${tag}</span>`).join("")}</div>
-        <p class="projectStatus ${project.live?(isWalkthrough?"walkthrough":"live"):""}"><span></span>${statusLabel}</p>
+        <p class="projectStatus live"><span></span>${statusLabel}</p>
         <div class="projectActions">
           <a class="caseAction" href="${base}case-studies/${slug}/"><svg class="bi bi-journal-code" aria-hidden="true" focusable="false"><use href="#bi-journal-code"></use></svg>${words.caseStudy}</a>
-          ${project.live?`<a class="liveAction" href="${project.live}" target="_blank" rel="noreferrer"><svg class="bi bi-box-arrow-up-right" aria-hidden="true" focusable="false"><use href="#bi-box-arrow-up-right"></use></svg>${openLabel}</a>`:`<span class="disabledAction" aria-disabled="true">${words.pending}</span>`}
-          <a class="sourceAction" href="${project.repo}" target="_blank" rel="noreferrer"><svg class="bi bi-github" aria-hidden="true" focusable="false"><use href="#bi-github"></use></svg>${words.source}</a>
+          ${project.live?`<a class="liveAction" href="${project.live}" target="_blank" rel="noreferrer"><svg class="bi bi-box-arrow-up-right" aria-hidden="true" focusable="false"><use href="#bi-box-arrow-up-right"></use></svg>${words.live}</a>`:`<span class="disabledAction" aria-disabled="true">${words.pending}</span>`}
         </div>
       </div>
     </article>`;
   }).join("");
 }
 
+// What each skill was used in. `tags` reads the same tags the project cards
+// print, so the map cannot claim a project its own card does not. Two skills are
+// not a package you can tag: they list their projects by hand, from the features
+// and descriptions above.
+const stackSkills=[
+  {name:{en:"Next.js",ar:"Next.js"},tags:["Next.js","Next.js 15"]},
+  {name:{en:"TypeScript",ar:"TypeScript"},tags:["TypeScript"]},
+  {name:{en:"Cloudflare D1",ar:"Cloudflare D1"},tags:["D1","Cloudflare D1"]},
+  {name:{en:"Auth & roles",ar:"الدخول والصلاحيات"},projects:[0,1,3,4,6]},
+  {name:{en:"AI features",ar:"ميزات الذكاء"},tags:["Local AI","Document AI","AI Briefs"]},
+  {name:{en:"Arabic & English",ar:"العربية والإنجليزية"},projects:[0,1,2,3,6]},
+  {name:{en:"Laravel & PHP",ar:"Laravel وPHP"},tags:["Laravel"]},
+  {name:{en:"MySQL & PostgreSQL",ar:"MySQL وPostgreSQL"},tags:["MySQL","PostgreSQL"]},
+  {name:{en:"JavaScript",ar:"JavaScript"},tags:["JavaScript"]}
+];
+// Neighbours share the most skills, which keeps the lines from tangling.
+const stackProjectOrder=[6,0,1,4,3,2,5];
+
+function stackProjectsFor(skill){
+  return stackProjectOrder.filter(index=>skill.projects?skill.projects.includes(index):projects[index].tags.some(tag=>skill.tags.includes(tag)));
+}
+
+function buildStackMarkup(language,base=""){
+  const skills=stackSkills.map(skill=>{
+    const used=stackProjectsFor(skill);
+    return `
+            <li><button type="button" aria-pressed="false" data-uses="${used.join(" ")}"><span>${skill.name[language].replace("&","&amp;")}<span class="visuallyHidden">: ${used.map(index=>projectTitle(projects[index],language)).join(language==="ar"?"، ":", ")}</span></span><span aria-hidden="true">${used.length}</span></button></li>`;
+  }).join("");
+  const rows=stackProjectOrder.map(index=>`
+            <li><a href="${base}case-studies/${caseStudySlugs[index]}/" data-stack-project="${index}"><span><b>${projectTitle(projects[index],language)}</b><small>${projects[index].type[language]}</small></span><svg class="bi bi-arrow-up-right" aria-hidden="true" focusable="false"><use href="#bi-arrow-up-right"></use></svg></a></li>`).join("");
+  return `
+          <ul class="stackSkills">${skills}
+          </ul>
+          <ul class="stackProjects">${rows}
+          </ul>`;
+}
+
 // scripts/build.mjs renders the cards with this exact function.
-globalThis.PORTFOLIO_MODEL={projects,projectOutcomes,projectCategories,caseStudySlugs,displayOrder,translations,certifications,buildProjectsMarkup,buildCertificationsMarkup};
+globalThis.PORTFOLIO_MODEL={projects,projectOutcomes,projectCategories,caseStudySlugs,displayOrder,translations,certifications,buildProjectsMarkup,buildCertificationsMarkup,stackSkills,stackProjectsFor,buildStackMarkup};
 
 function renderCertifications(language){
   const rail=document.getElementById("certificationsRail");
@@ -220,6 +258,66 @@ function renderCertifications(language){
     rail.dataset.renderedLanguage=language;
   }
   observeReveals(rail.querySelectorAll("[data-reveal]"));
+}
+
+function renderStackMap(language){
+  const board=document.getElementById("stackMapBoard");
+  if(!board)return;
+  if(board.dataset.renderedLanguage!==language){
+    board.innerHTML=buildStackMarkup(language,basePath);
+    board.dataset.renderedLanguage=language;
+  }
+  const buttons=[...board.querySelectorAll("button")];
+  const cards=[...board.querySelectorAll("[data-stack-project]")];
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("class","stackLines");
+  svg.setAttribute("aria-hidden","true");
+  const links=buttons.flatMap(button=>button.dataset.uses.split(" ").map(index=>{
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    svg.append(path);
+    return {button,path,card:cards.find(card=>card.dataset.stackProject===index)};
+  }));
+  board.prepend(svg);
+
+  const draw=()=>{
+    const frame=board.getBoundingClientRect();
+    links.forEach(({button,card,path})=>{
+      const from=button.getBoundingClientRect();
+      const to=card.getBoundingClientRect();
+      const forward=from.left<to.left;
+      const x1=(forward?from.right:from.left)-frame.left;
+      const x2=(forward?to.left:to.right)-frame.left;
+      const y1=from.top+from.height/2-frame.top;
+      const y2=to.top+to.height/2-frame.top;
+      const middle=(x1+x2)/2;
+      path.setAttribute("d",`M${x1} ${y1}C${middle} ${y1} ${middle} ${y2} ${x2} ${y2}`);
+    });
+  };
+  const highlight=node=>{
+    const on=links.filter(link=>link.button===node||link.card===node);
+    links.forEach(link=>link.path.classList.toggle("isActive",on.includes(link)));
+    buttons.forEach(button=>button.classList.toggle("isActive",on.some(link=>link.button===button)));
+    cards.forEach(card=>card.classList.toggle("isActive",on.some(link=>link.card===card)));
+    // later paths paint on top, so a lit line is never crossed by a dim one
+    on.forEach(link=>svg.append(link.path));
+  };
+
+  // One skill is always pinned, so the map explains itself before it is touched.
+  let pinned=buttons[4];
+  const pin=button=>{
+    pinned=button;
+    buttons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+    highlight(button);
+  };
+  buttons.forEach(button=>button.addEventListener("click",()=>pin(button)));
+  [...buttons,...cards].forEach(node=>{
+    node.addEventListener("pointerenter",event=>{if(event.pointerType==="mouse")highlight(node);});
+    node.addEventListener("pointerleave",event=>{if(event.pointerType==="mouse")highlight(pinned);});
+    node.addEventListener("focus",()=>{if(node.matches(":focus-visible"))highlight(node);});
+    node.addEventListener("blur",()=>highlight(pinned));
+  });
+  pin(pinned);
+  new ResizeObserver(draw).observe(board);
 }
 
 function renderProjects(language){
@@ -337,7 +435,7 @@ document.getElementById("languageToggle").addEventListener("click",()=>{
   window.location.href=target+window.location.hash;
 });
 
-document.getElementById("themeToggle").addEventListener("click",()=>applyTheme(currentTheme==="dark"?"light":"dark"));
+document.querySelectorAll("[data-theme-choice]").forEach(button=>button.addEventListener("click",()=>applyTheme(button.dataset.themeChoice)));
 
 const menuToggle=document.getElementById("menuToggle");
 const closeMenu=()=>{

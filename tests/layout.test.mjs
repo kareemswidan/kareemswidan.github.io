@@ -115,7 +115,7 @@ test("the skip link is the first tab stop and moves into view when focused", asy
 });
 
 test("every case study renders, and its hero has the pixels a retina screen asks for", async () => {
-  const slugs = ["smartstay", "velora", "nexora", "lexiguard", "dozo", "electrical"];
+  const slugs = ["farahna", "smartstay", "velora", "nexora", "lexiguard", "dozo", "electrical"];
   // Both editions: /ar/ sits one directory deeper, and a relative path that is
   // one "../" short 404s every screenshot on the page without failing the build.
   const pages = slugs.flatMap((slug) => [`case-studies/${slug}/`, `ar/case-studies/${slug}/`]);
@@ -177,6 +177,12 @@ test("every case study renders, and its hero has the pixels a retina screen asks
     const picked = Number((r.chose.match(/-(\d+)\.webp$/) || [])[1] || 0);
     assert.ok(picked >= r.needed * 0.95,
       `${slug}: hero served ${picked}px for a screen needing ${r.needed}px (${r.chose})`);
+
+    // A demo-account table or a wide screenshot can stretch its column past a
+    // phone's edge; Velora's once ran 190px over.
+    await page.setViewportSize({ width: 320, height: 800 });
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.equal(over, 0, `${slug}: scrolls ${over}px sideways on a 320px phone`);
     await page.close();
   }
 });
@@ -195,4 +201,97 @@ test("submitting the contact form offers both a WhatsApp and an email route", as
   // the handoff must never navigate the page away and strand the visitor
   assert.ok(page.url().startsWith("file:"), "submitting should not navigate");
   await page.close();
+});
+
+test("stack map lines join the right boxes in both directions, and follow a pick", async () => {
+  // The lines are measured, not laid out, so a mirrored page or a late font swap
+  // can leave them pointing at empty space with no other symptom.
+  for (const file of ["../index.html", "../ar/index.html"]) {
+    for (const width of [1280, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      await page.goto(new URL(file, import.meta.url).href, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator("#stackMapBoard button").first().click();
+      await page.waitForTimeout(400);
+      const r = await page.evaluate(() => {
+        const board = document.getElementById("stackMapBoard");
+        const frame = board.getBoundingClientRect();
+        const button = board.querySelector('button[aria-pressed="true"]');
+        const from = button.getBoundingClientRect();
+        const touches = (value, box) => Math.min(Math.abs(value - box.left), Math.abs(value - box.right)) < 1.5;
+        const lit = [...board.querySelectorAll("path.isActive")].map((path) => {
+          const end = path.getPointAtLength(path.getTotalLength());
+          const start = path.getPointAtLength(0);
+          const card = [...board.querySelectorAll("a.isActive")].find((a) => {
+            const box = a.getBoundingClientRect();
+            return touches(end.x + frame.left, box) && end.y + frame.top > box.top && end.y + frame.top < box.bottom;
+          });
+          return Boolean(card) && touches(start.x + frame.left, from);
+        });
+        return { lit, uses: button.dataset.uses.split(" ").length, cards: board.querySelectorAll("a.isActive").length };
+      });
+      assert.equal(r.lit.length, r.uses, `${file} at ${width}px lights one line per project`);
+      assert.equal(r.cards, r.uses);
+      assert.ok(r.lit.every(Boolean), `${file} at ${width}px has a line that misses its box`);
+      await page.close();
+    }
+  }
+});
+
+test("the booking illustration gives one date to one family", async () => {
+  for (const file of ["../case-studies/farahna/index.html", "../ar/case-studies/farahna/index.html"]) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(new URL(file, import.meta.url).href, { waitUntil: "load" });
+    const race = page.locator("[data-race]");
+    const press = (act) => race.locator(`.raceControls [data-act="${act}"]`).click();
+    const state = () => race.getAttribute("data-state");
+
+    assert.equal(await state(), "free", file);
+    await press("both");
+    assert.equal(await state(), "held", file);
+    assert.equal(await race.locator(".isWinner").count(), 1, file + ": exactly one family gets the date");
+    assert.equal(await race.locator(".isLoser").count(), 1, file);
+    await press("wait");
+    assert.equal(await state(), "free", file + ": an unpaid hold has to let go");
+
+    // the second family can win too, and keeps the date to the end
+    await race.locator('[data-couple="1"] button').click();
+    await press("pay");
+    assert.equal(await state(), "review", file);
+    await press("confirm");
+    assert.equal(await state(), "booked", file);
+    assert.match(await race.locator('[data-couple="1"]').getAttribute("class"), /isWinner/, file);
+    await page.close();
+
+    // without the script the page shows a held date and no dead buttons
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const still = await context.newPage();
+    await still.goto(new URL(file, import.meta.url).href, { waitUntil: "load" });
+    assert.equal(await still.locator("[data-race] button:visible").count(), 0, file + " offers buttons that do nothing");
+    assert.ok(await still.locator("[data-race] .raceNote").isVisible(), file);
+    await context.close();
+  }
+});
+
+test("a chosen theme is applied at once and follows the visitor into a case study", async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: "light" });
+  const page = await context.newPage();
+  await page.goto(home, { waitUntil: "load" });
+  const look = () => page.evaluate(() => ({
+    theme: document.documentElement.dataset.theme,
+    pressed: [...document.querySelectorAll('[data-theme-choice][aria-pressed="true"]')].map((b) => b.dataset.themeChoice),
+    paper: getComputedStyle(document.documentElement).getPropertyValue("--paper").trim()
+  }));
+  const seen = new Set([(await look()).paper]);
+  for (const theme of ["dark", "blend"]) {
+    await page.goto(home, { waitUntil: "load" });
+    await page.click(`[data-theme-choice="${theme}"]`);
+    const chosen = await look();
+    assert.deepEqual([chosen.theme, chosen.pressed], [theme, [theme]]);
+    seen.add(chosen.paper);
+    await page.goto(new URL("../ar/case-studies/farahna/index.html", import.meta.url).href, { waitUntil: "load" });
+    assert.deepEqual(await look(), chosen, theme + " was lost on the way to the case study");
+  }
+  assert.equal(seen.size, 3, "three themes should look like three themes");
+  await context.close();
 });
