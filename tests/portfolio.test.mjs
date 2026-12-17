@@ -46,14 +46,14 @@ test("world-class upgrade ships all eight portfolio improvements", async () => {
   const video = await stat(new URL(source[1], root));
   await access(new URL(poster[1], root));
   assert.ok(video.size > 1_000_000, "portfolio story should be a real encoded video");
-  assert.match(home, /id="storyDialog"/);
-  // the Arabic page plays the Arabic cut, not the English one with subtitles
+  assert.match(home, /id="storyDialog"/); assert.match(home, /<track kind="subtitles" src="media\/[^"]+\.vtt" srclang="ar" label="Arabic" default>/, "the English cut must turn its Arabic subtitles on by default");
+  // both editions play the English cut, and both turn its Arabic subtitles on by default
   const arabic = await read("ar/index.html");
-  const arabicCut = source[1].replace("-en.mp4", "-ar.mp4");
-  assert.ok(arabic.includes('<source src="../' + arabicCut + '"') && arabic.includes('poster="../' + arabicCut.replace(".mp4", "-poster.jpg") + '"'));
+  const arabicCut = source[1];
+  assert.ok(arabic.includes('<source src="../' + arabicCut + '"') && arabic.includes('poster="../' + arabicCut.replace(".mp4", "-poster.jpg") + '"') && arabic.includes('srclang="ar" label="العربية" default>'));
   assert.ok((await stat(new URL(arabicCut, root))).size > 1_000_000);
   await access(new URL(arabicCut.replace(".mp4", "-poster.jpg"), root));
-  assert.match(home, /<b>1080p<\/b>/);
+  assert.match(home, /<b>1080p<\/b>/); const captions = home.match(/<track kind="subtitles" src="(media\/[^"]+\.vtt)"/); assert.ok(captions, "the English cut must ship Arabic subtitles"); assert.ok((await stat(new URL(captions[1], root))).size > 200);
   // the superseded cut must not linger next to the one in use
   await assert.rejects(access(new URL("media/kareem-swidan-showreel-v6.mp4", root)));
   assert.match(home, /id="about"/);

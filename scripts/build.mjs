@@ -419,8 +419,8 @@ const arabicHead = [
   ['<meta property="og:locale:alternate" content="ar_PS">', '<meta property="og:locale:alternate" content="en_US">'],
   ['<meta name="twitter:title" content="Karim Swidan | Full-Stack Developer">', `<meta name="twitter:title" content="${AR_TITLE}">`],
   [`<meta name="twitter:description" content="${EN_DESCRIPTION}">`, `<meta name="twitter:description" content="${AR_DESCRIPTION}">`],
-  // each edition plays its own cut of the showreel: the still and the film
-  ["karim-swidan-showreel-v19-en", "karim-swidan-showreel-v19-ar", 2],
+  // both editions play the same English cut, and both turn its Arabic subtitles on by default
+  [' srclang="ar" label="Arabic" default>', ' srclang="ar" label="العربية" default>'],
   // the projects grid, the stack map and the certification rail all carry this marker
   ['data-rendered-language="en"', 'data-rendered-language="ar"', 3]
 ];
