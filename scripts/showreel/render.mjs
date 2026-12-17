@@ -14,7 +14,7 @@ const root = process.env.REPO || path.resolve(here, "../..");
 const { chromium } = createRequire(path.join(root, "package.json"))("playwright");
 const out = path.resolve(process.argv[2] || path.join(root, "media"));
 const langs = process.argv.slice(3).length ? process.argv.slice(3) : ["en"];
-const FPS = 60, WORKERS = 4, POSTER = 6.6, NAME = "karim-swidan-showreel-v21";
+const FPS = 60, WORKERS = 4, POSTER = 6.6, NAME = "karim-swidan-showreel-v22";
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "showreel-"));
 const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: ["ignore", "inherit", "inherit"] });
 // Chromium's JPEGs are full-range BT.601; HD video is expected to be limited-range BT.709
