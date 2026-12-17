@@ -201,7 +201,7 @@ stage.insertAdjacentHTML("beforeend",`<div class="edge" id="e1"></div><div class
 // ---------- one frame
 const e1=$("#e1"),e22=$("#e22");
 window.DURATION=52;
-window.seek=t=>{let edge=null;for(const s of scenes){const tt=t-(s.sh||0);const vis=t>=s.at-(s.dir?.16:s.e.id==="E"?.25:0)&&t<s.end+(s.e.id==="A"?0:.55);s.e.style.display=vis?"block":"none";if(!vis)continue;
+window.seek=t=>{let edge=null;stage.style.background=t>=35.86&&t<36.5?"#0a0b12":"";for(const s of scenes){const tt=t-(s.sh||0);const vis=t>=s.at-(s.dir?.16:s.e.id==="E"?.25:0)&&t<s.end+(s.e.id==="A"?0:.55)&&!(s.e.id==="F"&&t>=35.86);s.e.style.display=vis?"block":"none";if(!vis)continue;
   let clip="none";if(s.dir){const p=P(t,s.at-.14,.62,io);if(p<1){const k=(1-p)*50;clip=s.dir==="h"?`inset(${k}% 0)`:`inset(0 ${k}%)`;edge=[s.dir,k]}}
   if(s.e.id==="H"&&tt>45.6){const k=P(tt,45.6,.6,io)*50;clip=`inset(${k}% 0)`;edge=k<49.95?["h",k]:null;if(k>=49.95)s.e.style.display="none"}
   s.e.style.clipPath=clip;s.fn(tt);
