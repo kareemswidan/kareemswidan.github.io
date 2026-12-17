@@ -8,6 +8,15 @@ const read = (path) => readFile(new URL(path, root), "utf8");
 // the order of `projects` in app.js, which the stack map numbers them by
 const slugs = ["smartstay", "velora", "nexora", "lexiguard", "dozo", "electrical", "farahna"];
 
+test("the opening screen shows once per session, only with JavaScript and motion on, and a press ends it", async () => {
+  const [home, app, styles] = await Promise.all([read("index.html"), read("app.js"), read("style.css")]);
+  assert.match(home, /<div class="intro" aria-hidden="true">/, "the opening screen is decoration, hidden from assistive technology");
+  assert.match(home, /sessionStorage\.getItem\("introSeen"\)/, "a repeat visit in the same session must skip the screen");
+  assert.match(home, /matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches/, "reduced motion must never start the screen");
+  assert.match(styles, /\.introOn \.intro \{ display: grid;/, "the screen shows only under introOn, so no JavaScript means no screen");
+  assert.match(app, /classList\.remove\("introOn"\)/, "a press must end the screen at once");
+});
+
 test("portfolio links every project to an independent case study", async () => {
   const [home, app] = await Promise.all([read("index.html"), read("app.js")]);
   assert.match(home, /case-card\.css/);
@@ -112,6 +121,25 @@ test("CV, portrait and public contact destinations remain available", async () =
   assert.doesNotMatch(home, /01 \/ 06/);
 });
 
+test("the first two projects are featured side by side, and the other five sit in one carousel with a count and two arrows", async () => {
+  const [home, arabic, app, styles] = await Promise.all([read("index.html"), read("ar/index.html"), read("app.js"), read("style.css")]);
+  for (const [where, page] of [["index.html", home], ["ar/index.html", arabic]]) {
+    const start = page.indexOf('id="projects"');
+    const section = page.slice(start, page.indexOf("</section>", start));
+    const [featured, more] = section.split('<div class="projectsMore"');
+    assert.ok(more, where + " needs the carousel block after the featured pair");
+    const order = [...new Set([...featured.matchAll(/case-studies\/([a-z]+)\//g)].map(match => match[1]))];
+    assert.deepEqual(order, ["farahna", "smartstay"], where + " leads with Farahna, then SmartStay");
+    assert.equal((featured.match(/class="projectCard featuredProject"/g) || []).length, 2, where + " features exactly two projects");
+    assert.equal((more.match(/class="projectCard compactProject"/g) || []).length, 5, where + " carries the other five in the carousel");
+    assert.match(more, /class="projectsCountNumber">05</, where + " counts the carousel");
+    assert.match(more, /data-carousel="prev"/, where + " needs a previous arrow");
+    assert.match(more, /data-carousel="next"/, where + " needs a next arrow");
+  }
+  assert.match(app, /function setupCarousel/);
+  assert.match(styles, /scroll-snap-type: x mandatory/);
+});
+
 test("all seven projects use optimized original device mockups", async () => {
   const app = await read("app.js");
   for (const slug of slugs) {
@@ -174,7 +202,7 @@ test("interactive portfolio layer includes the eight requested premium upgrades"
   assert.doesNotMatch(home, /class="portraitSocialDock"/);
   assert.match(app, /setupNavigationSpy/);
   assert.match(app, /aria-current/);
-  assert.match(styles, /\.projectsGrid\.isFiltered \.featuredProject:first-child \.projectMedia/);
+  assert.match(styles, /\.projectsFeatured\.isSingle/);
   assert.doesNotMatch(home, /class="emailLink"/);
   assert.doesNotMatch(home, />Download CV</);
 
@@ -336,7 +364,7 @@ test("the published check count is the number of checks that actually run", asyn
   }
   assert.match(app, new RegExp("نجاح " + total + " اختبارًا آليًا"));
   assert.match(app, new RegExp('"' + content + " content and metadata checks plus " + browser + " browser layout checks"));
-  assert.match(app, new RegExp('"' + content + " اختبار محتوى وبيانات وصفية و" + browser + " اختبارات تخطيط"));
+  assert.match(app, new RegExp('"' + content + " اختبار محتوى وبيانات وصفية و" + browser + " (?:اختبارات|اختبار) تخطيط"));
 });
 
 test("Arabic leads its own font stack instead of falling through Manrope", async () => {

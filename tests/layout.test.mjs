@@ -295,3 +295,73 @@ test("a chosen theme is applied at once and follows the visitor into a case stud
   assert.equal(seen.size, 3, "three themes should look like three themes");
   await context.close();
 });
+
+test("the featured pair sits side by side, the carousel steps one card at a time, and the count follows a filter", async () => {
+  const page = await open(1280, 900);
+  await page.waitForSelector(".projectsGrid[data-carousel-ready]");
+  const pair = await page.$$eval(".projectsFeatured > .projectCard", cards => cards.map(card => {
+    const box = card.getBoundingClientRect();
+    return { top: box.top, left: box.left };
+  }));
+  assert.equal(pair.length, 2, "two featured cards");
+  assert.ok(Math.abs(pair[0].top - pair[1].top) < 2, "the featured pair shares one row");
+  assert.ok(pair[0].left < pair[1].left, "Farahna sits before SmartStay");
+  const heading = await page.locator(".projectsMoreHeading").boundingBox();
+  const firstCompact = await page.locator(".projectsTrack > .projectCard").first().boundingBox();
+  assert.ok(Math.abs(firstCompact.x - heading.x) < 1, "the first carousel card starts on the heading edge at rest");
+
+  const prev = page.locator('[data-carousel="prev"]');
+  const next = page.locator('[data-carousel="next"]');
+  assert.equal(await prev.isDisabled(), true, "the carousel starts at its first card");
+  assert.equal(await next.isDisabled(), false, "the rest of the carousel can be reached");
+
+  await next.click();
+  await page.waitForTimeout(700);
+  const step = await page.evaluate(() => {
+    const track = document.querySelector(".projectsTrack");
+    const box = track.getBoundingClientRect();
+    const second = track.querySelectorAll(".projectCard")[1].getBoundingClientRect();
+    return { moved: track.scrollLeft, edge: second.left - box.left - parseFloat(getComputedStyle(track).paddingLeft) };
+  });
+  assert.ok(step.moved > 100, "one step moves the track");
+  assert.ok(Math.abs(step.edge) < 3, "the step lands with the second card at the track's edge");
+  assert.equal(await prev.isDisabled(), false, "a step back is possible");
+
+  for (let guard = 0; guard < 6 && !(await next.isDisabled()); guard++) {
+    await next.click();
+    await page.waitForTimeout(600);
+  }
+  assert.equal(await next.isDisabled(), true, "the last step disables next");
+
+  await page.click('[data-project-filter="ai"]');
+  const filtered = await page.evaluate(() => ({
+    count: document.querySelector(".projectsCountNumber").textContent,
+    single: document.querySelector(".projectsFeatured").classList.contains("isSingle"),
+    status: document.getElementById("projectsStatus").textContent
+  }));
+  assert.equal(filtered.count, "02", "AI & Data leaves two projects in the carousel");
+  assert.equal(filtered.single, true, "one featured project spans the row");
+  assert.equal(filtered.status, "Showing 3 of 7 projects");
+  await page.close();
+});
+
+test("in Arabic the carousel runs right to left, and next moves toward the start of the row", async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(new URL("../ar/index.html", import.meta.url).href, { waitUntil: "load" });
+  await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
+  await page.waitForSelector(".projectsGrid[data-carousel-ready]");
+  await page.locator('[data-carousel="next"]').click();
+  await page.waitForTimeout(700);
+  const state = await page.evaluate(() => {
+    const track = document.querySelector(".projectsTrack");
+    const style = getComputedStyle(track);
+    const box = track.getBoundingClientRect();
+    const second = track.querySelectorAll(".projectCard")[1].getBoundingClientRect();
+    return { direction: style.direction, moved: track.scrollLeft, edge: box.right - parseFloat(style.paddingRight) - second.right };
+  });
+  assert.equal(state.direction, "rtl");
+  assert.ok(state.moved < -100, "scrollLeft goes negative in a right-to-left row");
+  assert.ok(Math.abs(state.edge) < 3, "the second card lands at the right edge of the track");
+  assert.equal(await page.locator('[data-carousel="prev"]').isDisabled(), false, "a step back is possible in Arabic");
+  await page.close();
+});
