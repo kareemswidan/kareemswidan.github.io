@@ -444,7 +444,22 @@ function updateCarousel(grid){
 }
 
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let revealObserver;
+let revealObserver, trackRevealObserver;
+
+// A card is revealed once any part of it is in view. The page waits for 12% of a
+// card, but on a phone the carousel's second card only shows a sliver at the right
+// edge, below that bar, so it stayed blank. Carousel cards therefore reveal on any overlap.
+function makeRevealObserver(threshold){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("isVisible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold,rootMargin:"0px 0px -45px"});
+  return observer;
+}
 
 function observeReveals(elements=document.querySelectorAll("[data-reveal]")){
   if(reduceMotion){
@@ -452,16 +467,10 @@ function observeReveals(elements=document.querySelectorAll("[data-reveal]")){
     return;
   }
   if(!revealObserver){
-    revealObserver=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add("isVisible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },{threshold:.12,rootMargin:"0px 0px -45px"});
+    revealObserver=makeRevealObserver(.12);
+    trackRevealObserver=makeRevealObserver(0);
   }
-  elements.forEach(element=>revealObserver.observe(element));
+  elements.forEach(element=>(element.closest(".projectsTrack")?trackRevealObserver:revealObserver).observe(element));
 }
 
 function setupProjectMotion(cards){
