@@ -319,7 +319,7 @@ test("a chosen theme is applied at once and follows the visitor into a case stud
   await context.close();
 });
 
-test("the featured pair sits side by side, the carousel steps one card at a time, and the count follows a filter", async () => {
+test("the featured pair sits side by side, the carousel steps one card at a time, the count follows a filter, and a phone reveals the card peeking in", async () => {
   const page = await open(1280, 900);
   await page.waitForSelector(".projectsGrid[data-carousel-ready]");
   const pair = await page.$$eval(".projectsFeatured > .projectCard", cards => cards.map(card => {
@@ -366,6 +366,25 @@ test("the featured pair sits side by side, the carousel steps one card at a time
   assert.equal(filtered.single, true, "one featured project spans the row");
   assert.equal(filtered.status, "Showing 3 of 7 projects");
   await page.close();
+
+  // On a phone only a sliver of the second card shows at the right edge. The sliver
+  // must reveal too, or the space beside the first card stays blank.
+  const phone = await open(390, 844);
+  await phone.waitForSelector(".projectsGrid[data-carousel-ready]");
+  await phone.locator(".projectsTrack").scrollIntoViewIfNeeded();
+  await phone.waitForTimeout(900);
+  const peek = await phone.evaluate(() => {
+    const track = document.querySelector(".projectsTrack");
+    const card = track.querySelectorAll(":scope > .projectCard")[1];
+    const t = track.getBoundingClientRect();
+    const c = card.getBoundingClientRect();
+    const visible = Math.max(0, Math.min(c.right, t.right) - Math.max(c.left, t.left));
+    return { share: visible / c.width, revealed: card.classList.contains("isVisible"), opacity: getComputedStyle(card).opacity };
+  });
+  assert.ok(peek.share > 0, "at 390px the second card shows at least a sliver");
+  assert.equal(peek.revealed, true, "the sliver reveals, so no blank gap sits beside the first card");
+  assert.equal(peek.opacity, "1", "the revealed card is fully opaque");
+  await phone.close();
 });
 
 test("in Arabic the carousel runs right to left, and next moves toward the start of the row", async () => {
