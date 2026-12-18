@@ -3,10 +3,10 @@ const pair = (en, ar) => ({ en, ar });
 const studies = {
   farahna: {
     title: pair("Farahna", "فرحنا"),
-    kicker: pair("Live product · Gaza's wedding-booking platform", "منتج حي · منصة حجز خدمات الأفراح في غزة"),
+    kicker: pair("Live product · Wedding-booking platform for Palestine", "منتج حي · منصة حجز خدمات الأفراح في فلسطين"),
     summary: pair(
-      "Couples in Gaza find a hall, a photo studio or a salon, hold the date while they pay the deposit, and design their digital invitation, all in one bilingual product that is live today.",
-      "يجد العروسان في غزة القاعة أو استديو التصوير أو الصالون، ويُحجز لهما التاريخ ريثما يدفعان العربون، ثم يصمّمان دعوتهما الرقمية، في منتج واحد ثنائي اللغة يعمل الآن."
+      "Couples in Palestine find a hall, a photo studio or a salon, hold the date while they pay the deposit, and design their digital invitation, all in one bilingual product that is live today.",
+      "يجد العروسان في فلسطين القاعة أو استديو التصوير أو الصالون، ويُحجز لهما التاريخ ريثما يدفعان العربون، ثم يصمّمان دعوتهما الرقمية، في منتج واحد ثنائي اللغة يعمل الآن."
     ),
     role: pair("Full-stack development", "تطوير Full-Stack"),
     status: pair("Live and open to the public", "منصة حية ومتاحة للجميع"),
@@ -21,8 +21,8 @@ const studies = {
     ],
     live: "https://www.farahna-gaza.com/",
     problem: pair(
-      "Booking a wedding in Gaza means phone calls, visits and a date kept on paper. Two families can be promised the same evening, deposits move by local transfer with no record, and nobody knows whether the hall has power or water until they ask.",
-      "حجز العرس في غزة يعني اتصالات وزيارات وتاريخًا مكتوبًا على ورق. قد تُوعَد عائلتان بالليلة نفسها، وينتقل العربون بتحويل محلي دون سجل، ولا يعرف أحد إن كانت القاعة فيها كهرباء أو ماء قبل أن يسأل."
+      "Booking a wedding in Palestine means phone calls, visits and a date kept on paper. Two families can be promised the same evening, deposits move by local transfer with no record, and nobody knows whether the hall has power or water until they ask.",
+      "حجز العرس في فلسطين يعني اتصالات وزيارات وتاريخًا مكتوبًا على ورق. قد تُوعَد عائلتان بالليلة نفسها، وينتقل العربون بتحويل محلي دون سجل، ولا يعرف أحد إن كانت القاعة فيها كهرباء أو ماء قبل أن يسأل."
     ),
     roleText: pair(
       "I worked across the whole product: the booking and deposit flow, the invitation studio, the customer and provider dashboards, the browser tests and the deployment.",

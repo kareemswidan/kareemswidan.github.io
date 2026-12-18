@@ -13,20 +13,21 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
 const home = new URL("../index.html", import.meta.url).href;
+const arHome = new URL("../ar/index.html", import.meta.url).href;
 let browser;
 
 test.before(async () => { browser = await chromium.launch(); });
 test.after(async () => { await browser?.close(); });
 
-async function open(width = 1280, height = 860) {
+async function open(width = 1280, height = 860, url = home) {
   const page = await browser.newPage({ viewport: { width, height } });
-  await page.goto(home, { waitUntil: "load" });
+  await page.goto(url, { waitUntil: "load" });
   // transitions are frame-driven and add nothing but flake to a measurement
   await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
   return page;
 }
 
-test("hero portrait is laid out to its 4:4.5 box, not its intrinsic height", async () => {
+test("hero portrait is laid out to its 4:4.5 box, and the floating badge never covers its name", async () => {
   const page = await open();
   const img = await page.locator(".portraitCard img").boundingBox();
   const card = await page.locator(".portraitCard").boundingBox();
@@ -37,6 +38,28 @@ test("hero portrait is laid out to its 4:4.5 box, not its intrinsic height", asy
   // the bug that shipped: 410x1402 inside a card 1524px tall
   assert.ok(card.height < 900, `portrait card grew to ${card.height.toFixed(0)}px`);
   await page.close();
+
+  // On a phone the name strip is shorter, and the portrait drifts up under the
+  // badge as the hero scrolls past (app.js). Check at rest and when drifted, in
+  // both languages, at the widths the hero is laid out for.
+  for (const url of [home, arHome]) {
+    for (const width of [1280, 768, 390]) {
+      const p = await open(width, 860, url);
+      for (const y of [0, 800]) {
+        await p.evaluate((top) => window.scrollTo(0, top), y);
+        if (y) await p.waitForFunction(() => document.querySelector(".portraitCard").style.transform.includes("-16"));
+        const badge = await p.locator(".badgeOne").boundingBox();
+        for (const name of await p.locator(".portraitCaption strong").all()) {
+          const box = await name.boundingBox();
+          if (!box) continue; // the other language's name is hidden
+          const apart = badge.y + badge.height <= box.y || box.y + box.height <= badge.y
+            || badge.x + badge.width <= box.x || box.x + box.width <= badge.x;
+          assert.ok(apart, `${url === home ? "English" : "Arabic"} page at ${width}px, scrolled ${y}px: the badge covers "${(await name.textContent()).trim()}"`);
+        }
+      }
+      await p.close();
+    }
+  }
 });
 
 test("no image is sized by its width/height attributes", async () => {

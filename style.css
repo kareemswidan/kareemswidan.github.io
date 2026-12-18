@@ -688,7 +688,7 @@ footer a:hover { color: var(--accent); }
   [dir="rtl"] .heroVisual { padding: 10px 0 0 10px; }
   .portraitTopline { height: 40px; }
   .portraitCaption { min-height: 67px; }
-  .badgeOne { left: -4px; bottom: 54px; }
+  .badgeOne { left: -4px; bottom: 88px; }
   [dir="rtl"] .badgeOne { right: -4px; }
   .badgeTwo { top: 40px; right: -4px; }
   [dir="rtl"] .badgeTwo { left: -4px; }
