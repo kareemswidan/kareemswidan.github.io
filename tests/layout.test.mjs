@@ -346,6 +346,21 @@ test("on a phone the colour choices sit inside the menu, and picking one keeps t
   }
 });
 
+test("on a phone the footer still shows its CV links in both languages", async () => {
+  for (const url of [home, arHome]) {
+    const label = url === home ? "English" : "Arabic";
+    const page = await open(390, 844, url);
+    const links = page.locator(".footerLinks a");
+    // the footer is content-visibility: auto, so bring it on screen before measuring
+    await links.first().scrollIntoViewIfNeeded();
+    assert.equal(await links.count(), 2, label + ": the footer should have both CV links");
+    for (const link of await links.all()) {
+      assert.equal(await link.isVisible(), true, label + ": a footer CV link is hidden on a phone");
+    }
+    await page.close();
+  }
+});
+
 test("the featured pair sits side by side, the carousel steps one card at a time, the count follows a filter, and a phone reveals the card peeking in", async () => {
   const page = await open(1280, 900);
   await page.waitForSelector(".projectsGrid[data-carousel-ready]");
