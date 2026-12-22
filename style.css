@@ -653,6 +653,9 @@ footer a:hover { color: var(--accent); }
   body.navOpen .navLinks { opacity: 1; visibility: visible; transform: none; }
   .menuToggle { position: relative; display: inline-flex; }
   .navCta { display: none; }
+  /* app.js moves the colour choices into the menu; hiding them here keeps the header from showing them first */
+  .navActions > .themePicker { display: none; }
+  .navLinks .themePicker { justify-self: start; margin: 18px 14px 0; }
   .hero { grid-template-columns: 1fr; gap: 55px; padding-block: 65px 76px; }
   .heroCopy { max-width: 680px; }
   .heroVisual { max-width: 450px; justify-self: center; }
