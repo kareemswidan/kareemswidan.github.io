@@ -735,7 +735,6 @@ footer a:hover { color: var(--accent); }
   .storyMeta { padding: 13px 16px 17px; }
   footer { flex-wrap: wrap; justify-content: center; padding-block: 24px; text-align: center; }
   footer a { min-height: 44px; display: inline-flex; align-items: center; }
-  footer span:nth-child(2) { display: none; }
 }
 
 @media (hover: none) { .pageGlow { display: none; } }
