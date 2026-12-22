@@ -319,6 +319,33 @@ test("a chosen theme is applied at once and follows the visitor into a case stud
   await context.close();
 });
 
+test("on a phone the colour choices sit inside the menu, and picking one keeps the menu open", async () => {
+  const desktop = await open(1280, 860);
+  assert.equal(await desktop.locator(".navActions > .themePicker").isVisible(), true, "on a desktop the colour choices stay in the header");
+  await desktop.close();
+
+  for (const url of [home, arHome]) {
+    const label = url === home ? "English" : "Arabic";
+    const page = await open(390, 844, url);
+    const choices = page.locator("#navLinks > .themePicker");
+    assert.equal(await page.locator(".navActions .themePicker").count(), 0, label + ": the header keeps no colour choices on a phone");
+    assert.equal(await choices.isVisible(), false, label + ": the choices stay hidden until the menu opens");
+
+    await page.click("#menuToggle");
+    const panel = await page.locator("#navLinks").boundingBox();
+    const box = await choices.boundingBox();
+    assert.ok(box && box.y >= panel.y && box.y + box.height <= panel.y + panel.height, label + ": the choices should sit inside the open menu");
+
+    await page.click('#navLinks [data-theme-choice="dark"]');
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "dark", label + ": the choice should apply");
+    assert.equal(await page.evaluate(() => document.body.classList.contains("navOpen")), true, label + ": choosing a colour should keep the menu open");
+
+    await page.setViewportSize({ width: 1280, height: 860 });
+    await page.locator(".navActions > .themePicker").waitFor({ state: "visible" });
+    await page.close();
+  }
+});
+
 test("the featured pair sits side by side, the carousel steps one card at a time, the count follows a filter, and a phone reveals the card peeking in", async () => {
   const page = await open(1280, 900);
   await page.waitForSelector(".projectsGrid[data-carousel-ready]");
