@@ -211,15 +211,16 @@ test("interactive portfolio layer includes the eight requested premium upgrades"
   }
 });
 
-test("portfolio publishes professional proof without exposing recommender contact data", async () => {
+test("the page text publishes professional proof without any recommender contact data", async () => {
   const [home, app] = await Promise.all([read("index.html"), read("app.js")]);
   assert.match(home, /id="proof"/);
   assert.match(home, /Hassan M\. Dawoud/);
   assert.match(app, /"proof\.qualityTitle":"\d+ automated checks passing"/);
   assert.match(app, /نجاح \d+ اختبارًا آليًا/);
-  // Each letter arrives with a personal mobile, a university address and a
-  // signature. None of them add credibility, and publishing them costs the
-  // recommender a scraped inbox and a forgeable signature. Name and role only.
+  // The letter file is published as the recommender wrote it, at the owner's
+  // choice, so its mobile and work address are visible inside the PDF. The page
+  // text still names only the recommender and his role: no contact detail goes
+  // into the HTML or the script.
   assert.doesNotMatch(home + app, /\+?970\s*59\s*213\s*9246/);
   assert.doesNotMatch(home + app, /hassan@alaqsa\.edu\.ps/i);
   assert.doesNotMatch(home + app, /\+970\s*59\s*568\s*7828/);
