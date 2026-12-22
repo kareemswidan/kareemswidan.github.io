@@ -226,6 +226,15 @@ test("portfolio publishes professional proof without exposing recommender contac
   assert.doesNotMatch(home + app, /abdelrafe\.elzamly@alaqsa\.edu\.ps/i);
 });
 
+test("the full recommendation letter opens from the proof section in both languages", async () => {
+  const [home, arHome] = await Promise.all([read("index.html"), read("ar/index.html")]);
+  // Only the link and the file are checked here; the redaction was checked by eye on the rendered page.
+  assert.match(home, /<a class="button ghost" href="media\/recommendation-letter\.pdf" target="_blank" rel="noreferrer">/);
+  assert.match(arHome, /<a class="button ghost" href="\.\.\/media\/recommendation-letter\.pdf" target="_blank" rel="noreferrer">/);
+  const letter = await readFile(new URL("media/recommendation-letter.pdf", root));
+  assert.equal(letter.subarray(0, 5).toString("latin1"), "%PDF-");
+});
+
 test("portfolio exposes crawlable SEO metadata and current Cloudflare deployments", async () => {
   const [home, app, studies, electrical, robots, sitemap, manifest, readme] = await Promise.all([
     read("index.html"),
